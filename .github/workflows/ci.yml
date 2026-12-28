@@ -5,6 +5,10 @@ on:
   pull_request:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      release:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -19,47 +23,48 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22'
-      - name: Check release files
-        run: python3 -B deploy/check_release.py
-      - name: Validate deployment files
-        run: |
-          bash -n deploy/compose.sh
-          helm lint charts/ariadne
-      - name: Validate release tools, documentation and examples
-        run: |
-          python3 -m venv "$RUNNER_TEMP/docs"
-          source "$RUNNER_TEMP/docs/bin/activate"
-          python -m pip install -r deploy/check_docs_requirements.txt
-          python -B -m unittest discover -s deploy
-          python -B deploy/check_docs.py
-          python -B deploy/check_images.py
-      - name: Check synthetic ML workflows
-        run: python3 -B -m unittest discover -s ml
-      - name: Check Rust and simulator
+      - name: Rust
         run: |
           cargo fmt --check
           cargo clippy --workspace --all-targets --locked -- -D warnings
           cargo test --workspace --locked
-          cargo build --locked --bin ariadne
-          python3 -B deploy/check_jira_contract.py
-          python3 -B -m unittest discover -s examples/jira
-          python3 -B deploy/licenses.py --check
-      - name: Build UI
+      - name: UI
         run: |
           npm ci --prefix frontend --no-audit --no-fund
           npm --prefix frontend run check
           npm --prefix frontend run build
-      - name: Exercise disposable CPU installation
-        if: github.event_name == 'workflow_dispatch'
-        run: python3 -B deploy/check_release.py --smoke
+      - name: Python tests and documentation
+        run: |
+          python3 -m venv "$RUNNER_TEMP/docs"
+          source "$RUNNER_TEMP/docs/bin/activate"
+          python -m pip install -r deploy/check_docs_requirements.txt
+          for suite in deploy ml examples/jira; do
+            python -B -m unittest discover -s "$suite"
+          done
+          python -B deploy/check_docs.py
+      - name: Validate release inputs
+        if: inputs.release || github.event_name == 'workflow_dispatch'
+        run: |
+          bash -n deploy/compose.sh
+          helm lint charts/ariadne
+          python3 -B deploy/check_release.py
+          python3 -B deploy/licenses.py --check
+          "$RUNNER_TEMP/docs/bin/python" -B deploy/check_images.py
+      - name: Exercise local Jira contract
+        if: github.event_name == 'workflow_dispatch' && !inputs.release
+        run: |
+          cargo build --locked --bin ariadne
+          python3 -B deploy/check_jira_contract.py
       - name: Verify Linux launcher and backup recovery
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && !inputs.release
         run: |
           export ARIADNE_ADMIN_PASSWORD="$(openssl rand -hex 24)"
           export ARIADNE_DB_PASSWORD="$(openssl rand -hex 24)"
           export ARIADNE_WEBHOOK_SECRET="$(openssl rand -hex 24)"
           trap 'bash deploy/compose.sh --stop' EXIT
           bash deploy/compose.sh --build --demo
+          python3 -B deploy/check_setup.py
+          python3 -B deploy/check_simulator.py
           curl -fsS http://127.0.0.1:8787/workspace -o /dev/null
           curl -fsS http://127.0.0.1:8788/ -o /dev/null
           bash deploy/compose.sh --stop

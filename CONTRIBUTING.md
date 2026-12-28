@@ -97,9 +97,9 @@ python3 -B deploy/licenses.py --check
 python3 -B deploy/check_release.py --smoke
 ~~~
 
-Use a local Docker context. The last command fetches the PostgreSQL image if absent, builds from a temporary source copy, starts a separate CPU installation on a random loopback port and removes its containers, volumes and image tags. The [CI workflow](.github/workflows/ci.yml) runs the source, Helm, Python, documentation, Rust and UI checks on pull requests and pushes to `main`.
+Use a local Docker context. The last command fetches the PostgreSQL image if absent, builds from a temporary source copy, starts a separate CPU installation on a random loopback port and removes its containers, volumes and image tags. The [CI workflow](.github/workflows/ci.yml) runs Rust, UI, Python and documentation checks on pull requests and pushes to `main`.
 
-For the full Docker checks, choose **Actions → Ariadne CI → Run workflow**. A manual run also exercises the disposable CPU installation, starts the Linux demo and verifies backup recovery.
+For the full Docker checks, choose **Actions → Ariadne CI → Run workflow**. A manual run adds source and license checks, Helm and Compose validation, the local Jira contract, a disposable demo and backup recovery. The release workflow checks packaging and installs the published images on a fresh runner.
 
 If the source check reports a mismatch, compare the output of `git ls-files -co --exclude-standard` with the [source list](deploy/source-files.txt). Review each difference, including embedded SQL migrations, then keep the list sorted and unique. Never regenerate the list blindly.
 

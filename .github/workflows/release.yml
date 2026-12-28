@@ -17,6 +17,8 @@ jobs:
   checks:
     if: github.repository == 'smutosey/ariadne' && github.ref == 'refs/heads/main' && inputs.confirm == 'v0.1.0'
     uses: ./.github/workflows/ci.yml
+    with:
+      release: true
 
   release:
     needs: checks
@@ -63,6 +65,12 @@ jobs:
             exit 1
           fi
           echo "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          for ref in "$IMAGE:$VERSION" "$IMAGE-jira-fixture:$VERSION" "$IMAGE:$VERSION-e5"; do
+            if docker manifest inspect "$ref" >/dev/null 2>&1; then
+              echo "Refusing to overwrite $ref" >&2
+              exit 1
+            fi
+          done
           docker push "$IMAGE:$VERSION"
           docker push "$IMAGE-jira-fixture:$VERSION"
           docker push "$IMAGE:$VERSION-e5"
@@ -72,6 +80,10 @@ jobs:
           Try the duty desk with synthetic issues in Docker Compose. Review suggested routes,
           inspect similar requests and confirm field changes in the Jira simulator.
           The optional E5 image requires separately mounted model files.
+
+          From the matching source checkout, sign in to GHCR if needed and run
+          \`bash deploy/compose.sh --pull --demo\`. For offline restarts use
+          \`bash deploy/compose.sh --registry --demo\`.
 
           Linux amd64 images
 
@@ -85,3 +97,42 @@ jobs:
           gh release create "v$VERSION" --verify-tag --draft --title "Ariadne $VERSION" \
             --notes-file "$RUNNER_TEMP/notes.md" \
             "$RUNNER_TEMP/ariadne-$VERSION.tgz" "$RUNNER_TEMP/SHA256SUMS"
+
+  install:
+    needs: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install from GHCR on a fresh runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          unset GH_TOKEN
+          export ARIADNE_ADMIN_PASSWORD="$(openssl rand -hex 24)"
+          export ARIADNE_DB_PASSWORD="$(openssl rand -hex 24)"
+          export ARIADNE_WEBHOOK_SECRET="$(openssl rand -hex 24)"
+          trap 'bash deploy/compose.sh --stop' EXIT
+          bash deploy/compose.sh --pull --demo
+          e5=$(docker compose -f compose.yaml -f deploy/e5.yaml config --images | grep -- '-e5$')
+          docker pull "$e5"
+          docker run --rm --network none --entrypoint python "$e5" -c 'import numpy, onnxruntime, tokenizers'
+          for image in $(docker compose config --images | grep '^ghcr.io/') "$e5"; do
+            test "$(docker image inspect "$image" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "$GITHUB_SHA"
+            docker image inspect "$image" --format '{{index .RepoDigests 0}}'
+          done
+          curl -fsS http://127.0.0.1:8787/workspace -o /dev/null
+          curl -fsS http://127.0.0.1:8788/ -o /dev/null
+          python3 -B deploy/check_setup.py
+          python3 -B deploy/check_simulator.py
+          bash deploy/compose.sh --stop
+          docker logout ghcr.io
+          bash deploy/compose.sh --registry --demo
+          curl -fsS http://127.0.0.1:8787/health -o /dev/null

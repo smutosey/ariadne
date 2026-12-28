@@ -1,14 +1,14 @@
 # Changelog
 
-## Unreleased
+## [0.1.0](https://github.com/smutosey/ariadne/releases/tag/v0.1.0) · 2026-12-29
 
 ### Added
 
-- Pull prebuilt images with `--pull` and restart offline with `--registry` once the versioned packages are available. See [registry setup](deploy/README.md#registry-images) and [model preparation](docs/MODELS.md).
+- Pull prebuilt images with `--pull` and restart offline with `--registry`. See [registry setup](deploy/README.md#registry-images) and [model preparation](docs/MODELS.md).
 
 - Apache-2.0 licensing for Ariadne source, including Rust and frontend package metadata.
 - A [Helm chart](charts/ariadne/README.md) for private Kubernetes installations.
-- Chart validation on pull requests and pushes to main. Run the workflow manually to exercise Compose and backup recovery.
+- Run Rust, Python, UI and documentation checks on pull requests and pushes to main. Run CI manually for packaging, Jira simulation and backup recovery. Release builds verify Compose and Helm versions and test installation from GHCR.
 
 - Choose System, Light or Dark next to the language switcher. Ariadne remembers the choice per browser origin and follows system changes in System mode.
 
