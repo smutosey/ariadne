@@ -1,0 +1,38 @@
+{
+  "Q698": {
+    "revision": 2589931822,
+    "en": "Mozilla Firefox",
+    "ru": "Firefox",
+    "split": "train"
+  },
+  "Q777": {
+    "revision": 2589932061,
+    "en": "Google Chrome",
+    "ru": "Google Chrome",
+    "split": "train"
+  },
+  "Q18698690": {
+    "revision": 2589872807,
+    "en": "Microsoft Edge",
+    "ru": "Microsoft Edge",
+    "split": "train"
+  },
+  "Q35773": {
+    "revision": 2588530282,
+    "en": "Safari",
+    "ru": "Safari",
+    "split": "validation"
+  },
+  "Q22906900": {
+    "revision": 2586207305,
+    "en": "Brave",
+    "ru": "Brave",
+    "split": "test"
+  },
+  "Q65041106": {
+    "revision": 2515444864,
+    "en": "Opera GX",
+    "ru": "Opera GX",
+    "split": "test"
+  }
+}

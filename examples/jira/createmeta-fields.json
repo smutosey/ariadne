@@ -1,0 +1,64 @@
+[
+  {
+    "required": true,
+    "schema": {
+      "type": "string",
+      "system": "summary"
+    },
+    "name": "Summary",
+    "operations": [
+      "set"
+    ],
+    "fieldId": "summary"
+  },
+  {
+    "required": false,
+    "schema": {
+      "type": "string",
+      "system": "description"
+    },
+    "name": "Description",
+    "operations": [
+      "set"
+    ],
+    "fieldId": "description"
+  },
+  {
+    "required": false,
+    "schema": {
+      "type": "array",
+      "items": "string",
+      "system": "labels"
+    },
+    "name": "Labels",
+    "operations": [
+      "add",
+      "set",
+      "remove"
+    ],
+    "fieldId": "labels"
+  },
+  {
+    "required": true,
+    "schema": {
+      "type": "option",
+      "custom": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+      "customId": 731
+    },
+    "name": "Service area",
+    "operations": [
+      "set"
+    ],
+    "allowedValues": [
+      {
+        "id": "811",
+        "value": "Access"
+      },
+      {
+        "id": "812",
+        "value": "Finance"
+      }
+    ],
+    "fieldId": "customfield_731"
+  }
+]

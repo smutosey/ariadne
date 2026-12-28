@@ -1,0 +1,115 @@
+// Test only the bundled simulator. Remove connections created by this run.
+import {chromium} from 'playwright-core'
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import {randomUUID} from 'node:crypto'
+const base='http://127.0.0.1:8787'
+const password=readFileSync(0,'utf8').trim()
+const browser=await chromium.launch({channel:'chrome',headless:true})
+const page=await browser.newPage()
+const headers={'X-Ariadne':'1'}
+const url=base+'/api/connections'
+const title='Synthetic '+randomUUID()
+const button=name=>page.getByRole('button',{name,exact:true})
+const field=name=>page.getByLabel(name)
+const owned=async()=>{
+  const r=await page.request.get(url,{headers})
+  return r.ok()?(await r.json()).items.filter(i=>i.config.name.startsWith(title)):[]
+}
+page.setDefaultTimeout(10000)
+page.on('dialog',d=>d.accept())
+try{
+  assert.equal((await page.request.get(url,{headers})).status(),401)
+  await page.goto(base+'/workspace')
+  await field('Username').fill('admin')
+  await field('Password').fill(password).catch(()=>{throw Error('Missing password input')})
+  await button('Sign in').click()
+  await button('Connections').click()
+  await page.locator('.directory').waitFor()
+  await button('New connection').click()
+  await field('Connection name').fill(title+'draft')
+  await field('Base URL').fill('https://jira.example.invalid/jira/')
+  for(const method of ['none','bearer','basic']){
+    await field('Authentication').selectOption(method)
+    assert.equal(await field('Authentication').inputValue(),method)
+  }
+  await button('Save draft').click()
+  await page.getByText('Draft saved.',{exact:true}).waitFor()
+  const draft=(await owned())[0]
+  assert.equal(draft.config.url,'https://jira.example.invalid/jira')
+  assert.equal(draft.config.auth,'basic')
+  assert.equal(draft.config.credential,'')
+  assert(await button('Test connection').isDisabled())
+  assert.equal((await page.request.post(url+'/'+draft.id+'/check',{headers,data:{rev:draft.rev}})).status(),400)
+  await button('Remove').click()
+  await page.getByText(title+'draft',{exact:true}).first().waitFor({state:'hidden'})
+  console.log('Manual URL, three auth choices and inactive draft OK')
+  const registry=await (await page.request.get(url,{headers})).json()
+  if(registry.vault){
+    await button('New connection').click()
+    await field('Connection name').fill(title+'vault')
+    await field('Base URL').fill('https://jira.example.invalid/jira')
+    await field('Authentication').selectOption('basic')
+    const user='tester-'+randomUUID()
+    const secret=randomUUID()
+    await field('Username or email').fill(user)
+    await field('Password or API token').fill(secret)
+    await button('Save connection').click()
+    await button('Replace credentials').waitFor()
+    const [row]=await owned()
+    assert.equal(row.config.credential,'@encrypted')
+    for(const text of [user,secret])assert(!JSON.stringify(row).includes(text))
+    await field('Timeout (seconds)').fill('20')
+    await button('Save connection').click()
+    await page.waitForFunction(()=>document.querySelector('.connections button[type=submit]').disabled)
+    await page.locator('.connections form fieldset:not([disabled])').first().waitFor()
+    assert.equal((await owned())[0].config.timeout,20)
+    const update=(await owned())[0]
+    const change=config=>page.request.post(url,{headers,data:{id:update.id,rev:update.rev,config}})
+    assert.equal((await change({...row.config,url:'https://another.invalid'})).status(),400)
+    assert.equal((await change({...row.config,credential:''})).status(),400)
+    await button('Replace credentials').click()
+    assert.equal(await field('Username or email').inputValue(),'')
+    assert.equal(await field('Password or API token').inputValue(),'')
+    await button('Keep saved credentials').click()
+    await button('Remove').click()
+    await page.getByText(title+'vault',{exact:true}).first().waitFor({state:'hidden'})
+    console.log('Encrypted account, redaction, keep, destination guard and explicit removal OK')
+  }
+  for(const kind of ['dc','cloud']){
+    await button('New connection').click()
+    await field('Connection name').fill(title+kind)
+    await field('Jira deployment').selectOption(kind)
+    await field('Access mode').selectOption('dry')
+    await button('Save connection').click()
+    await page.getByText('Connection saved.',{exact:true}).waitFor()
+    await button('Test connection').click()
+    await field('Jira project').waitFor()
+    await field('Jira project').selectOption('LAB')
+    await page.getByPlaceholder('LAB-101').waitFor()
+    await field('Jira project').selectOption('STD')
+    await page.getByPlaceholder('STD-101').fill('STD-101')
+    await field('Jira fields (JSON)').fill('{"components":[]}')
+    await button('Preview change').click()
+    await page.locator('.connections pre').waitFor()
+    assert.equal(await button('Apply to Jira').count(),0)
+    const row=(await owned()).find(i=>i.config.kind===kind)
+    assert.equal(row.report.permissions.ADD_COMMENTS,false)
+    assert.equal(row.report.permissions.EDIT_ISSUES,true)
+    const post=(path,data)=>page.request.post(url+path,{headers,data})
+    assert.equal((await post('/'+row.id+'/edit',{rev:row.rev,issue:'STD-101',fields:{components:[]},confirm:'STD-101'})).status(),403)
+    assert.equal((await post('',{id:row.id,rev:row.rev,config:{...row.config,mode:'write'}})).status(),400)
+    assert.equal((await post('',{id:row.id,rev:row.rev+1,config:row.config})).status(),409)
+    console.log(kind,'project selection, permission check, dry-run, denied write, revision conflict OK')
+  }
+  assert.equal((await owned()).length,2)
+  await page.setViewportSize({width:390,height:844})
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth))
+  await button('Remove').click()
+  await page.getByText(title+'cloud',{exact:true}).first().waitFor({state:'hidden'})
+  assert.equal((await owned()).length,1)
+  console.log('Mobile layout and deletion OK')
+} finally {
+  for(const row of await owned())await page.request.post(url+'/'+row.id+'/remove',{headers,data:{rev:row.rev}})
+  await browser.close()
+}

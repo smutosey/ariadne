@@ -1,0 +1,28 @@
+# Preload these images on every eligible node or supply pinned registry references.
+images:
+  workspace: ariadne:local
+  fixture: ariadne-jira-fixture:local
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+# Supply the Secret separately. See README.md for required keys.
+existingSecret: ariadne-runtime
+storage:
+  # Null selects the default StorageClass.
+  className: null
+  models: 5Gi
+  simulator: 1Gi
+
+# Only same-namespace pods labelled ariadne-client=true may access port 8787.
+networkPolicy:
+  enabled: true
+
+resources:
+  workspace:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+  fixture:
+    requests:
+      cpu: 50m
+      memory: 64Mi

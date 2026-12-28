@@ -1,0 +1,85 @@
+// Mutates OPS. Run on a disposable simulator after deploy/check_setup.py.
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+import {mkdirSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
+
+const password=process.env.ARIADNE_ADMIN_PASSWORD
+delete process.env.ARIADNE_ADMIN_PASSWORD
+assert(password)
+const base='http://127.0.0.1:'+Number(process.env.ARIADNE_TEST_PORT||8787)
+const browser=await chromium.launch({channel:'chrome',headless:true})
+try {
+  const page=await browser.newPage({viewport:{width:1440,height:1000}})
+  const output=new URL('../../.local/screenshots/',import.meta.url)
+  mkdirSync(output,{recursive:true})
+  const button=name=>page.getByRole('button',{name,exact:true})
+  const label=name=>page.getByLabel(name)
+  const submit=async(name,path,method='POST')=>{
+    const [response]=await Promise.all([
+      page.waitForResponse(r=>r.url()===base+'/api/'+path&&r.request().method()===method),
+      button(name).click()
+    ])
+    assert.equal(response.status(),200,path)
+    return response.json()
+  }
+  page.setDefaultTimeout(15000)
+  page.on('dialog',d=>d.accept())
+  await page.goto(base+'/workspace')
+  await label('Username').fill('admin')
+  await label('Password').fill(password)
+  await button('Sign in').click()
+  await button('New project').click()
+  await label('Jira project').selectOption('OPS')
+  await button('Priority only').click()
+  const result=await submit('Preview history','setup/preview')
+  assert.equal(result.total,32)
+  assert.equal(result.matched,16)
+  assert.equal(result.classes.length,4)
+  assert.equal(await label('New classes').inputValue(),'manual')
+  await label('New classes').selectOption('threshold')
+  await label('Minimum matching issues per class').fill('4')
+  await label('Route ID 1').fill('signin')
+  await label('Action 2').selectOption({label:'Merge into · signin'})
+  await label('Action 4').selectOption('exclude')
+  await label('Additional combination').selectOption({index:1})
+  await button('Add class').click()
+  await label('Route ID 5').fill('refund')
+  await page.screenshot({path:fileURLToPath(new URL('setup.png',output)),fullPage:true})
+  assert.equal((await submit('Create project','projects')).project,'OPS')
+  await submit('Preview history','setup/preview')
+  assert.equal(await button('Add class').count(),0)
+  await button('Restore combination').click()
+  await button('Add class').waitFor()
+  await button('Exclude').click()
+  await button('Add rule').click()
+  await button('Add OR group').click()
+  for (const [i,v] of ['login','vpn'].entries()){
+    await label('If field').nth(i).fill('labels')
+    await label('Equals or includes').nth(i).fill(v)
+  }
+  await label('Then suggest').selectOption('signin')
+  await label('Minimum model confidence').fill('0.4')
+  const saved=await submit('Save profile','projects/OPS','PUT')
+  assert.deepEqual(saved.profile.new_classes,{mode:'threshold',minimum:4,excluded:[result.classes[3].outputs]})
+  assert.equal(saved.profile.aliases.length,1)
+  assert.equal(saved.profile.training_jql,'labels = priority')
+  assert.equal(saved.profile.rules[0].minimum_confidence,0.4)
+  assert.equal(saved.profile.rules[0].any_of[0].labels,'vpn')
+  assert.equal(Object.keys(saved.profile.routes).length,3)
+  await button('Models').click()
+  const trained=await submit('Train models','projects/OPS/train')
+  assert.equal(trained.models.length,2)
+  assert.equal(Object.keys(trained.profile.routes).length,3)
+  await page.reload()
+  await page.locator('.picker select').selectOption('OPS')
+  await button('Profile').click()
+  await label('Minimum model confidence').waitFor()
+  assert.equal(await label('Minimum model confidence').inputValue(),'0.4')
+  assert.equal(await label('New classes').inputValue(),'threshold')
+  assert.equal(await label('Minimum matching issues per class').inputValue(),'4')
+  assert.equal(await button('Restore combination').count(),1)
+  await label('Remove route 1').click()
+  assert.equal(await button('Restore combination').count(),2)
+  console.log('OPS discovery, merge, exclusion, add, OR rules, threshold, training and reload OK')
+} finally { await browser.close() }

@@ -1,0 +1,522 @@
+{
+  "challenge": [
+    {
+      "accept": 0.24322402477264404,
+      "accepted": 8,
+      "accuracy": 0.3333333333333333,
+      "correct": 3,
+      "coverage": 0.4444444444444444,
+      "filtered_hit_rate": null,
+      "judged": 0,
+      "language_correct_total": {
+        "en": [
+          1,
+          3
+        ],
+        "mixed": [
+          1,
+          3
+        ],
+        "ru": [
+          1,
+          3
+        ]
+      },
+      "macro_f1": 0.21666666666666665,
+      "missed_review": 3,
+      "n": 9,
+      "name": "Word TF-IDF",
+      "normal": 0.0,
+      "precision_accepted": 0.125,
+      "raised": 0.0,
+      "recall_at_3": null,
+      "threshold_source": "validation",
+      "unnecessary_review": 4,
+      "wrong_routes": 4
+    },
+    {
+      "accept": 0.24605467915534973,
+      "accepted": 12,
+      "accuracy": 0.4444444444444444,
+      "correct": 4,
+      "coverage": 0.6666666666666666,
+      "filtered_hit_rate": null,
+      "judged": 0,
+      "language_correct_total": {
+        "en": [
+          1,
+          3
+        ],
+        "mixed": [
+          1,
+          3
+        ],
+        "ru": [
+          2,
+          3
+        ]
+      },
+      "macro_f1": 0.2740740740740741,
+      "missed_review": 5,
+      "n": 9,
+      "name": "Char TF-IDF",
+      "normal": 0.0,
+      "precision_accepted": 0.25,
+      "raised": 0.056765396147966385,
+      "recall_at_3": null,
+      "threshold_source": "validation",
+      "unnecessary_review": 2,
+      "wrong_routes": 4
+    },
+    {
+      "accept": 0.8922500610351562,
+      "accepted": 9,
+      "accuracy": 0.4444444444444444,
+      "correct": 4,
+      "coverage": 0.5,
+      "filtered_hit_rate": null,
+      "judged": 0,
+      "language_correct_total": {
+        "en": [
+          0,
+          3
+        ],
+        "mixed": [
+          2,
+          3
+        ],
+        "ru": [
+          2,
+          3
+        ]
+      },
+      "macro_f1": 0.2185185185185185,
+      "missed_review": 3,
+      "n": 9,
+      "name": "E5 small",
+      "normal": 0.8567747473716736,
+      "precision_accepted": 0.3333333333333333,
+      "raised": 0.8699221014976501,
+      "recall_at_3": null,
+      "threshold_source": "validation",
+      "unnecessary_review": 3,
+      "wrong_routes": 3
+    },
+    {
+      "accept": 0.059484004974365234,
+      "accepted": 11,
+      "accuracy": 0.8888888888888888,
+      "correct": 8,
+      "coverage": 0.6111111111111112,
+      "filtered_hit_rate": null,
+      "judged": 0,
+      "language_correct_total": {
+        "en": [
+          3,
+          3
+        ],
+        "mixed": [
+          2,
+          3
+        ],
+        "ru": [
+          3,
+          3
+        ]
+      },
+      "macro_f1": 0.7999999999999999,
+      "missed_review": 4,
+      "n": 9,
+      "name": "E5 + Linfa",
+      "normal": 0.8567747473716736,
+      "precision_accepted": 0.5454545454545454,
+      "raised": 0.8699221014976501,
+      "recall_at_3": null,
+      "threshold_source": "validation",
+      "unnecessary_review": 2,
+      "wrong_routes": 1
+    },
+    {
+      "accept": 0.008012890815734863,
+      "accepted": 6,
+      "accuracy": 0.6666666666666666,
+      "correct": 6,
+      "coverage": 0.3333333333333333,
+      "filtered_hit_rate": null,
+      "judged": 0,
+      "language_correct_total": {
+        "en": [
+          1,
+          3
+        ],
+        "mixed": [
+          3,
+          3
+        ],
+        "ru": [
+          2,
+          3
+        ]
+      },
+      "macro_f1": 0.47619047619047616,
+      "missed_review": 2,
+      "n": 9,
+      "name": "E5 + catalog",
+      "normal": 0.8567747473716736,
+      "precision_accepted": 0.6666666666666666,
+      "raised": 0.8699221014976501,
+      "recall_at_3": null,
+      "threshold_source": "validation",
+      "unnecessary_review": 5,
+      "wrong_routes": 0
+    }
+  ],
+  "classes": 40,
+  "models": [
+    {
+      "accept": 0.24322402477264404,
+      "accepted": 27,
+      "accuracy": 0.19230769230769232,
+      "correct": 10,
+      "coverage": 0.5192307692307693,
+      "filtered_hit_rate": 0.19230769230769232,
+      "judged": 52,
+      "language_correct_total": {
+        "en": [
+          1,
+          18
+        ],
+        "mixed": [
+          1,
+          17
+        ],
+        "ru": [
+          8,
+          17
+        ]
+      },
+      "macro_f1": 0.12728174603174602,
+      "missed_review": 0,
+      "n": 52,
+      "name": "Word TF-IDF",
+      "normal": 0.0,
+      "precision_accepted": 0.2222222222222222,
+      "raised": 0.0,
+      "recall_at_3": 0.23076923076923078,
+      "threshold_source": "validation",
+      "unnecessary_review": 25,
+      "wrong_routes": 21
+    },
+    {
+      "accept": 0.24605467915534973,
+      "accepted": 27,
+      "accuracy": 0.25,
+      "correct": 13,
+      "coverage": 0.5192307692307693,
+      "filtered_hit_rate": 0.28846153846153844,
+      "judged": 52,
+      "language_correct_total": {
+        "en": [
+          1,
+          18
+        ],
+        "mixed": [
+          2,
+          17
+        ],
+        "ru": [
+          10,
+          17
+        ]
+      },
+      "macro_f1": 0.20704545454545453,
+      "missed_review": 0,
+      "n": 52,
+      "name": "Char TF-IDF",
+      "normal": 0.0,
+      "precision_accepted": 0.2962962962962963,
+      "raised": 0.056765396147966385,
+      "recall_at_3": 0.28846153846153844,
+      "threshold_source": "validation",
+      "unnecessary_review": 25,
+      "wrong_routes": 19
+    },
+    {
+      "accept": 0.8922500610351562,
+      "accepted": 27,
+      "accuracy": 0.28846153846153844,
+      "correct": 15,
+      "coverage": 0.5192307692307693,
+      "filtered_hit_rate": 0.25,
+      "judged": 52,
+      "language_correct_total": {
+        "en": [
+          3,
+          18
+        ],
+        "mixed": [
+          3,
+          17
+        ],
+        "ru": [
+          9,
+          17
+        ]
+      },
+      "macro_f1": 0.2092261904761905,
+      "missed_review": 0,
+      "n": 52,
+      "name": "E5 small",
+      "normal": 0.8567747473716736,
+      "precision_accepted": 0.3333333333333333,
+      "raised": 0.8699221014976501,
+      "recall_at_3": 0.36538461538461536,
+      "threshold_source": "validation",
+      "unnecessary_review": 25,
+      "wrong_routes": 18
+    },
+    {
+      "accept": 0.059484004974365234,
+      "accepted": 27,
+      "accuracy": 0.28846153846153844,
+      "correct": 15,
+      "coverage": 0.5192307692307693,
+      "filtered_hit_rate": 0.34615384615384615,
+      "judged": 52,
+      "language_correct_total": {
+        "en": [
+          4,
+          18
+        ],
+        "mixed": [
+          6,
+          17
+        ],
+        "ru": [
+          5,
+          17
+        ]
+      },
+      "macro_f1": 0.06396825396825397,
+      "missed_review": 0,
+      "n": 52,
+      "name": "E5 + Linfa",
+      "normal": 0.8567747473716736,
+      "precision_accepted": 0.5555555555555556,
+      "raised": 0.8699221014976501,
+      "recall_at_3": 0.36538461538461536,
+      "threshold_source": "validation",
+      "unnecessary_review": 25,
+      "wrong_routes": 12
+    },
+    {
+      "accept": 0.008012890815734863,
+      "accepted": 27,
+      "accuracy": 0.5192307692307693,
+      "correct": 27,
+      "coverage": 0.5192307692307693,
+      "filtered_hit_rate": 0.46153846153846156,
+      "judged": 52,
+      "language_correct_total": {
+        "en": [
+          11,
+          18
+        ],
+        "mixed": [
+          7,
+          17
+        ],
+        "ru": [
+          9,
+          17
+        ]
+      },
+      "macro_f1": 0.4341666666666667,
+      "missed_review": 0,
+      "n": 52,
+      "name": "E5 + catalog",
+      "normal": 0.8567747473716736,
+      "precision_accepted": 0.7407407407407407,
+      "raised": 0.8699221014976501,
+      "recall_at_3": 0.36538461538461536,
+      "threshold_source": "validation",
+      "unnecessary_review": 25,
+      "wrong_routes": 7
+    }
+  ],
+  "project": "NS",
+  "selected": "E5 + catalog",
+  "test": [
+    {
+      "accept": 0.24322402477264404,
+      "accepted": 26,
+      "accuracy": 0.21153846153846154,
+      "correct": 11,
+      "coverage": 0.5,
+      "filtered_hit_rate": 0.17307692307692307,
+      "judged": 52,
+      "language_correct_total": {
+        "en": [
+          3,
+          17
+        ],
+        "mixed": [
+          7,
+          18
+        ],
+        "ru": [
+          1,
+          17
+        ]
+      },
+      "macro_f1": 0.12755952380952382,
+      "missed_review": 0,
+      "n": 52,
+      "name": "Word TF-IDF",
+      "normal": 0.0,
+      "precision_accepted": 0.3076923076923077,
+      "raised": 0.0,
+      "recall_at_3": 0.19230769230769232,
+      "threshold_source": "validation",
+      "unnecessary_review": 26,
+      "wrong_routes": 18
+    },
+    {
+      "accept": 0.24605467915534973,
+      "accepted": 31,
+      "accuracy": 0.28846153846153844,
+      "correct": 15,
+      "coverage": 0.5961538461538461,
+      "filtered_hit_rate": 0.23076923076923078,
+      "judged": 52,
+      "language_correct_total": {
+        "en": [
+          1,
+          17
+        ],
+        "mixed": [
+          9,
+          18
+        ],
+        "ru": [
+          5,
+          17
+        ]
+      },
+      "macro_f1": 0.18956349206349207,
+      "missed_review": 0,
+      "n": 52,
+      "name": "Char TF-IDF",
+      "normal": 0.0,
+      "precision_accepted": 0.25806451612903225,
+      "raised": 0.056765396147966385,
+      "recall_at_3": 0.2692307692307692,
+      "threshold_source": "validation",
+      "unnecessary_review": 21,
+      "wrong_routes": 23
+    },
+    {
+      "accept": 0.8922500610351562,
+      "accepted": 25,
+      "accuracy": 0.40384615384615385,
+      "correct": 21,
+      "coverage": 0.4807692307692308,
+      "filtered_hit_rate": 0.40384615384615385,
+      "judged": 52,
+      "language_correct_total": {
+        "en": [
+          7,
+          17
+        ],
+        "mixed": [
+          11,
+          18
+        ],
+        "ru": [
+          3,
+          17
+        ]
+      },
+      "macro_f1": 0.26184523809523813,
+      "missed_review": 0,
+      "n": 52,
+      "name": "E5 small",
+      "normal": 0.8567747473716736,
+      "precision_accepted": 0.48,
+      "raised": 0.8699221014976501,
+      "recall_at_3": 0.5,
+      "threshold_source": "validation",
+      "unnecessary_review": 27,
+      "wrong_routes": 13
+    },
+    {
+      "accept": 0.059484004974365234,
+      "accepted": 26,
+      "accuracy": 0.2692307692307692,
+      "correct": 14,
+      "coverage": 0.5,
+      "filtered_hit_rate": 0.4807692307692308,
+      "judged": 52,
+      "language_correct_total": {
+        "en": [
+          5,
+          17
+        ],
+        "mixed": [
+          4,
+          18
+        ],
+        "ru": [
+          5,
+          17
+        ]
+      },
+      "macro_f1": 0.05899711399711399,
+      "missed_review": 0,
+      "n": 52,
+      "name": "E5 + Linfa",
+      "normal": 0.8567747473716736,
+      "precision_accepted": 0.5,
+      "raised": 0.8699221014976501,
+      "recall_at_3": 0.5,
+      "threshold_source": "validation",
+      "unnecessary_review": 26,
+      "wrong_routes": 13
+    },
+    {
+      "accept": 0.008012890815734863,
+      "accepted": 25,
+      "accuracy": 0.5769230769230769,
+      "correct": 30,
+      "coverage": 0.4807692307692308,
+      "filtered_hit_rate": 0.5,
+      "judged": 52,
+      "language_correct_total": {
+        "en": [
+          9,
+          17
+        ],
+        "mixed": [
+          16,
+          18
+        ],
+        "ru": [
+          5,
+          17
+        ]
+      },
+      "macro_f1": 0.4922619047619047,
+      "missed_review": 0,
+      "n": 52,
+      "name": "E5 + catalog",
+      "normal": 0.8567747473716736,
+      "precision_accepted": 0.84,
+      "raised": 0.8699221014976501,
+      "recall_at_3": 0.5,
+      "threshold_source": "validation",
+      "unnecessary_review": 27,
+      "wrong_routes": 4
+    }
+  ],
+  "train": 52
+}

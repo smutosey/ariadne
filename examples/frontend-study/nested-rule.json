@@ -1,0 +1,21 @@
+{
+  "profile_revision": 7,
+  "draft_revision": 3,
+  "route": "W2",
+  "when": {
+    "id": "root",
+    "all": [
+      {"id": "kind", "field": "issuetype", "equals": "Incident"},
+      {"id": "symptoms", "any": [
+        {"id": "remote", "field": "labels", "contains": "vpn"},
+        {"id": "dns", "field": "labels", "contains": "private-dns"}
+      ]}
+    ]
+  },
+  "examples": [
+    {"fields": {"issuetype": "Incident", "labels": ["vpn"]}, "match": true},
+    {"fields": {"issuetype": "Incident", "labels": ["private-dns"]}, "match": true},
+    {"fields": {"issuetype": "Incident", "labels": ["other"]}, "match": false},
+    {"fields": {"issuetype": "Task", "labels": ["vpn"]}, "match": false}
+  ]
+}

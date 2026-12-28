@@ -1,0 +1,20 @@
+{
+  "project": "NS",
+  "name": "Northstar Service Desk",
+  "features": ["summary", "description"],
+  "route_catalog": "routes.json",
+  "class_fields": ["customfield_11001", "customfield_11002"],
+  "fields": {
+    "level1": "customfield_11001",
+    "level2": "customfield_11002",
+    "system": "customfield_11003",
+    "team": "customfield_11004"
+  },
+  "write_enabled": false,
+  "automatic_routes": [],
+  "search": {
+    "history_split": "train",
+    "limit": 3,
+    "exclude_self": true
+  }
+}

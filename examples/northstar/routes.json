@@ -1,0 +1,242 @@
+{
+  "C1": {
+    "team": "Customer Success",
+    "level1": "Workspace",
+    "level2": "Ownership transfer",
+    "system": "Atlas"
+  },
+  "C2": {
+    "team": "Customer Success",
+    "level1": "Workspace",
+    "level2": "Invitations",
+    "system": "Atlas"
+  },
+  "C3": {
+    "team": "Customer Success",
+    "level1": "Workspace",
+    "level2": "Member roles",
+    "system": "Atlas"
+  },
+  "C4": {
+    "team": "Customer Success",
+    "level1": "Workspace",
+    "level2": "Guided setup",
+    "system": "Atlas"
+  },
+  "D1": {
+    "team": "Data Platform",
+    "level1": "Storage",
+    "level2": "Replication lag",
+    "system": "Replica"
+  },
+  "D2": {
+    "team": "Data Platform",
+    "level1": "Storage",
+    "level2": "Capacity exhausted",
+    "system": "Vault"
+  },
+  "D3": {
+    "team": "Data Platform",
+    "level1": "Storage",
+    "level2": "Backup failure",
+    "system": "Vault"
+  },
+  "D4": {
+    "team": "Data Platform",
+    "level1": "Storage",
+    "level2": "Transaction locks",
+    "system": "Replica"
+  },
+  "E1": {
+    "team": "Engineering",
+    "level1": "Platform",
+    "level2": "Build pipeline",
+    "system": "Forge"
+  },
+  "E2": {
+    "team": "Engineering",
+    "level1": "Platform",
+    "level2": "Reporting",
+    "system": "Insights"
+  },
+  "E3": {
+    "team": "Engineering",
+    "level1": "Platform",
+    "level2": "Editor saves",
+    "system": "Canvas"
+  },
+  "E4": {
+    "team": "Engineering",
+    "level1": "Platform",
+    "level2": "Workspace search",
+    "system": "Finder"
+  },
+  "F1": {
+    "team": "Finance",
+    "level1": "Subscription",
+    "level2": "Invoice",
+    "system": "Ledger"
+  },
+  "F2": {
+    "team": "Finance",
+    "level1": "Subscription",
+    "level2": "Refund",
+    "system": "Payflow"
+  },
+  "F3": {
+    "team": "Finance",
+    "level1": "Subscription",
+    "level2": "Plan change",
+    "system": "Plans"
+  },
+  "F4": {
+    "team": "Finance",
+    "level1": "Subscription",
+    "level2": "Payment declined",
+    "system": "Payflow"
+  },
+  "H1": {
+    "team": "People Operations",
+    "level1": "People",
+    "level2": "Leave dates",
+    "system": "Calendar"
+  },
+  "H2": {
+    "team": "People Operations",
+    "level1": "People",
+    "level2": "Employment letter",
+    "system": "StaffDesk"
+  },
+  "H3": {
+    "team": "People Operations",
+    "level1": "People",
+    "level2": "Onboarding checklist",
+    "system": "Welcome"
+  },
+  "H4": {
+    "team": "People Operations",
+    "level1": "People",
+    "level2": "Reporting line",
+    "system": "StaffDesk"
+  },
+  "I1": {
+    "team": "Integrations",
+    "level1": "Connectors",
+    "level2": "Database connection",
+    "system": "Bridge"
+  },
+  "I2": {
+    "team": "Integrations",
+    "level1": "Connectors",
+    "level2": "CRM authorization",
+    "system": "Bridge"
+  },
+  "I3": {
+    "team": "Integrations",
+    "level1": "Connectors",
+    "level2": "File parsing",
+    "system": "Bridge"
+  },
+  "I4": {
+    "team": "Integrations",
+    "level1": "Connectors",
+    "level2": "Schema mapping",
+    "system": "Bridge"
+  },
+  "M1": {
+    "team": "Messaging",
+    "level1": "Notifications",
+    "level2": "Email delivery",
+    "system": "Beacon"
+  },
+  "M2": {
+    "team": "Messaging",
+    "level1": "Notifications",
+    "level2": "Digest schedule",
+    "system": "Beacon"
+  },
+  "M3": {
+    "team": "Messaging",
+    "level1": "Notifications",
+    "level2": "Subscription preferences",
+    "system": "Beacon"
+  },
+  "M4": {
+    "team": "Messaging",
+    "level1": "Notifications",
+    "level2": "Alert thresholds",
+    "system": "Beacon"
+  },
+  "S1": {
+    "team": "Site Reliability",
+    "level1": "Runtime",
+    "level2": "Service outage",
+    "system": "Pulse"
+  },
+  "S2": {
+    "team": "Site Reliability",
+    "level1": "Runtime",
+    "level2": "Slow responses",
+    "system": "Pulse"
+  },
+  "S3": {
+    "team": "Site Reliability",
+    "level1": "Runtime",
+    "level2": "Worker backlog",
+    "system": "Relay"
+  },
+  "S4": {
+    "team": "Site Reliability",
+    "level1": "Runtime",
+    "level2": "Certificate expiry",
+    "system": "Pulse"
+  },
+  "W1": {
+    "team": "Workplace",
+    "level1": "Access",
+    "level2": "Sign-in",
+    "system": "Gate"
+  },
+  "W2": {
+    "team": "Workplace",
+    "level1": "Access",
+    "level2": "Remote network",
+    "system": "Tunnel"
+  },
+  "W3": {
+    "team": "Workplace",
+    "level1": "Access",
+    "level2": "Shared folder",
+    "system": "Cabinet"
+  },
+  "W4": {
+    "team": "Workplace",
+    "level1": "Access",
+    "level2": "Office badge",
+    "system": "Turnstile"
+  },
+  "X1": {
+    "team": "Security",
+    "level1": "Security",
+    "level2": "Suspicious email",
+    "system": "Sentinel"
+  },
+  "X2": {
+    "team": "Security",
+    "level1": "Security",
+    "level2": "Unintended disclosure",
+    "system": "Sentinel"
+  },
+  "X3": {
+    "team": "Security",
+    "level1": "Security",
+    "level2": "Endpoint alert",
+    "system": "Shield"
+  },
+  "X4": {
+    "team": "Security",
+    "level1": "Security",
+    "level2": "Unrecognized activity",
+    "system": "Sentinel"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "model": "cointegrated/rubert-tiny",
+  "revision": "5441c5ea8026d4f6d7505ec004845409f1259fb1",
+  "sha256": "69a21c123d486ce14f4d466a4a8966cd96c40d05e1fd961acd3e1373d1637e6a",
+  "torch": "2.8.0+cpu",
+  "transformers": "4.56.2",
+  "input_sha256": {
+    "issues": "089875227b03d7f092278ba952520c586c6cd354fc6580be8bd4855ae2443c77",
+    "targets": "eb962052f324540cf49a54280af50e926638d162cabf968375a41f9878767dba",
+    "relevance": "6283d5e1283f1de2f31e2791f2ca31bfbb15244972ce69e4dc66f0ddc99679cf"
+  },
+  "train": 52,
+  "validation": {
+    "n": 52,
+    "correct": 18,
+    "accuracy": 0.34615384615384615,
+    "macro_f1": 0.2353030303030303,
+    "hits_at_3": 26,
+    "recall_at_3": 0.5,
+    "language_correct_total": {
+      "mixed": [
+        4,
+        17
+      ],
+      "ru": [
+        7,
+        17
+      ],
+      "en": [
+        7,
+        18
+      ]
+    }
+  },
+  "test": {
+    "n": 52,
+    "correct": 17,
+    "accuracy": 0.3269230769230769,
+    "macro_f1": 0.22267857142857142,
+    "hits_at_3": 20,
+    "recall_at_3": 0.38461538461538464,
+    "language_correct_total": {
+      "mixed": [
+        4,
+        18
+      ],
+      "en": [
+        8,
+        17
+      ],
+      "ru": [
+        5,
+        17
+      ]
+    }
+  }
+}

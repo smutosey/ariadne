@@ -1,0 +1,6 @@
+# The two isolated ingress relays run Python from the fixture image.
+services:
+  entrance:
+    image: ghcr.io/smutosey/ariadne-jira-fixture:0.1.0
+  lab-entrance:
+    image: ghcr.io/smutosey/ariadne-jira-fixture:0.1.0

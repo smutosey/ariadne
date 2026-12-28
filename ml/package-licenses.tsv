@@ -1,0 +1,49 @@
+numpy	2.5.5	BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
+onnxruntime	1.32.0	MIT License
+tokenizers	1.0.1	Apache-2.0
+accelerate	1.12.0	Apache
+bitsandbytes	0.48.2	MIT
+certifi	2026.11.20	MPL-2.0
+charset-normalizer	3.5.3	MIT
+filelock	4.7.0	MIT
+fsspec	2026.9.0	BSD-3-Clause
+hf-xet	1.8.2	Apache-2.0
+huggingface-hub	0.36.2	Apache
+idna	3.22	BSD-3-Clause
+jinja2	3.1.6	BSD License
+markupsafe	3.0.4	BSD-3-Clause
+mpmath	1.3.0	BSD
+networkx	3.7	BSD-3-Clause
+numpy	2.2.6	BSD License (bundled components include BSD, MIT, Zlib, Apache 2.0, GPL-3.0-with-GCC-exception, LGPL-2.1-or-later)
+nvidia-cublas-cu12	12.8.4.1	NVIDIA Proprietary Software
+nvidia-cuda-cupti-cu12	12.8.90	NVIDIA Proprietary Software
+nvidia-cuda-nvrtc-cu12	12.8.93	NVIDIA Proprietary Software
+nvidia-cuda-runtime-cu12	12.8.90	NVIDIA Proprietary Software
+nvidia-cudnn-cu12	9.10.2.21	LicenseRef-NVIDIA-Proprietary
+nvidia-cufft-cu12	11.3.3.83	NVIDIA Proprietary Software
+nvidia-cufile-cu12	1.13.1.3	NVIDIA Proprietary Software
+nvidia-curand-cu12	10.3.9.90	NVIDIA Proprietary Software
+nvidia-cusolver-cu12	11.7.3.90	NVIDIA Proprietary Software
+nvidia-cusparse-cu12	12.5.8.93	NVIDIA Proprietary Software
+nvidia-cusparselt-cu12	0.7.1	NVIDIA Proprietary Software
+nvidia-nccl-cu12	2.27.3	BSD-3-Clause
+nvidia-nvjitlink-cu12	12.8.93	NVIDIA Proprietary Software
+nvidia-nvtx-cu12	12.8.90	Apache 2.0
+packaging	26.4	Apache-2.0 OR BSD-2-Clause
+peft	0.17.1	Apache
+protobuf	7.37.1	BSD-3-Clause
+psutil	7.2.2	BSD-3-Clause
+pyyaml	6.0.5	MIT
+regex	2026.12.31	Apache-2.0 AND CNRI-Python
+requests	2.34.2	Apache-2.0
+safetensors	0.8.0	Apache Software License
+sentencepiece	0.2.3	Apache-2.0
+setuptools	84.2.1	MIT
+sympy	1.14.0	BSD
+tokenizers	0.22.2	Apache Software License
+torch	2.8.0	BSD-3-Clause
+tqdm	4.70.2	MPL-2.0 AND MIT
+transformers	4.57.3	Apache 2.0 License
+triton	3.4.0	MIT License
+typing-extensions	4.16.0	PSF-2.0
+urllib3	2.8.1	MIT

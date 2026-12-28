@@ -1,0 +1,507 @@
+{
+  "dataset": "NS",
+  "selected_on_validation": "E5 + catalog",
+  "training_examples": 52,
+  "classes": 40,
+  "validation": [
+    {
+      "model": "Word TF-IDF",
+      "routable": 52,
+      "total": 52,
+      "correct_first": 10,
+      "accepted": 27,
+      "correct_accepted": 6,
+      "missed_review": 0,
+      "max_predictions_per_class": 9,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": 0.19230769230769232,
+        "judged": 52,
+        "limit": 3,
+        "matched": 10,
+        "mrr": 0.16987179487179485,
+        "recall": 0.19230769230769232,
+        "returned": 106
+      },
+      "calibration": {
+        "min_pairs": 4,
+        "min_queries": 2,
+        "pairs": 52,
+        "queries": 52
+      },
+      "normal": 0.0,
+      "raised": 0.0,
+      "threshold_source": "validation"
+    },
+    {
+      "model": "Char TF-IDF",
+      "routable": 52,
+      "total": 52,
+      "correct_first": 13,
+      "accepted": 27,
+      "correct_accepted": 8,
+      "missed_review": 0,
+      "max_predictions_per_class": 6,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": 0.28846153846153844,
+        "judged": 52,
+        "limit": 3,
+        "matched": 15,
+        "mrr": 0.22435897435897434,
+        "recall": 0.28846153846153844,
+        "returned": 112
+      },
+      "calibration": {
+        "min_pairs": 4,
+        "min_queries": 2,
+        "pairs": 52,
+        "queries": 52
+      },
+      "normal": 0.0,
+      "raised": 0.056765396147966385,
+      "threshold_source": "validation"
+    },
+    {
+      "model": "E5 small",
+      "routable": 52,
+      "total": 52,
+      "correct_first": 15,
+      "accepted": 27,
+      "correct_accepted": 9,
+      "missed_review": 0,
+      "max_predictions_per_class": 6,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": 0.25,
+        "judged": 52,
+        "limit": 3,
+        "matched": 13,
+        "mrr": 0.21794871794871792,
+        "recall": 0.25,
+        "returned": 80
+      },
+      "calibration": {
+        "min_pairs": 4,
+        "min_queries": 2,
+        "pairs": 52,
+        "queries": 52
+      },
+      "normal": 0.8567747473716736,
+      "raised": 0.8699221014976501,
+      "threshold_source": "validation"
+    },
+    {
+      "model": "E5 + Linfa",
+      "routable": 52,
+      "total": 52,
+      "correct_first": 15,
+      "accepted": 27,
+      "correct_accepted": 15,
+      "missed_review": 0,
+      "max_predictions_per_class": 8,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": 0.34615384615384615,
+        "judged": 52,
+        "limit": 3,
+        "matched": 18,
+        "mrr": 0.24679487179487178,
+        "recall": 0.34615384615384615,
+        "returned": 104
+      },
+      "calibration": {
+        "min_pairs": 4,
+        "min_queries": 2,
+        "pairs": 52,
+        "queries": 52
+      },
+      "normal": 0.8567747473716736,
+      "raised": 0.8699221014976501,
+      "threshold_source": "validation"
+    },
+    {
+      "model": "E5 + catalog",
+      "routable": 52,
+      "total": 52,
+      "correct_first": 27,
+      "accepted": 27,
+      "correct_accepted": 20,
+      "missed_review": 0,
+      "max_predictions_per_class": 4,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": 0.46153846153846156,
+        "judged": 52,
+        "limit": 3,
+        "matched": 24,
+        "mrr": 0.38461538461538464,
+        "recall": 0.46153846153846156,
+        "returned": 100
+      },
+      "calibration": {
+        "min_pairs": 4,
+        "min_queries": 2,
+        "pairs": 52,
+        "queries": 52
+      },
+      "normal": 0.8567747473716736,
+      "raised": 0.8699221014976501,
+      "threshold_source": "validation"
+    },
+    {
+      "model": "Qwen3 4B · local · few-shot",
+      "routable": 52,
+      "total": 52,
+      "correct_first": 42,
+      "accepted": 52,
+      "correct_accepted": 42,
+      "missed_review": 0,
+      "max_predictions_per_class": 3,
+      "candidates": [],
+      "recommendations": null
+    }
+  ],
+  "test": [
+    {
+      "model": "Word TF-IDF",
+      "routable": 52,
+      "total": 52,
+      "correct_first": 11,
+      "accepted": 26,
+      "correct_accepted": 8,
+      "missed_review": 0,
+      "max_predictions_per_class": 3,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": 0.17307692307692307,
+        "judged": 52,
+        "limit": 3,
+        "matched": 9,
+        "mrr": 0.14423076923076922,
+        "recall": 0.17307692307692307,
+        "returned": 107
+      }
+    },
+    {
+      "model": "Char TF-IDF",
+      "routable": 52,
+      "total": 52,
+      "correct_first": 15,
+      "accepted": 31,
+      "correct_accepted": 8,
+      "missed_review": 0,
+      "max_predictions_per_class": 4,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": 0.23076923076923078,
+        "judged": 52,
+        "limit": 3,
+        "matched": 12,
+        "mrr": 0.19230769230769232,
+        "recall": 0.23076923076923078,
+        "returned": 114
+      }
+    },
+    {
+      "model": "E5 small",
+      "routable": 52,
+      "total": 52,
+      "correct_first": 21,
+      "accepted": 25,
+      "correct_accepted": 12,
+      "missed_review": 0,
+      "max_predictions_per_class": 4,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": 0.40384615384615385,
+        "judged": 52,
+        "limit": 3,
+        "matched": 21,
+        "mrr": 0.3333333333333333,
+        "recall": 0.40384615384615385,
+        "returned": 90
+      }
+    },
+    {
+      "model": "E5 + Linfa",
+      "routable": 52,
+      "total": 52,
+      "correct_first": 14,
+      "accepted": 26,
+      "correct_accepted": 13,
+      "missed_review": 0,
+      "max_predictions_per_class": 7,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": 0.4807692307692308,
+        "judged": 52,
+        "limit": 3,
+        "matched": 25,
+        "mrr": 0.36217948717948717,
+        "recall": 0.4807692307692308,
+        "returned": 107
+      }
+    },
+    {
+      "model": "E5 + catalog",
+      "routable": 52,
+      "total": 52,
+      "correct_first": 30,
+      "accepted": 25,
+      "correct_accepted": 21,
+      "missed_review": 0,
+      "max_predictions_per_class": 3,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": 0.5,
+        "judged": 52,
+        "limit": 3,
+        "matched": 26,
+        "mrr": 0.43589743589743585,
+        "recall": 0.5,
+        "returned": 98
+      }
+    },
+    {
+      "model": "Qwen3 4B · local · few-shot",
+      "routable": 52,
+      "total": 52,
+      "correct_first": 44,
+      "accepted": 50,
+      "correct_accepted": 44,
+      "missed_review": 0,
+      "max_predictions_per_class": 3,
+      "candidates": [],
+      "recommendations": null
+    }
+  ],
+  "blind": [
+    {
+      "model": "Word TF-IDF",
+      "routable": 80,
+      "total": 80,
+      "correct_first": 24,
+      "accepted": 55,
+      "correct_accepted": 23,
+      "missed_review": 0,
+      "max_predictions_per_class": 13,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": null,
+        "judged": 0,
+        "limit": 3,
+        "matched": 0,
+        "mrr": null,
+        "recall": null,
+        "returned": 0
+      }
+    },
+    {
+      "model": "Char TF-IDF",
+      "routable": 80,
+      "total": 80,
+      "correct_first": 32,
+      "accepted": 59,
+      "correct_accepted": 30,
+      "missed_review": 0,
+      "max_predictions_per_class": 9,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": null,
+        "judged": 0,
+        "limit": 3,
+        "matched": 0,
+        "mrr": null,
+        "recall": null,
+        "returned": 0
+      }
+    },
+    {
+      "model": "E5 small",
+      "routable": 80,
+      "total": 80,
+      "correct_first": 33,
+      "accepted": 34,
+      "correct_accepted": 22,
+      "missed_review": 0,
+      "max_predictions_per_class": 5,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": null,
+        "judged": 0,
+        "limit": 3,
+        "matched": 0,
+        "mrr": null,
+        "recall": null,
+        "returned": 0
+      }
+    },
+    {
+      "model": "E5 + Linfa",
+      "routable": 80,
+      "total": 80,
+      "correct_first": 10,
+      "accepted": 51,
+      "correct_accepted": 10,
+      "missed_review": 0,
+      "max_predictions_per_class": 14,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": null,
+        "judged": 0,
+        "limit": 3,
+        "matched": 0,
+        "mrr": null,
+        "recall": null,
+        "returned": 0
+      }
+    },
+    {
+      "model": "E5 + catalog",
+      "routable": 80,
+      "total": 80,
+      "correct_first": 51,
+      "accepted": 48,
+      "correct_accepted": 35,
+      "missed_review": 0,
+      "max_predictions_per_class": 5,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": null,
+        "judged": 0,
+        "limit": 3,
+        "matched": 0,
+        "mrr": null,
+        "recall": null,
+        "returned": 0
+      }
+    },
+    {
+      "model": "Qwen3 4B · local · few-shot",
+      "routable": 80,
+      "total": 80,
+      "correct_first": 75,
+      "accepted": 80,
+      "correct_accepted": 75,
+      "missed_review": 0,
+      "max_predictions_per_class": 5,
+      "candidates": [],
+      "recommendations": null
+    }
+  ],
+  "challenge": [
+    {
+      "model": "Word TF-IDF",
+      "routable": 9,
+      "total": 18,
+      "correct_first": 3,
+      "accepted": 8,
+      "correct_accepted": 1,
+      "missed_review": 3,
+      "max_predictions_per_class": 2,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": null,
+        "judged": 0,
+        "limit": 3,
+        "matched": 0,
+        "mrr": null,
+        "recall": null,
+        "returned": 0
+      }
+    },
+    {
+      "model": "Char TF-IDF",
+      "routable": 9,
+      "total": 18,
+      "correct_first": 4,
+      "accepted": 12,
+      "correct_accepted": 3,
+      "missed_review": 5,
+      "max_predictions_per_class": 4,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": null,
+        "judged": 0,
+        "limit": 3,
+        "matched": 0,
+        "mrr": null,
+        "recall": null,
+        "returned": 0
+      }
+    },
+    {
+      "model": "E5 small",
+      "routable": 9,
+      "total": 18,
+      "correct_first": 4,
+      "accepted": 9,
+      "correct_accepted": 3,
+      "missed_review": 3,
+      "max_predictions_per_class": 3,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": null,
+        "judged": 0,
+        "limit": 3,
+        "matched": 0,
+        "mrr": null,
+        "recall": null,
+        "returned": 0
+      }
+    },
+    {
+      "model": "E5 + Linfa",
+      "routable": 9,
+      "total": 18,
+      "correct_first": 8,
+      "accepted": 11,
+      "correct_accepted": 6,
+      "missed_review": 4,
+      "max_predictions_per_class": 4,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": null,
+        "judged": 0,
+        "limit": 3,
+        "matched": 0,
+        "mrr": null,
+        "recall": null,
+        "returned": 0
+      }
+    },
+    {
+      "model": "E5 + catalog",
+      "routable": 9,
+      "total": 18,
+      "correct_first": 6,
+      "accepted": 6,
+      "correct_accepted": 4,
+      "missed_review": 2,
+      "max_predictions_per_class": 2,
+      "candidates": [],
+      "recommendations": {
+        "hit_rate": null,
+        "judged": 0,
+        "limit": 3,
+        "matched": 0,
+        "mrr": null,
+        "recall": null,
+        "returned": 0
+      }
+    },
+    {
+      "model": "Qwen3 4B · local · few-shot",
+      "routable": 9,
+      "total": 18,
+      "correct_first": 6,
+      "accepted": 13,
+      "correct_accepted": 6,
+      "missed_review": 4,
+      "max_predictions_per_class": 3,
+      "candidates": [],
+      "recommendations": null
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "blind": [
+    {
+      "accuracy": 0.3,
+      "adapter_sha256": null,
+      "correct": 24,
+      "coverage": 0.6875,
+      "filtered_hit_rate": null,
+      "judged": 0,
+      "macro_f1": 0.27785570638511814,
+      "n": 80,
+      "name": "Word TF-IDF",
+      "precision_accepted": 0.41818181818181815,
+      "recall_at_3": null,
+      "recommendations": {
+        "hit_rate": null,
+        "judged": 0,
+        "limit": 3,
+        "matched": 0,
+        "mrr": null,
+        "recall": null,
+        "returned": 0
+      }
+    },
+    {
+      "accuracy": 0.4,
+      "adapter_sha256": null,
+      "correct": 32,
+      "coverage": 0.7375,
+      "filtered_hit_rate": null,
+      "judged": 0,
+      "macro_f1": 0.4192857142857143,
+      "n": 80,
+      "name": "Char TF-IDF",
+      "precision_accepted": 0.5084745762711864,
+      "recall_at_3": null,
+      "recommendations": {
+        "hit_rate": null,
+        "judged": 0,
+        "limit": 3,
+        "matched": 0,
+        "mrr": null,
+        "recall": null,
+        "returned": 0
+      }
+    },
+    {
+      "accuracy": 0.425,
+      "adapter_sha256": null,
+      "correct": 34,
+      "coverage": 0.7625,
+      "filtered_hit_rate": null,
+      "judged": 0,
+      "macro_f1": 0.46345238095238095,
+      "n": 80,
+      "name": "Hybrid TF-IDF",
+      "precision_accepted": 0.5245901639344263,
+      "recall_at_3": null,
+      "recommendations": {
+        "hit_rate": null,
+        "judged": 0,
+        "limit": 3,
+        "matched": 0,
+        "mrr": null,
+        "recall": null,
+        "returned": 0
+      }
+    }
+  ],
+  "challenge": [
+    {
+      "accuracy": 0.3333333333333333,
+      "adapter_sha256": null,
+      "correct": 3,
+      "coverage": 0.4444444444444444,
+      "filtered_hit_rate": null,
+      "judged": 0,
+      "macro_f1": 0.21666666666666665,
+      "n": 9,
+      "name": "Word TF-IDF",
+      "precision_accepted": 0.125,
+      "recall_at_3": null,
+      "recommendations": {
+        "hit_rate": null,
+        "judged": 0,
+        "limit": 3,
+        "matched": 0,
+        "mrr": null,
+        "recall": null,
+        "returned": 0
+      }
+    },
+    {
+      "accuracy": 0.4444444444444444,
+      "adapter_sha256": null,
+      "correct": 4,
+      "coverage": 0.6666666666666666,
+      "filtered_hit_rate": null,
+      "judged": 0,
+      "macro_f1": 0.2740740740740741,
+      "n": 9,
+      "name": "Char TF-IDF",
+      "precision_accepted": 0.25,
+      "recall_at_3": null,
+      "recommendations": {
+        "hit_rate": null,
+        "judged": 0,
+        "limit": 3,
+        "matched": 0,
+        "mrr": null,
+        "recall": null,
+        "returned": 0
+      }
+    },
+    {
+      "accuracy": 0.5555555555555556,
+      "adapter_sha256": null,
+      "correct": 5,
+      "coverage": 0.5555555555555556,
+      "filtered_hit_rate": null,
+      "judged": 0,
+      "macro_f1": 0.3916666666666666,
+      "n": 9,
+      "name": "Hybrid TF-IDF",
+      "precision_accepted": 0.3,
+      "recall_at_3": null,
+      "recommendations": {
+        "hit_rate": null,
+        "judged": 0,
+        "limit": 3,
+        "matched": 0,
+        "mrr": null,
+        "recall": null,
+        "returned": 0
+      }
+    }
+  ],
+  "project": "NS",
+  "selected": "Char TF-IDF",
+  "test": [
+    {
+      "accuracy": 0.21153846153846154,
+      "adapter_sha256": null,
+      "correct": 11,
+      "coverage": 0.5,
+      "filtered_hit_rate": 0.17307692307692307,
+      "judged": 52,
+      "macro_f1": 0.12755952380952382,
+      "n": 52,
+      "name": "Word TF-IDF",
+      "precision_accepted": 0.3076923076923077,
+      "recall_at_3": 0.19230769230769232,
+      "recommendations": {
+        "hit_rate": 0.17307692307692307,
+        "judged": 52,
+        "limit": 3,
+        "matched": 9,
+        "mrr": 0.14423076923076922,
+        "recall": 0.17307692307692307,
+        "returned": 107
+      }
+    },
+    {
+      "accuracy": 0.28846153846153844,
+      "adapter_sha256": null,
+      "correct": 15,
+      "coverage": 0.5961538461538461,
+      "filtered_hit_rate": 0.23076923076923078,
+      "judged": 52,
+      "macro_f1": 0.18956349206349207,
+      "n": 52,
+      "name": "Char TF-IDF",
+      "precision_accepted": 0.25806451612903225,
+      "recall_at_3": 0.2692307692307692,
+      "recommendations": {
+        "hit_rate": 0.23076923076923078,
+        "judged": 52,
+        "limit": 3,
+        "matched": 12,
+        "mrr": 0.19230769230769232,
+        "recall": 0.23076923076923078,
+        "returned": 114
+      }
+    },
+    {
+      "accuracy": 0.28846153846153844,
+      "adapter_sha256": null,
+      "correct": 15,
+      "coverage": 0.5961538461538461,
+      "filtered_hit_rate": 0.25,
+      "judged": 52,
+      "macro_f1": 0.19206349206349208,
+      "n": 52,
+      "name": "Hybrid TF-IDF",
+      "precision_accepted": 0.2903225806451613,
+      "recall_at_3": 0.28846153846153844,
+      "recommendations": {
+        "hit_rate": 0.25,
+        "judged": 52,
+        "limit": 3,
+        "matched": 13,
+        "mrr": 0.19871794871794873,
+        "recall": 0.25,
+        "returned": 112
+      }
+    }
+  ],
+  "train": 52,
+  "tuning": {
+    "hybrid": true,
+    "min_df": 1,
+    "quantile": 0.5
+  },
+  "validation": [
+    {
+      "accuracy": 0.19230769230769232,
+      "adapter_sha256": null,
+      "correct": 10,
+      "coverage": 0.5192307692307693,
+      "filtered_hit_rate": 0.19230769230769232,
+      "judged": 52,
+      "macro_f1": 0.12728174603174602,
+      "n": 52,
+      "name": "Word TF-IDF",
+      "precision_accepted": 0.2222222222222222,
+      "recall_at_3": 0.23076923076923078,
+      "recommendations": {
+        "hit_rate": 0.19230769230769232,
+        "judged": 52,
+        "limit": 3,
+        "matched": 10,
+        "mrr": 0.16987179487179485,
+        "recall": 0.19230769230769232,
+        "returned": 106
+      }
+    },
+    {
+      "accuracy": 0.25,
+      "adapter_sha256": null,
+      "correct": 13,
+      "coverage": 0.5192307692307693,
+      "filtered_hit_rate": 0.28846153846153844,
+      "judged": 52,
+      "macro_f1": 0.20704545454545453,
+      "n": 52,
+      "name": "Char TF-IDF",
+      "precision_accepted": 0.2962962962962963,
+      "recall_at_3": 0.28846153846153844,
+      "recommendations": {
+        "hit_rate": 0.28846153846153844,
+        "judged": 52,
+        "limit": 3,
+        "matched": 15,
+        "mrr": 0.22435897435897434,
+        "recall": 0.28846153846153844,
+        "returned": 112
+      }
+    },
+    {
+      "accuracy": 0.25,
+      "adapter_sha256": null,
+      "correct": 13,
+      "coverage": 0.5192307692307693,
+      "filtered_hit_rate": 0.3076923076923077,
+      "judged": 52,
+      "macro_f1": 0.18333333333333335,
+      "n": 52,
+      "name": "Hybrid TF-IDF",
+      "precision_accepted": 0.2962962962962963,
+      "recall_at_3": 0.3269230769230769,
+      "recommendations": {
+        "hit_rate": 0.3076923076923077,
+        "judged": 52,
+        "limit": 3,
+        "matched": 16,
+        "mrr": 0.2243589743589744,
+        "recall": 0.3076923076923077,
+        "returned": 113
+      }
+    }
+  ]
+}

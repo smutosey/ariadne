@@ -1,0 +1,11 @@
+# Apply after the optional model overlays to remove every local build target.
+services:
+  workspace:
+    image: ghcr.io/smutosey/ariadne:0.1.0${ARIADNE_REGISTRY_VARIANT:-}
+    build: !reset null
+  fixture:
+    image: ghcr.io/smutosey/ariadne-jira-fixture:0.1.0
+    build: !reset null
+  lab:
+    image: ghcr.io/smutosey/ariadne:0.1.0
+    build: !reset null

@@ -1,0 +1,79 @@
+{
+  "expand": "projects",
+  "projects": [
+    {
+      "id": "97001",
+      "key": "META",
+      "name": "Synthetic service desk",
+      "issuetypes": [
+        {
+          "id": "10001",
+          "name": "Incident",
+          "subtask": false,
+          "fields": {
+            "summary": {
+              "required": true,
+              "schema": {
+                "type": "string",
+                "system": "summary"
+              },
+              "name": "Summary",
+              "operations": [
+                "set"
+              ]
+            },
+            "description": {
+              "required": false,
+              "schema": {
+                "type": "string",
+                "system": "description"
+              },
+              "name": "Description",
+              "operations": [
+                "set"
+              ]
+            },
+            "labels": {
+              "required": false,
+              "schema": {
+                "type": "array",
+                "items": "string",
+                "system": "labels"
+              },
+              "name": "Labels",
+              "operations": [
+                "add",
+                "set",
+                "remove"
+              ]
+            },
+            "components": {
+              "required": false,
+              "schema": {
+                "type": "array",
+                "items": "component",
+                "system": "components"
+              },
+              "name": "Components",
+              "operations": [
+                "add",
+                "set",
+                "remove"
+              ],
+              "allowedValues": [
+                {
+                  "id": "711",
+                  "name": "Connectivity"
+                },
+                {
+                  "id": "712",
+                  "name": "Billing"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

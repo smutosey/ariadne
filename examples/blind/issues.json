@@ -1,0 +1,642 @@
+[
+  {
+    "id": "BL-001",
+    "language": "en",
+    "features": {
+      "summary": "Changes I didn't make",
+      "description": "My account history shows a new API key created from an unfamiliar device on Sunday. I haven't signed in since Friday."
+    }
+  },
+  {
+    "id": "BL-002",
+    "language": "ru",
+    "features": {
+      "summary": "Не приходят письма о комментариях",
+      "description": "В приложении вижу все ответы, почтовые уведомления включены. В ящике и спаме за неделю ни одного письма."
+    }
+  },
+  {
+    "id": "BL-003",
+    "language": "ru",
+    "features": {
+      "summary": "На вторичном узле старые цены",
+      "description": "На основной базе вижу утренние правки, а на сервере для чтения всё ещё вчерашний прайс. Разрыв между узлами растёт."
+    }
+  },
+  {
+    "id": "BL-004",
+    "language": "en",
+    "features": {
+      "summary": "Snapshots keep aborting",
+      "description": "The nightly backup starts on time but exits with a checksum error halfway through. We have plenty of free disk space."
+    }
+  },
+  {
+    "id": "BL-005",
+    "language": "ru",
+    "features": {
+      "summary": "Дома не открывается интранет",
+      "description": "Клиент VPN пишет, что подключён, но внутренние адреса с домашнего ноутбука недоступны. В офисе всё работает."
+    }
+  },
+  {
+    "id": "BL-006",
+    "language": "ru",
+    "features": {
+      "summary": "Хочу убрать письма о лайках",
+      "description": "Как отключить уведомления о реакциях во всех проектах? Упоминания по почте хочу оставить."
+    }
+  },
+  {
+    "id": "BL-007",
+    "language": "en",
+    "features": {
+      "summary": "API completely down",
+      "description": "Every endpoint returns a gateway error, including the health check. Both regions stopped serving traffic at the same time."
+    }
+  },
+  {
+    "id": "BL-008",
+    "language": "en",
+    "features": {
+      "summary": "Follow only my own threads",
+      "description": "I'm getting updates for every discussion in the group. Where do I opt out of the general feed while keeping replies to my posts?"
+    }
+  },
+  {
+    "id": "BL-009",
+    "language": "en",
+    "features": {
+      "summary": "No artifact for release",
+      "description": "The automated build goes green on every commit but the packaging stage gets skipped for tags. We need the binary for today's release."
+    }
+  },
+  {
+    "id": "BL-010",
+    "language": "ru",
+    "features": {
+      "summary": "Нужна справка для визы",
+      "description": "Консульство просит подтвердить, что я работаю у вас с сентября. Можно получить на бланке с указанием должности?"
+    }
+  },
+  {
+    "id": "BL-011",
+    "language": "en",
+    "features": {
+      "summary": "Back at work a day early",
+      "description": "I came back from parental leave on Thursday. My absence record still includes Thursday and needs to end on Wednesday."
+    }
+  },
+  {
+    "id": "BL-012",
+    "language": "en",
+    "features": {
+      "summary": "Standby falling behind",
+      "description": "The primary is shipping logs fine but the follower is still replaying changes from lunchtime. Can we get it caught up before tonight's switchover?"
+    }
+  },
+  {
+    "id": "BL-013",
+    "language": "ru",
+    "features": {
+      "summary": "Не закрывается вводный курс",
+      "description": "Сегодня мой первый рабочий день, инструктаж уже прошла. В списке задач новичка этот пункт так и висит невыполненным."
+    }
+  },
+  {
+    "id": "BL-014",
+    "language": "ru",
+    "features": {
+      "summary": "Хотим перейти на базовый тариф",
+      "description": "Расширенная аналитика нам больше не нужна. Как понизить тариф с начала следующего расчётного месяца?"
+    }
+  },
+  {
+    "id": "BL-015",
+    "language": "ru",
+    "features": {
+      "summary": "Неверные реквизиты в счёте",
+      "description": "За апрель выставили счёт на старое юрлицо. Пришлите исправленный экземпляр для бухгалтерии."
+    }
+  },
+  {
+    "id": "BL-016",
+    "language": "ru",
+    "features": {
+      "summary": "Поиск не видит новую страницу",
+      "description": "В нашем пространстве вчера добавили инструкцию по возвратам. По прямой ссылке открывается, а по точному заголовку ничего не находится."
+    }
+  },
+  {
+    "id": "BL-017",
+    "language": "ru",
+    "features": {
+      "summary": "Слишком рано предупреждает о расходах",
+      "description": "Сейчас сигнал о бюджете срабатывает на половине лимита. Хотим получать его только при достижении девяноста процентов."
+    }
+  },
+  {
+    "id": "BL-018",
+    "language": "en",
+    "features": {
+      "summary": "Checkout rejects company card",
+      "description": "I'm trying to pay for our first ten seats. After I approve the transaction in the banking app the site says authorization failed."
+    }
+  },
+  {
+    "id": "BL-019",
+    "language": "ru",
+    "features": {
+      "summary": "Страницы открываются по полминуты",
+      "description": "Даже пустая карточка грузится секунд тридцать. К концу ожидания данные всё же появляются, ошибок нет."
+    }
+  },
+  {
+    "id": "BL-020",
+    "language": "ru",
+    "features": {
+      "summary": "Телефон попадает в адрес",
+      "description": "В источнике переименовали столбец с номером клиента. Как заново сопоставить поля при синхронизации, чтобы номер попадал в телефон?"
+    }
+  },
+  {
+    "id": "BL-021",
+    "language": "en",
+    "features": {
+      "summary": "Warehouse link drops on test",
+      "description": "I'm adding a MySQL source to our sync tool. The same credentials work in a SQL client but the connector says it can't reach the server."
+    }
+  },
+  {
+    "id": "BL-022",
+    "language": "ru",
+    "features": {
+      "summary": "Слетела привязка CRM",
+      "description": "Перестали подтягиваться сделки из отдела продаж. При попытке заново дать доступ интеграции получаю ошибку OAuth."
+    }
+  },
+  {
+    "id": "BL-023",
+    "language": "en",
+    "features": {
+      "summary": "Uploads hit the quota",
+      "description": "The media bucket refuses new photos because we used up our space allowance. Removing a few old albums only bought us an hour."
+    }
+  },
+  {
+    "id": "BL-024",
+    "language": "ru",
+    "features": {
+      "summary": "Перенос отпуска на неделю",
+      "description": "Отпуск согласовали со второго июня, но билеты нашлись только на девятое. Прошу сдвинуть начало и конец на семь дней."
+    }
+  },
+  {
+    "id": "BL-025",
+    "language": "en",
+    "features": {
+      "summary": "Switch to annual billing",
+      "description": "We're on the monthly starter tier and want the professional package for a full year. Can you apply the upgrade today?"
+    }
+  },
+  {
+    "id": "BL-026",
+    "language": "ru",
+    "features": {
+      "summary": "Нет ночной копии базы",
+      "description": "В журнале копирования третий раз подряд ошибка на этапе сжатия. Последняя точка восстановления за понедельник."
+    }
+  },
+  {
+    "id": "BL-027",
+    "language": "en",
+    "features": {
+      "summary": "Jobs piling up overnight",
+      "description": "The queue keeps accepting export tasks faster than the workers can finish them. The oldest pending job is now six hours old."
+    }
+  },
+  {
+    "id": "BL-028",
+    "language": "en",
+    "features": {
+      "summary": "Forgot my entry card",
+      "description": "I left my staff pass at home and can't get through the lobby gates. Can reception issue a temporary one for today?"
+    }
+  },
+  {
+    "id": "BL-029",
+    "language": "ru",
+    "features": {
+      "summary": "Пропуск перестал открывать дверь",
+      "description": "После замены карты меня пускает через главный вход, но на этаже считыватель мигает красным."
+    }
+  },
+  {
+    "id": "BL-030",
+    "language": "ru",
+    "features": {
+      "summary": "Участник может только читать",
+      "description": "Коллега уже в нашем пространстве, но не может править страницы. Где ему выдать права редактора?"
+    }
+  },
+  {
+    "id": "BL-031",
+    "language": "en",
+    "features": {
+      "summary": "New hire steps missing",
+      "description": "My starter pack says I should have a list of first week tasks in the employee portal. The page is empty and I don't know which forms to complete."
+    }
+  },
+  {
+    "id": "BL-032",
+    "language": "ru",
+    "features": {
+      "summary": "Чужой вход в мой аккаунт",
+      "description": "В истории вижу успешный вход ночью из другой страны. Я в это время спал и никаких новых устройств не подключал."
+    }
+  },
+  {
+    "id": "BL-033",
+    "language": "en",
+    "features": {
+      "summary": "Renew TLS before the weekend",
+      "description": "Our public gateway is still serving a certificate that expires on Saturday. Has the automatic renewal run?"
+    }
+  },
+  {
+    "id": "BL-034",
+    "language": "en",
+    "features": {
+      "summary": "Replay the first tour",
+      "description": "I skipped the walkthrough when I created our project space. Can I run it again to set up my first board?"
+    }
+  },
+  {
+    "id": "BL-035",
+    "language": "ru",
+    "features": {
+      "summary": "Ушёл создатель пространства",
+      "description": "Мы купили ещё один отдел, а его рабочая область осталась на бывшем директоре. Как сделать меня владельцем, сохранив все проекты?"
+    }
+  },
+  {
+    "id": "BL-036",
+    "language": "ru",
+    "features": {
+      "summary": "Сборка не доходит до тестов",
+      "description": "После слияния ветки CI падает на установке зависимостей. Локально проект компилируется."
+    }
+  },
+  {
+    "id": "BL-037",
+    "language": "en",
+    "features": {
+      "summary": "VPN disconnects every few minutes",
+      "description": "While working from a hotel I keep losing the secure connection to the office network. Regular internet stays up throughout."
+    }
+  },
+  {
+    "id": "BL-038",
+    "language": "ru",
+    "features": {
+      "summary": "Продление не проходит",
+      "description": "При попытке оплатить следующий месяц вижу отказ банка. С другой картой та же ошибка."
+    }
+  },
+  {
+    "id": "BL-039",
+    "language": "en",
+    "features": {
+      "summary": "Unexpected attachment from supplier",
+      "description": "A vendor emailed a zipped bill and asked me to enable macros. They denied sending it when I called, can you check for phishing?"
+    }
+  },
+  {
+    "id": "BL-040",
+    "language": "en",
+    "features": {
+      "summary": "Approvals going to my peer",
+      "description": "The directory lists my teammate as my manager. I report directly to the regional director, who should receive these approvals."
+    }
+  },
+  {
+    "id": "BL-041",
+    "language": "ru",
+    "features": {
+      "summary": "Не получается позвать подрядчика",
+      "description": "Отправил дизайнеру ссылку для вступления в нашу рабочую область. При переходе он сразу видит, что приглашение устарело."
+    }
+  },
+  {
+    "id": "BL-042",
+    "language": "en",
+    "features": {
+      "summary": "Mail arrives hours late",
+      "description": "The message about a mention at breakfast didn't reach my inbox until after lunch. The in-app alert was instant."
+    }
+  },
+  {
+    "id": "BL-043",
+    "language": "en",
+    "features": {
+      "summary": "Lost my second factor",
+      "description": "I replaced my phone and the authenticator no longer shows my work account. I can't log in to the staff portal without a code."
+    }
+  },
+  {
+    "id": "BL-044",
+    "language": "en",
+    "features": {
+      "summary": "Quoted line breaks break upload",
+      "description": "Our supplier puts multiline notes in double quotes in the product feed. The importer treats each new line as another item and rejects the file."
+    }
+  },
+  {
+    "id": "BL-045",
+    "language": "ru",
+    "features": {
+      "summary": "Не подключается источник PostgreSQL",
+      "description": "Настраиваю импорт остатков из базы магазина. Проверка соединения по указанному хосту и порту обрывается по таймауту."
+    }
+  },
+  {
+    "id": "BL-046",
+    "language": "en",
+    "features": {
+      "summary": "Missing billing document",
+      "description": "Our annual renewal went through last week. Where can I download the itemized tax invoice for that charge?"
+    }
+  },
+  {
+    "id": "BL-047",
+    "language": "ru",
+    "features": {
+      "summary": "Сессии ждут освобождения строки",
+      "description": "После массовой правки осталась открытая транзакция на таблице заказов. Остальные подключения висят в ожидании блокировки."
+    }
+  },
+  {
+    "id": "BL-048",
+    "language": "en",
+    "features": {
+      "summary": "Too many admins",
+      "description": "All six members of the design space can manage other users. I'd like to demote four of them to regular contributors."
+    }
+  },
+  {
+    "id": "BL-049",
+    "language": "ru",
+    "features": {
+      "summary": "Портал недоступен у всего отдела",
+      "description": "С десяти утра вместо главной страницы получаем 503. Проверили из дома и из офиса, никто не может открыть сайт."
+    }
+  },
+  {
+    "id": "BL-050",
+    "language": "ru",
+    "features": {
+      "summary": "Застрял в мастере настройки",
+      "description": "Только зарегистрировал пространство для студии. На шаге выбора шаблона жму «Далее», и меня возвращает к приветствию."
+    }
+  },
+  {
+    "id": "BL-051",
+    "language": "en",
+    "features": {
+      "summary": "Blank PDF from dashboard",
+      "description": "The weekly performance report looks fine in the browser. When I export it for the board, all the charts disappear."
+    }
+  },
+  {
+    "id": "BL-052",
+    "language": "en",
+    "features": {
+      "summary": "Match nested fields to columns",
+      "description": "The preview shows the incoming records correctly. I need to bind the postcode inside the shipping object to a flat destination column."
+    }
+  },
+  {
+    "id": "BL-053",
+    "language": "ru",
+    "features": {
+      "summary": "Отправил ведомость не тому адресату",
+      "description": "При отправке таблицы с зарплатами автоподстановка выбрала внешнего подрядчика. Он уже подтвердил получение файла."
+    }
+  },
+  {
+    "id": "BL-054",
+    "language": "en",
+    "features": {
+      "summary": "Latency spikes after lunch",
+      "description": "Requests to list projects used to finish in a fraction of a second. Now most take eight seconds but still return success."
+    }
+  },
+  {
+    "id": "BL-055",
+    "language": "en",
+    "features": {
+      "summary": "Deadlocks at checkout",
+      "description": "Two SQL updates grab the same pair of records in opposite order. The database rolls one of them back every few minutes."
+    }
+  },
+  {
+    "id": "BL-056",
+    "language": "en",
+    "features": {
+      "summary": "Handing over the studio",
+      "description": "I'm stepping down next Friday and need my deputy to take over as the primary owner of our shared space. The button next to her name is greyed out."
+    }
+  },
+  {
+    "id": "BL-057",
+    "language": "ru",
+    "features": {
+      "summary": "Больше некуда писать архивы",
+      "description": "На томе с выгрузками осталось ноль байт. Можно расширить диск до конца смены?"
+    }
+  },
+  {
+    "id": "BL-058",
+    "language": "ru",
+    "features": {
+      "summary": "Нужен доступ к сметам",
+      "description": "На общем сетевом диске вижу каталог смет, но открыть его не могу. Достаточно прав на чтение."
+    }
+  },
+  {
+    "id": "BL-059",
+    "language": "en",
+    "features": {
+      "summary": "Page us for sustained errors",
+      "description": "The monitor sends a warning for a single failed request. Can we set the trigger to ten failures within five minutes?"
+    }
+  },
+  {
+    "id": "BL-060",
+    "language": "en",
+    "features": {
+      "summary": "Draft stuck on saving",
+      "description": "My document has shown a spinning icon for twenty minutes since I inserted a table. The latest revision still predates that edit."
+    }
+  },
+  {
+    "id": "BL-061",
+    "language": "ru",
+    "features": {
+      "summary": "Растёт очередь фоновых задач",
+      "description": "Уже несколько тысяч заданий на обработку фото стоят в ожидании. Из восьми обработчиков занят только один."
+    }
+  },
+  {
+    "id": "BL-062",
+    "language": "ru",
+    "features": {
+      "summary": "Списали дважды",
+      "description": "За один месяц с карты ушли две одинаковые суммы. Верните, пожалуйста, второй платёж."
+    }
+  },
+  {
+    "id": "BL-063",
+    "language": "ru",
+    "features": {
+      "summary": "Браузер ругается на дату сертификата",
+      "description": "При открытии портала пишет, что защищённое соединение невозможно. Срок действия сертификата сайта закончился вчера, часы на ноутбуке верные."
+    }
+  },
+  {
+    "id": "BL-064",
+    "language": "en",
+    "features": {
+      "summary": "Can't put files in the team share",
+      "description": "I can browse the shared drive and download templates. Copying a completed form back into the department folder gives permission denied."
+    }
+  },
+  {
+    "id": "BL-065",
+    "language": "ru",
+    "features": {
+      "summary": "Антивирус изолировал файл",
+      "description": "На рабочем ноутбуке после запуска установщика всплыло предупреждение о трояне. Защитник пишет, что файл перемещён в карантин."
+    }
+  },
+  {
+    "id": "BL-066",
+    "language": "en",
+    "features": {
+      "summary": "Salesforce consent loop",
+      "description": "Each time I grant the sync app permission to read leads it sends me straight back to the consent screen. No accounts come across."
+    }
+  },
+  {
+    "id": "BL-067",
+    "language": "en",
+    "features": {
+      "summary": "Archived notes crowd out results",
+      "description": "I limited my search to active projects in our space. Every hit is still from an archived project."
+    }
+  },
+  {
+    "id": "BL-068",
+    "language": "ru",
+    "features": {
+      "summary": "В карточке остался прежний начальник",
+      "description": "После перевода в закупки я всё ещё числюсь у руководителя склада. Исправьте, пожалуйста, моё подчинение в оргструктуре."
+    }
+  },
+  {
+    "id": "BL-069",
+    "language": "ru",
+    "features": {
+      "summary": "Не пускает после смены пароля",
+      "description": "Новый пароль для корпоративной учётки принимается, но после ввода кода меня снова бросает на форму входа."
+    }
+  },
+  {
+    "id": "BL-070",
+    "language": "ru",
+    "features": {
+      "summary": "Пропадает конец заметки",
+      "description": "Дописываю абзац в редакторе и жму сохранить. Стоит заново открыть страницу, как остаётся только старый текст."
+    }
+  },
+  {
+    "id": "BL-071",
+    "language": "en",
+    "features": {
+      "summary": "Private notes visible to visitors",
+      "description": "I accidentally published our client interview notes with a public link. I took it down but two anonymous viewers had already opened it."
+    }
+  },
+  {
+    "id": "BL-072",
+    "language": "en",
+    "features": {
+      "summary": "Proof of employment for landlord",
+      "description": "The letting agent needs a signed letter confirming my job title and permanent contract. Could I get a copy by Friday?"
+    }
+  },
+  {
+    "id": "BL-073",
+    "language": "en",
+    "features": {
+      "summary": "Credit never arrived",
+      "description": "You approved a refund after we cancelled our prepaid year. It's been three weeks and the money still isn't back on my card."
+    }
+  },
+  {
+    "id": "BL-074",
+    "language": "en",
+    "features": {
+      "summary": "Wrong guest address",
+      "description": "I typed the wrong domain when I invited a reviewer to our project space. Can you cancel the pending invite so I can resend it?"
+    }
+  },
+  {
+    "id": "BL-075",
+    "language": "en",
+    "features": {
+      "summary": "Move weekly roundup to Friday",
+      "description": "Our team reviews the weekly summary before closing out the week. Could we get it on Friday afternoon instead of Monday morning?"
+    }
+  },
+  {
+    "id": "BL-076",
+    "language": "en",
+    "features": {
+      "summary": "Laptop agent blocked a script",
+      "description": "The protection software on my work computer flagged a suspicious process just after startup. It keeps showing a red warning on every reboot."
+    }
+  },
+  {
+    "id": "BL-077",
+    "language": "ru",
+    "features": {
+      "summary": "Сводка приходит среди ночи",
+      "description": "После переезда ежедневная подборка новостей приходит в три утра. Можно перенести её на девять по местному времени?"
+    }
+  },
+  {
+    "id": "BL-078",
+    "language": "ru",
+    "features": {
+      "summary": "Импорт склеивает столбцы",
+      "description": "Загружаю CSV с разделителем точка с запятой. В предпросмотре вся строка попадает в одну ячейку."
+    }
+  },
+  {
+    "id": "BL-079",
+    "language": "ru",
+    "features": {
+      "summary": "В отчёте задвоились продажи",
+      "description": "Сводная диаграмма за март считает каждый заказ дважды. В детализации суммы верные."
+    }
+  },
+  {
+    "id": "BL-080",
+    "language": "ru",
+    "features": {
+      "summary": "Странное письмо про премию",
+      "description": "Якобы от директора пришла ссылка на форму с просьбой ввести рабочий пароль. Адрес отправителя отличается на одну букву, ссылку не открывал."
+    }
+  }
+]

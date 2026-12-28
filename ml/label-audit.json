@@ -1,0 +1,46 @@
+{
+  "WEB": {
+    "project": "WEB",
+    "snapshot": "b3cfa0f3cc0940a1f7d15ca19789626594573d11011c81370c041ed7f881433e",
+    "total": 156,
+    "reasons": {
+      "unspecified_transfer_direction": 2,
+      "unspecified_package": 1,
+      "local_save_or_download": 1,
+      "login_or_autofill": 1,
+      "policy_or_network": 1
+    },
+    "flagged_by_split": {
+      "train": 2,
+      "validation": 1,
+      "test": 3
+    }
+  },
+  "INT": {
+    "project": "INT",
+    "snapshot": "f545f55d6f3c1462e1debb42a0db80101e1b225e194c1788aa201eda5040b8e0",
+    "total": 3098,
+    "reasons": {
+      "insufficient_intent_evidence": 291,
+      "calendar_overlap": 3,
+      "reverse_action": 60,
+      "room_booking_or_meeting": 71,
+      "pairing_context_unclear": 1,
+      "transfer_or_sync": 1,
+      "service_booking_or_calendar": 1
+    },
+    "flagged_by_split": {
+      "train": 281,
+      "validation": 46,
+      "test": 98,
+      "challenge": 3
+    }
+  },
+  "NS": {
+    "project": "NS",
+    "snapshot": "e1f1a61136a7f217c443ec55e41da117f3e56a6e6ae3b6ab3e5819a63083d593",
+    "total": 174,
+    "reasons": {},
+    "flagged_by_split": {}
+  }
+}

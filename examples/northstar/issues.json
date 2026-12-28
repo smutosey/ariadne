@@ -1,0 +1,1568 @@
+[
+  {
+    "id": "NS-0001",
+    "created_at": "2025-02-03T09:15:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Коллеги не могут открыть мой отчёт",
+      "description": "Открыл доступ к сводке по продлениям всей группе продаж. Участники видят название в общем разделе, но при открытии получают отказ. У меня всё работает."
+    }
+  },
+  {
+    "id": "NS-0092",
+    "created_at": "2025-02-03T09:22:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Не пускает на этаж",
+      "description": "На турникете при прикладывании карты горит Badge expired, хотя пропуск выдали вчера."
+    }
+  },
+  {
+    "id": "NS-0002",
+    "created_at": "2025-02-03T11:51:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "После отпуска не пускает в рабочую сеть",
+      "description": "Клиент удалённого доступа пишет Client certificate expired ещё до запроса пароля. На ноутбуке время верное."
+    }
+  },
+  {
+    "id": "NS-0074",
+    "created_at": "2025-02-03T11:58:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Monday digest arrives on Sunday",
+      "description": "The weekly summary started arriving a day early after I changed the timezone."
+    }
+  },
+  {
+    "id": "NS-0096",
+    "created_at": "2025-02-03T12:12:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Перенос отпуска на неделю",
+      "description": "Руководитель согласовал перенос. Подскажите, как поправить даты уже одобренной заявки?"
+    }
+  },
+  {
+    "id": "NS-0083",
+    "created_at": "2025-02-03T12:26:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Странное письмо от руководства",
+      "description": "Пришла просьба срочно подтвердить зарплатные данные на незнакомом сайте. Ссылку не открывал."
+    }
+  },
+  {
+    "id": "NS-0003",
+    "created_at": "2025-02-03T15:28:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Деньги за отменённое продление не поступили",
+      "description": "Получили подтверждение возврата в начале месяца. В выписке по корпоративной карте зачисления до сих пор нет."
+    }
+  },
+  {
+    "id": "NS-0070",
+    "created_at": "2025-02-03T15:49:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Пустой план адаптации",
+      "description": "У стажёра в разделе первого рабочего дня ошибка Onboarding template missing."
+    }
+  },
+  {
+    "id": "NS-0004",
+    "created_at": "2025-02-04T09:25:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Сборка не может скачать библиотеку",
+      "description": "При установке зависимостей в журнале «403 Forbidden» на запрос к внутреннему реестру пакетов. С рабочего ноутбука та же версия доступна."
+    }
+  },
+  {
+    "id": "NS-0084",
+    "created_at": "2025-02-04T09:32:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Не открыть приглашение",
+      "description": "Письмо пришло, но ссылка на вступление в команду уже просрочена. Как получить новую?"
+    }
+  },
+  {
+    "id": "NS-0075",
+    "created_at": "2025-02-04T09:46:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Не узнаю действия в журнале",
+      "description": "От моего имени ночью выгрузили список клиентов. Я в это время не работал."
+    }
+  },
+  {
+    "id": "NS-0081",
+    "created_at": "2025-02-04T10:00:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Setup checklist keeps resetting",
+      "description": "Every time I finish the welcome tour our new workspace asks me to start it again."
+    }
+  },
+  {
+    "id": "NS-0005",
+    "created_at": "2025-02-04T11:41:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Вернулась половина суммы",
+      "description": "Согласовали возврат за два модуля, а деньги пришли только за один. В истории второй операции Refund amount exceeds balance."
+    }
+  },
+  {
+    "id": "NS-0067",
+    "created_at": "2025-02-04T12:02:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Пропадают правки в редакторе",
+      "description": "Сохраняю новую подпись оси, открываю график заново и вижу старую."
+    }
+  },
+  {
+    "id": "NS-0080",
+    "created_at": "2025-02-04T12:16:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Взаимная блокировка в базе",
+      "description": "При параллельной записи в таблицу событий транзакции откатываются с ошибкой deadlock detected."
+    }
+  },
+  {
+    "id": "NS-0006",
+    "created_at": "2025-02-04T14:45:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Лишние места в счёте",
+      "description": "На продление согласовано 20 лицензий, а в документе 27. Кнопка пересчёта выдаёт Seat count mismatch."
+    }
+  },
+  {
+    "id": "NS-0073",
+    "created_at": "2025-02-04T14:52:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Не получается перейти на старший тариф",
+      "description": "После выбора нового плана вижу Plan change unavailable. Нужен переход до продления."
+    }
+  },
+  {
+    "id": "NS-0086",
+    "created_at": "2025-02-04T15:06:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Оплата подписки не проходит",
+      "description": "При повторном списании появляется Card declined. Лимит уже подняли."
+    }
+  },
+  {
+    "id": "NS-0100",
+    "created_at": "2025-02-04T15:20:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Jobs waiting since noon",
+      "description": "The production workers stopped picking up scheduled archive jobs. The web app still works."
+    }
+  },
+  {
+    "id": "NS-0007",
+    "created_at": "2025-02-05T08:09:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Please reissue our renewal invoice",
+      "description": "The buyer line still shows our former legal name. The new name is already in the company profile."
+    }
+  },
+  {
+    "id": "NS-0071",
+    "created_at": "2025-02-05T08:16:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Антивирус изолировал файл",
+      "description": "Защитник обнаружил угрозу в скачанном архиве на рабочем ноутбуке. Проверьте устройство."
+    }
+  },
+  {
+    "id": "NS-0077",
+    "created_at": "2025-02-05T08:30:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Saved view missing in search",
+      "description": "I can open my saved view from Favorites. Searching its exact title returns nothing."
+    }
+  },
+  {
+    "id": "NS-0097",
+    "created_at": "2025-02-05T08:44:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Передача пространства",
+      "description": "При смене владельца вижу Owner transfer blocked. Преемник уже в команде."
+    }
+  },
+  {
+    "id": "NS-0008",
+    "created_at": "2025-02-05T11:43:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Two settled charges for one invoice",
+      "description": "Finance paid by wire and the saved card was charged later that day. Please reverse the card payment and keep our plan active."
+    }
+  },
+  {
+    "id": "NS-0093",
+    "created_at": "2025-02-05T11:50:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Threshold alert fires too early",
+      "description": "The rule should trigger above 90 percent. A new alert appeared when usage reached 80 percent."
+    }
+  },
+  {
+    "id": "NS-0091",
+    "created_at": "2025-02-05T12:04:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "CSV rejected at row 42",
+      "description": "A quoted product name contains a comma. The file importer treats it as an extra field."
+    }
+  },
+  {
+    "id": "NS-0009",
+    "created_at": "2025-02-05T14:36:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Stuck between the sign-in page and the partner console",
+      "description": "After I approve the request, the console flashes for a second and sends me back to the company login screen. This repeats in a private window."
+    }
+  },
+  {
+    "id": "NS-0072",
+    "created_at": "2025-02-05T14:57:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Отставание резервного узла",
+      "description": "После переключения стойки растёт задержка синхронизации, мониторинг пишет Replication lag exceeded."
+    }
+  },
+  {
+    "id": "NS-0090",
+    "created_at": "2025-02-05T15:11:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Просрочен сертификат портала",
+      "description": "Браузер показывает вчерашнюю дату окончания действия на основном сайте."
+    }
+  },
+  {
+    "id": "NS-0010",
+    "created_at": "2025-02-06T09:19:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Проверки висят в очереди с утра",
+      "description": "У трёх запросов на слияние в репозитории календаря пустые журналы. У всех один статус «Ожидание исполнителя». На соседнем проекте задания идут."
+    }
+  },
+  {
+    "id": "NS-0089",
+    "created_at": "2025-02-06T09:26:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Недоступны все разделы",
+      "description": "С утра на главной и в личном кабинете видим Service Unavailable."
+    }
+  },
+  {
+    "id": "NS-0011",
+    "created_at": "2025-02-06T11:20:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Сменил телефон, подтверждение приходит на старый",
+      "description": "Перенёс рабочие приложения, но в новом телефоне нет учётной записи для подтверждения входа. Старый аппарат уже сдал."
+    }
+  },
+  {
+    "id": "NS-0069",
+    "created_at": "2025-02-06T11:55:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "В карточке прежний руководитель",
+      "description": "Перешла в отдел внедрения в понедельник. Заявки по-прежнему уходят на согласование прошлому начальнику."
+    }
+  },
+  {
+    "id": "NS-0012",
+    "created_at": "2025-02-06T14:14:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Internal hostnames fail at home",
+      "description": "VPN status is connected. I can reach our test dashboard by its numeric address but the saved hostname cannot be resolved. Public sites work."
+    }
+  },
+  {
+    "id": "NS-0013",
+    "created_at": "2025-02-07T09:05:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Usage chart stops at Tuesday",
+      "description": "I can see new sessions in the activity feed. The weekly usage dashboard still shows Tuesday as the last refresh, even after I clear the date filter."
+    }
+  },
+  {
+    "id": "NS-0014",
+    "created_at": "2025-02-07T11:08:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Нет счёта за продление",
+      "description": "У нас завтра последний день оплаты. В кабинете только счета за прошлый квартал, пришлите новый для бухгалтерии."
+    }
+  },
+  {
+    "id": "NS-0087",
+    "created_at": "2025-02-07T11:15:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Database source unreachable",
+      "description": "The connection test for our read replica stopped working after the host address changed."
+    }
+  },
+  {
+    "id": "NS-0085",
+    "created_at": "2025-02-07T11:29:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Не могу отписаться",
+      "description": "Снимаю подписку на события старой команды, но после обновления галочка возвращается."
+    }
+  },
+  {
+    "id": "NS-0068",
+    "created_at": "2025-02-07T11:43:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Права участника",
+      "description": "Назначаю менеджера администратором пространства, появляется Role assignment failed."
+    }
+  },
+  {
+    "id": "NS-0015",
+    "created_at": "2025-02-07T15:15:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Не могу начать смену",
+      "description": "Перед планёркой несколько раз ввёл старый пароль. Теперь на странице единого входа Account temporarily locked."
+    }
+  },
+  {
+    "id": "NS-0095",
+    "created_at": "2025-02-07T15:36:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Source mapping is stale",
+      "description": "The warehouse team replaced customer_code with account_code. The connector still asks for the old column."
+    }
+  },
+  {
+    "id": "NS-0076",
+    "created_at": "2025-02-07T15:50:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Read access for the pilot team",
+      "description": "Could you let me view the shared research folder until the pilot ends on Friday?"
+    }
+  },
+  {
+    "id": "NS-0016",
+    "created_at": "2025-02-08T08:12:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Из дома каждые десять минут теряется соединение",
+      "description": "Подключение к рабочей сети устанавливается сразу, потом значок меняет цвет на серый. Видеозвонок при этом продолжается."
+    }
+  },
+  {
+    "id": "NS-0094",
+    "created_at": "2025-02-08T08:19:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Object storage full",
+      "description": "The archive bucket hit its capacity limit overnight. New uploads are being rejected."
+    }
+  },
+  {
+    "id": "NS-0078",
+    "created_at": "2025-02-08T08:33:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Чужой адрес в копии",
+      "description": "По ошибке отправили внутреннюю сводку внешнему получателю. Нужна оценка инцидента."
+    }
+  },
+  {
+    "id": "NS-0017",
+    "created_at": "2025-02-08T11:34:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "В выгрузке пропали последние строки",
+      "description": "В отчёте по филиалам 1342 записи, в файле ровно тысяча. После скачивания на секунду появляется «Export limit reached»."
+    }
+  },
+  {
+    "id": "NS-0082",
+    "created_at": "2025-02-08T11:41:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Нет писем об авариях",
+      "description": "В центре уведомлений события есть, но почта дежурной группы с утра пустая."
+    }
+  },
+  {
+    "id": "NS-0079",
+    "created_at": "2025-02-08T11:55:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Employment confirmation for landlord",
+      "description": "Could I get a signed letter confirming my current role without salary details?"
+    }
+  },
+  {
+    "id": "NS-0099",
+    "created_at": "2025-02-08T12:09:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Права на выгрузку сделок",
+      "description": "После отзыва разрешений у приложения импорт из CRM остановился. Где заново разрешить чтение сделок?"
+    }
+  },
+  {
+    "id": "NS-0018",
+    "created_at": "2025-02-08T14:40:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Friday's release bundle is gone",
+      "description": "The packaging job passed before the weekend. QA approved it this morning, but the download link says the artifact expired on Sunday. Can we recover that exact build?"
+    }
+  },
+  {
+    "id": "NS-0098",
+    "created_at": "2025-02-08T15:01:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Долгое ожидание ответа",
+      "description": "Каталог открывается со второй попытки, мониторинг пишет High request latency."
+    }
+  },
+  {
+    "id": "NS-0088",
+    "created_at": "2025-02-08T15:15:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Не прошла проверка копии",
+      "description": "После создания резервной копии кластера вижу Backup verification failed."
+    }
+  },
+  {
+    "id": "NS-0019",
+    "created_at": "2025-02-09T08:04:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Потеряли установщик прошлой версии",
+      "description": "На странице успешной ночной сборки вместо кнопки загрузки «Artifacts have expired». Нужен установщик именно этой версии для воспроизведения дефекта."
+    }
+  },
+  {
+    "id": "NS-0104",
+    "created_at": "2025-02-09T08:11:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Кабинет еле открывается",
+      "description": "Каждый переход занимает почти минуту, но страницы всё же загружаются."
+    }
+  },
+  {
+    "id": "NS-0106",
+    "created_at": "2025-02-09T08:39:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Alert emails bouncing",
+      "description": "Our activity feed shows three alerts. The delivery history marks every email to the shared mailbox as bounced."
+    }
+  },
+  {
+    "id": "NS-0020",
+    "created_at": "2025-02-09T12:28:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Не открывается внутренний каталог по имени",
+      "description": "После подключения из гостиницы вижу DNS_PROBE_FINISHED_NXDOMAIN. По адресу из цифр каталог доступен, вчера в офисе всё работало."
+    }
+  },
+  {
+    "id": "NS-0120",
+    "created_at": "2025-02-09T12:35:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Не нахожу набор данных по названию",
+      "description": "В каталоге он есть, а строка поиска показывает No results found даже с полным именем."
+    }
+  },
+  {
+    "id": "NS-0128",
+    "created_at": "2025-02-09T12:49:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Ошибка чтения файла",
+      "description": "При загрузке каталога в CSV вижу Unexpected number of columns на второй строке."
+    }
+  },
+  {
+    "id": "NS-0021",
+    "created_at": "2025-02-09T15:23:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Включили в оплату гостевые доступы",
+      "description": "В счёте на следующий месяц посчитали всех участников, в том числе пятерых бесплатных гостей. Проверьте количество платных мест."
+    }
+  },
+  {
+    "id": "NS-0130",
+    "created_at": "2025-02-09T15:30:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Internal file exposed",
+      "description": "A confidential planning sheet was briefly visible through a public share. I revoked the link."
+    }
+  },
+  {
+    "id": "NS-0125",
+    "created_at": "2025-02-09T15:58:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Unexpected bulk download",
+      "description": "Audit history shows a large export by a dormant service account. Nobody on duty requested it."
+    }
+  },
+  {
+    "id": "NS-0022",
+    "created_at": "2025-02-10T08:42:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Please help me enrol a new authenticator",
+      "description": "My phone was replaced during repairs. I can still read mail on the laptop, but the sign-in prompt for the support console goes to the missing device."
+    }
+  },
+  {
+    "id": "NS-0101",
+    "created_at": "2025-02-10T08:49:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Invite link no longer works",
+      "description": "A partner opened our invitation this morning and the page said it had already been used."
+    }
+  },
+  {
+    "id": "NS-0114",
+    "created_at": "2025-02-10T09:03:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Cannot follow alerts",
+      "description": "I opted in to incident notices for our new workspace. My preferences still say unsubscribed."
+    }
+  },
+  {
+    "id": "NS-0105",
+    "created_at": "2025-02-10T09:17:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Запуск пилота",
+      "description": "В новом пространстве при выборе стартового шаблона ошибка Onboarding step unavailable."
+    }
+  },
+  {
+    "id": "NS-0023",
+    "created_at": "2025-02-10T11:47:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "No worker picks up the mobile tests",
+      "description": "The build finished in six minutes. The test job has spent an hour waiting for a worker with the mobile tag. Retrying puts it at the back of the queue."
+    }
+  },
+  {
+    "id": "NS-0133",
+    "created_at": "2025-02-10T11:54:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Зависли обновления записей",
+      "description": "В базе несколько транзакций ждут блокировку одной таблицы уже полчаса."
+    }
+  },
+  {
+    "id": "NS-0024",
+    "created_at": "2025-02-10T15:00:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Отказ в доступе к пакету оформления",
+      "description": "Перенесли репозиторий в другую группу. Теперь автоматическая сборка интерфейса останавливается на скачивании темы из закрытого хранилища. У служебной учётной записи нет прав на чтение."
+    }
+  },
+  {
+    "id": "NS-0127",
+    "created_at": "2025-02-10T15:07:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Не могу положить макеты в общую папку",
+      "description": "Файлы коллег вижу, а при копировании своего получаю Access denied."
+    }
+  },
+  {
+    "id": "NS-0108",
+    "created_at": "2025-02-10T15:21:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Застряли фоновые задачи",
+      "description": "В рабочем кластере растёт очередь обработки, пришло предупреждение Worker backlog exceeded."
+    }
+  },
+  {
+    "id": "NS-0134",
+    "created_at": "2025-02-10T15:35:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "CRM connector lost access",
+      "description": "The source says the consent grant has expired. How do I authorize the import again?"
+    }
+  },
+  {
+    "id": "NS-0025",
+    "created_at": "2025-02-11T09:20:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "После повторной оплаты два списания",
+      "description": "При первой попытке выдало Payment timeout, поэтому оплатили ещё раз. Банк подтвердил обе операции. Верните лишний платёж."
+    }
+  },
+  {
+    "id": "NS-0103",
+    "created_at": "2025-02-11T09:27:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Не записываются файлы",
+      "description": "На диске с данными базы ошибка No space left on device."
+    }
+  },
+  {
+    "id": "NS-0131",
+    "created_at": "2025-02-11T09:41:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Реплика сильно отстаёт",
+      "description": "В основной базе записи уже есть, на узле чтения данные отстают на сорок минут."
+    }
+  },
+  {
+    "id": "NS-0026",
+    "created_at": "2025-02-11T11:58:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Заблокировалась рабочая учётная запись",
+      "description": "Пока менял пароль, почтовый клиент несколько раз отправил прежний. Портал сообщает о блокировке из-за неудачных попыток входа."
+    }
+  },
+  {
+    "id": "NS-0102",
+    "created_at": "2025-02-11T12:19:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Портал недоступен",
+      "description": "У всей смены вместо главной страницы ошибка 503. Проверили с двух площадок."
+    }
+  },
+  {
+    "id": "NS-0027",
+    "created_at": "2025-02-11T15:15:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Скачивается только первая страница",
+      "description": "На экране у списка активных договоров восемь страниц. Выбрала «Выгрузить всё», но в таблице только первые пятьдесят договоров."
+    }
+  },
+  {
+    "id": "NS-0115",
+    "created_at": "2025-02-11T15:50:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Laptop quarantined",
+      "description": "The endpoint agent isolated my workstation after detecting suspicious activity in a document viewer."
+    }
+  },
+  {
+    "id": "NS-0028",
+    "created_at": "2025-02-12T09:09:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Shared forecast asks me to request access again",
+      "description": "My lead added me as a viewer yesterday. The link opens the workspace, then blocks the forecast. Other shared reports in that workspace load normally."
+    }
+  },
+  {
+    "id": "NS-0121",
+    "created_at": "2025-02-12T09:16:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Не формируется справка",
+      "description": "Для банка нужно подтверждение занятости. Кнопка выдаёт Letter generation failed."
+    }
+  },
+  {
+    "id": "NS-0124",
+    "created_at": "2025-02-12T09:30:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "График дайджеста",
+      "description": "Ставлю утреннюю рассылку на будни, при сохранении получаю Invalid schedule."
+    }
+  },
+  {
+    "id": "NS-0107",
+    "created_at": "2025-02-12T09:44:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Edited formula reverts",
+      "description": "After saving the revised calculation and reopening the editor, yesterday’s formula is back."
+    }
+  },
+  {
+    "id": "NS-0029",
+    "created_at": "2025-02-12T11:19:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Сумма зачисления меньше подтверждённой",
+      "description": "За отказ от годового тарифа обещали вернуть оплату за семь месяцев. По выписке вернули только за шесть. Прошу проверить разницу."
+    }
+  },
+  {
+    "id": "NS-0112",
+    "created_at": "2025-02-12T11:40:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Нет вводных заданий",
+      "description": "У нового аналитика сегодня первый день, но в плане адаптации нет обязательных встреч."
+    }
+  },
+  {
+    "id": "NS-0132",
+    "created_at": "2025-02-12T11:54:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Смена владельца",
+      "description": "Руководитель ушёл из компании. Помогите передать его рабочее пространство заместителю."
+    }
+  },
+  {
+    "id": "NS-0030",
+    "created_at": "2025-02-12T14:29:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "В счёте реквизиты филиала вместо головной компании",
+      "description": "При попытке сменить плательщика вижу Billing details locked. Помогите исправить документ до оплаты."
+    }
+  },
+  {
+    "id": "NS-0111",
+    "created_at": "2025-02-12T14:50:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Пропуск перестал открывать дверь",
+      "description": "На входе в переговорное крыло считыватель мигает красным. В здание с этой картой вошёл."
+    }
+  },
+  {
+    "id": "NS-0031",
+    "created_at": "2025-02-13T09:01:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "На панели поддержки всё ещё вчерашняя смена",
+      "description": "В очереди уже есть сегодняшние обращения, а на графике нагрузки их нет. При ручном обновлении вижу «Dataset refresh failed»."
+    }
+  },
+  {
+    "id": "NS-0113",
+    "created_at": "2025-02-13T09:08:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Unexpected payroll notice",
+      "description": "A message claiming to be from HR asks me to scan a QR code. The sender domain looks wrong."
+    }
+  },
+  {
+    "id": "NS-0032",
+    "created_at": "2025-02-13T11:58:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "April gap in billing history",
+      "description": "I can see the March and May subscription invoices. Where can I get the one in between?"
+    }
+  },
+  {
+    "id": "NS-0119",
+    "created_at": "2025-02-13T12:19:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Нужны права редактора",
+      "description": "Аналитик состоит в команде как наблюдатель. Смена роли не сохраняется."
+    }
+  },
+  {
+    "id": "NS-0109",
+    "created_at": "2025-02-13T12:33:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Expired site certificate",
+      "description": "Our uptime check says the public help site is serving an expired certificate after renewal."
+    }
+  },
+  {
+    "id": "NS-0033",
+    "created_at": "2025-02-13T15:27:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Истёк сертификат устройства для подключения из дома",
+      "description": "Клиент защищённого соединения сообщает, что срок действия сертификата этого компьютера закончился вчера. Корпоративный вход через браузер работает."
+    }
+  },
+  {
+    "id": "NS-0118",
+    "created_at": "2025-02-13T15:34:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Wrong manager in the directory",
+      "description": "My transfer went through last week but the org chart still lists the old lead."
+    }
+  },
+  {
+    "id": "NS-0034",
+    "created_at": "2025-02-14T08:44:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "База знаний бесконечно перенаправляет на вход",
+      "description": "Пароль принят, а дальше вкладка мигает и в итоге пишет Too many redirects. Коллега открыл ту же статью без проблем."
+    }
+  },
+  {
+    "id": "NS-0116",
+    "created_at": "2025-02-14T08:51:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Банк отклонил продление",
+      "description": "Разрешили оплату в интернете. Можно повторить списание за этот месяц?"
+    }
+  },
+  {
+    "id": "NS-0117",
+    "created_at": "2025-02-14T09:05:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Нужен тариф на всю компанию",
+      "description": "Два отдела переходят к нам в конце месяца. Как сменить командный тариф на корпоративный с первого числа?"
+    }
+  },
+  {
+    "id": "NS-0129",
+    "created_at": "2025-02-14T09:19:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Источник PostgreSQL",
+      "description": "При проверке подключения к витрине вижу Connection refused на порту 5432."
+    }
+  },
+  {
+    "id": "NS-0035",
+    "created_at": "2025-02-14T12:18:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Can you trace a credit?",
+      "description": "Support approved our refund for the storage add-on last week. Our bank needs a reference number to locate the funds."
+    }
+  },
+  {
+    "id": "NS-0123",
+    "created_at": "2025-02-14T12:25:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Shorten approved leave",
+      "description": "I am coming back on Wednesday instead of Friday. Could you update my time off?"
+    }
+  },
+  {
+    "id": "NS-0122",
+    "created_at": "2025-02-14T12:39:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Нет ночной копии",
+      "description": "Плановое резервирование базы оборвалось. Последний успешный снимок был позавчера."
+    }
+  },
+  {
+    "id": "NS-0036",
+    "created_at": "2025-02-14T14:05:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Private connection keeps dropping during file sync",
+      "description": "The VPN connects fine but closes halfway through downloading a test build. Reconnecting works for a few minutes."
+    }
+  },
+  {
+    "id": "NS-0110",
+    "created_at": "2025-02-14T14:12:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Изменили схему источника",
+      "description": "После переноса поля даты в другую таблицу коннектор пишет Mapped field not found."
+    }
+  },
+  {
+    "id": "NS-0126",
+    "created_at": "2025-02-14T14:40:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Условие оповещения",
+      "description": "При смене порога задержки на пять секунд редактор пишет Invalid threshold value."
+    }
+  },
+  {
+    "id": "NS-0037",
+    "created_at": "2025-02-15T08:43:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Не нашли документ для оплаты подписки",
+      "description": "Перешли на годовой тариф в пятницу. В разделе платежей до сих пор No invoices available. Можете выставить счёт вручную?"
+    }
+  },
+  {
+    "id": "NS-0143",
+    "created_at": "2025-02-15T08:50:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Switch to a smaller plan",
+      "description": "Our pilot ended. Please move this workspace to Starter when the current term ends."
+    }
+  },
+  {
+    "id": "NS-0161",
+    "created_at": "2025-02-15T09:04:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "New badge fails at the side entrance",
+      "description": "The lobby gate accepts my replacement card but the east door stays locked."
+    }
+  },
+  {
+    "id": "NS-0137",
+    "created_at": "2025-02-15T09:18:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Очередь не движется",
+      "description": "Фоновые задания по очистке зависли в ожидании. Уже накопилось триста задач."
+    }
+  },
+  {
+    "id": "NS-0038",
+    "created_at": "2025-02-15T11:14:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Quarterly CSV ends halfway through February",
+      "description": "The web report shows all three months. The exported file stops at row 5000. If I filter to March alone, those missing rows download correctly."
+    }
+  },
+  {
+    "id": "NS-0158",
+    "created_at": "2025-02-15T11:35:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Поиск не находит папку",
+      "description": "По прямой ссылке коллекция открывается, но поиск по полному названию пустой."
+    }
+  },
+  {
+    "id": "NS-0146",
+    "created_at": "2025-02-15T11:49:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Portal down across offices",
+      "description": "Even the public landing page returns a bad gateway error. Our status probe is red too."
+    }
+  },
+  {
+    "id": "NS-0039",
+    "created_at": "2025-02-15T14:28:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Не забрать архив отладочных символов",
+      "description": "Для разбора сбоя понадобился архив из сборки двухнедельной давности. В истории он отмечен как удалённый по сроку хранения, хотя журнал сборки сохранился."
+    }
+  },
+  {
+    "id": "NS-0147",
+    "created_at": "2025-02-15T14:35:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Первый запуск",
+      "description": "Создали пространство для филиала. Мастер настройки завис на выборе отрасли."
+    }
+  },
+  {
+    "id": "NS-0162",
+    "created_at": "2025-02-15T14:49:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Blocked writes",
+      "description": "A long transaction is holding a lock on the events table. Inserts have started timing out."
+    }
+  },
+  {
+    "id": "NS-0155",
+    "created_at": "2025-02-15T15:03:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Не подключается база склада",
+      "description": "Проверка соединения с внешней базой долго крутится и завершается по таймауту."
+    }
+  },
+  {
+    "id": "NS-0040",
+    "created_at": "2025-02-16T09:17:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Private dependency fetch fails on release branches",
+      "description": "The pipeline starts, but the package registry rejects the build account when it tries to pull our internal SDK. Public dependencies download fine."
+    }
+  },
+  {
+    "id": "NS-0151",
+    "created_at": "2025-02-16T09:24:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Orientation tasks are missing",
+      "description": "Our new support hire has a start date but no first-week checklist. Could HR assign it?"
+    }
+  },
+  {
+    "id": "NS-0041",
+    "created_at": "2025-02-16T11:07:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Кабинет опять просит войти",
+      "description": "Выбираю рабочий профиль, подтверждаю вход и снова вижу выбор профиля. Так по кругу уже третий раз."
+    }
+  },
+  {
+    "id": "NS-0148",
+    "created_at": "2025-02-16T11:42:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Файл ушёл за пределы компании",
+      "description": "После отправки клиенту внутреннего документа появилась тревога Sensitive data shared externally."
+    }
+  },
+  {
+    "id": "NS-0042",
+    "created_at": "2025-02-16T14:55:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Бухгалтерия отклонила счёт",
+      "description": "В адресе покупателя старый индекс и номер здания. Можно перевыставить по данным из карточки организации?"
+    }
+  },
+  {
+    "id": "NS-0157",
+    "created_at": "2025-02-16T15:02:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Не могу поменять начало отпуска",
+      "description": "При переносе первого дня с понедельника на вторник вижу Leave request locked."
+    }
+  },
+  {
+    "id": "NS-0135",
+    "created_at": "2025-02-16T15:16:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Payment rejected with a new card",
+      "description": "I replaced the expired company card but the renewal charge still gets declined."
+    }
+  },
+  {
+    "id": "NS-0043",
+    "created_at": "2025-02-17T08:06:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Account locked before customer demo",
+      "description": "I mistyped my password repeatedly on the loaner laptop. The lockout notice now shows on my regular machine too."
+    }
+  },
+  {
+    "id": "NS-0150",
+    "created_at": "2025-02-17T08:41:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Не срабатывает порог",
+      "description": "Задали тревогу при падении остатка ниже десяти. На графике уже пять, а события в ленте нет."
+    }
+  },
+  {
+    "id": "NS-0044",
+    "created_at": "2025-02-17T12:26:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Клиент подключён, имена стендов не находятся",
+      "description": "В удалённой сети не удаётся определить адреса сразу у двух внутренних сайтов. По числовым адресам оба отвечают."
+    }
+  },
+  {
+    "id": "NS-0139",
+    "created_at": "2025-02-17T12:47:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Read replica falling behind",
+      "description": "The standby is still replaying changes from yesterday. The primary is accepting writes."
+    }
+  },
+  {
+    "id": "NS-0144",
+    "created_at": "2025-02-17T13:01:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Cannot demote an editor",
+      "description": "I changed a contractor to viewer but the member list still shows editor after a refresh."
+    }
+  },
+  {
+    "id": "NS-0045",
+    "created_at": "2025-02-17T15:19:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Refund is short by the tax amount",
+      "description": "The amount credited to our card matches the subtotal. The approved refund included tax. Will the remainder arrive separately?"
+    }
+  },
+  {
+    "id": "NS-0145",
+    "created_at": "2025-02-17T15:40:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "В хранилище кончилось место",
+      "description": "Архив за сегодня не записывается. На томе больше нет свободных блоков."
+    }
+  },
+  {
+    "id": "NS-0046",
+    "created_at": "2025-02-18T09:00:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Руководитель не видит сводку по регионам",
+      "description": "Отправила ссылку на отчёт после добавления руководителя в список читателей. При переходе он получает «You do not have permission to view this report»."
+    }
+  },
+  {
+    "id": "NS-0163",
+    "created_at": "2025-02-18T09:07:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Сводка ночью",
+      "description": "Настроили отправку на девять утра по местному времени, а письмо приходит в три ночи."
+    }
+  },
+  {
+    "id": "NS-0168",
+    "created_at": "2025-02-18T09:21:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Production feels sluggish",
+      "description": "The workspace switcher takes twenty seconds to respond to each click across all tenants."
+    }
+  },
+  {
+    "id": "NS-0142",
+    "created_at": "2025-02-18T09:35:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Не вижу папку отдела",
+      "description": "После перехода в поддержку открывается общий диск, но папки с инструкциями у меня нет."
+    }
+  },
+  {
+    "id": "NS-0047",
+    "created_at": "2025-02-18T11:15:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Одновременно оплатили с двух карт",
+      "description": "Я и коллега по ошибке закрыли один счёт на дополнительные места. Как вернуть второй платёж?"
+    }
+  },
+  {
+    "id": "NS-0164",
+    "created_at": "2025-02-18T11:22:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Остановилась загрузка лидов",
+      "description": "После смены владельца интеграции CRM возвращает OAuth grant revoked."
+    }
+  },
+  {
+    "id": "NS-0136",
+    "created_at": "2025-02-18T11:36:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Письма не доходят",
+      "description": "По каждому оповещению в истории отправки вижу SMTP delivery failed."
+    }
+  },
+  {
+    "id": "NS-0048",
+    "created_at": "2025-02-18T14:18:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Не запускается проверка миграций",
+      "description": "После отправки ветки в журнале «No matching runners online». Ни один шаг ещё не стартовал. Вчера в той же ветке всё проходило."
+    }
+  },
+  {
+    "id": "NS-0160",
+    "created_at": "2025-02-18T14:25:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Сработала защита рабочего места",
+      "description": "После открытия вложения агент показал Malware detected и закрыл приложение."
+    }
+  },
+  {
+    "id": "NS-0149",
+    "created_at": "2025-02-18T14:39:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Сайт не открывается по HTTPS",
+      "description": "У публичной страницы статуса закончился срок сертификата. Браузер пишет NET::ERR_CERT_DATE_INVALID."
+    }
+  },
+  {
+    "id": "NS-0165",
+    "created_at": "2025-02-18T14:53:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Справка с места работы",
+      "description": "Для визы нужна справка на английском с должностью и датой трудоустройства."
+    }
+  },
+  {
+    "id": "NS-0049",
+    "created_at": "2025-02-19T08:22:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Завис возврат за тестовую подписку",
+      "description": "Уже девятый день статус Refund pending. Когда ждать деньги?"
+    }
+  },
+  {
+    "id": "NS-0167",
+    "created_at": "2025-02-19T08:29:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Редактор теряет заголовок",
+      "description": "Меняю название виджета и нажимаю сохранить. Появляется Save failed, правки исчезают."
+    }
+  },
+  {
+    "id": "NS-0156",
+    "created_at": "2025-02-19T08:57:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Snapshot job failed",
+      "description": "The scheduled database backup stopped during verification. The last good copy is from Friday."
+    }
+  },
+  {
+    "id": "NS-0050",
+    "created_at": "2025-02-19T12:22:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Счётчик регистраций замер",
+      "description": "В журнале за выходные появилось несколько новых организаций. На сводной панели число клиентов не меняется с пятницы, дата обновления тоже старая."
+    }
+  },
+  {
+    "id": "NS-0138",
+    "created_at": "2025-02-19T12:29:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Подозрительная активность",
+      "description": "В журнале массовое удаление записей от моего имени, пришло предупреждение Unusual activity detected."
+    }
+  },
+  {
+    "id": "NS-0159",
+    "created_at": "2025-02-19T12:57:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Потерялась связь с полем",
+      "description": "Переименовали столбец региона во внешней таблице. Как привязать его к прежнему полю?"
+    }
+  },
+  {
+    "id": "NS-0051",
+    "created_at": "2025-02-19T14:00:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Удалённое подключение сбрасывается",
+      "description": "При работе с внутренним стендом клиент каждые полчаса показывает Tunnel disconnected. Через мобильную сеть разрывы тоже есть."
+    }
+  },
+  {
+    "id": "NS-0152",
+    "created_at": "2025-02-19T14:07:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Столбцы слиплись",
+      "description": "При импорте файла с разделителем точка с запятой все значения попали в одну колонку."
+    }
+  },
+  {
+    "id": "NS-0052",
+    "created_at": "2025-02-20T09:19:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Не получается привязать новый аппарат",
+      "description": "После замены телефона при входе вижу «Approve on your old device». Доступа к нему больше нет."
+    }
+  },
+  {
+    "id": "NS-0140",
+    "created_at": "2025-02-20T09:40:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Подозрительное письмо о премии",
+      "description": "Почта показывает Warning: sender could not be verified. Проверьте отправителя."
+    }
+  },
+  {
+    "id": "NS-0153",
+    "created_at": "2025-02-20T09:54:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Настройки подписки",
+      "description": "Отключаю уведомления о комментариях, появляется Subscription update failed."
+    }
+  },
+  {
+    "id": "NS-0053",
+    "created_at": "2025-02-20T12:23:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "VPN rejects the laptop certificate",
+      "description": "The connection stops before the login prompt. The device certificate listed in the VPN profile expired over the weekend."
+    }
+  },
+  {
+    "id": "NS-0166",
+    "created_at": "2025-02-20T12:30:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Не добавляется коллега",
+      "description": "Принимает приглашение в наше пространство и видит Invitation expired."
+    }
+  },
+  {
+    "id": "NS-0141",
+    "created_at": "2025-02-20T12:44:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Не обновляется руководитель",
+      "description": "После смены команды в кадровом портале стоит Manager not assigned. Кто теперь согласует мои заявки?"
+    }
+  },
+  {
+    "id": "NS-0054",
+    "created_at": "2025-02-20T14:37:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Quote and annual invoice disagree",
+      "description": "The invoice is for 12 users. Our signed quote covers 15. Please correct the quantity before we send the transfer."
+    }
+  },
+  {
+    "id": "NS-0154",
+    "created_at": "2025-02-20T14:58:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Hand over the workspace",
+      "description": "Our pilot has ended and the client should now own the workspace instead of our agency."
+    }
+  },
+  {
+    "id": "NS-0055",
+    "created_at": "2025-02-21T09:01:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "После релиза пропали графики",
+      "description": "В CI все шаги зелёные. На панели продаж за сегодня отображается No data available."
+    }
+  },
+  {
+    "id": "NS-0169",
+    "created_at": "2025-02-21T09:08:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Пропуск работает",
+      "description": "В здание попал без проблем. В рабочую почту войти не могу, приложение подтверждения осталось на старом телефоне."
+    }
+  },
+  {
+    "id": "NS-0056",
+    "created_at": "2025-02-21T11:33:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Не работает",
+      "description": ""
+    }
+  },
+  {
+    "id": "NS-0057",
+    "created_at": "2025-02-21T14:08:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Office move",
+      "description": "Can someone reserve a meeting room for the move on Friday?"
+    }
+  },
+  {
+    "id": "NS-0170",
+    "created_at": "2025-02-21T14:43:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Access denied only on one chart",
+      "description": "All workspace invitations were accepted and the rest of the portal works. My shared report is the only item returning a permissions error."
+    }
+  },
+  {
+    "id": "NS-0058",
+    "created_at": "2025-02-22T09:05:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Два вопроса",
+      "description": "После замены телефона не могу подтвердить вход. Ещё нужно вернуть оплату за отменённую подписку."
+    }
+  },
+  {
+    "id": "NS-0059",
+    "created_at": "2025-02-22T12:16:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Ошибка",
+      "description": "Вижу Something went wrong. Больше ничего."
+    }
+  },
+  {
+    "id": "NS-0173",
+    "created_at": "2025-02-22T12:23:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Renewal",
+      "description": "Can you check this for me?"
+    }
+  },
+  {
+    "id": "NS-0060",
+    "created_at": "2025-02-22T14:42:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Не нужен возврат",
+      "description": "Платёж верный. В PDF счёта вместо названия компании стоит Company name missing. Нужен исправленный документ."
+    }
+  },
+  {
+    "id": "NS-0061",
+    "created_at": "2025-02-23T09:09:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Счёт уже исправили",
+      "description": "Бухгалтерия прислала правильный документ. Как вернуть разницу на карту после перехода на более дешёвый тариф?"
+    }
+  },
+  {
+    "id": "NS-0174",
+    "created_at": "2025-02-23T09:30:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Всё упало",
+      "description": "В чате прислали скрин со словом Error, ссылки нет."
+    }
+  },
+  {
+    "id": "NS-0062",
+    "created_at": "2025-02-23T12:02:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Дома и в офисе одна ошибка",
+      "description": "Туннель поднялся. В почте и в кабинете застреваю на подтверждении входа после смены телефона."
+    }
+  },
+  {
+    "id": "NS-0063",
+    "created_at": "2025-02-23T14:08:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Нужна помощь с доступом и оплатой",
+      "description": "VPN пишет Gateway timeout. Отдельно прошу исправить реквизиты в счёте."
+    }
+  },
+  {
+    "id": "NS-0172",
+    "created_at": "2025-02-23T14:15:00+00:00",
+    "language": "ru",
+    "features": {
+      "summary": "Доступ",
+      "description": "Нового сотрудника не пускает. Не знаю, в здание или в систему."
+    }
+  },
+  {
+    "id": "NS-0171",
+    "created_at": "2025-02-23T14:29:00+00:00",
+    "language": "mixed",
+    "features": {
+      "summary": "Письмо пришло, денег нет",
+      "description": "Не надо присылать ещё одно уведомление. Прошло две недели после Refund completed, а зачисления на карту нет."
+    }
+  },
+  {
+    "id": "NS-0064",
+    "created_at": "2025-02-24T08:36:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Reporting service update",
+      "description": "The dashboard is fine in production. The job building the next release for that dashboard has been queued since morning."
+    }
+  },
+  {
+    "id": "NS-0065",
+    "created_at": "2025-02-24T12:02:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Sign-in works",
+      "description": "I can sign in to the portal and approve the prompt. After that the tunnel drops and internal hosts stop responding."
+    }
+  },
+  {
+    "id": "NS-0066",
+    "created_at": "2025-02-24T14:38:00+00:00",
+    "language": "en",
+    "features": {
+      "summary": "Need help with the laptop",
+      "description": "The battery is swollen. Where can I bring the device for replacement?"
+    }
+  }
+]

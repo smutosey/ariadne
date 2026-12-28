@@ -1,0 +1,362 @@
+{
+  "NS": {
+    "training": {
+      "project": "NS",
+      "base": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "prompt_sha256": "cec80693a163e3eba7ae6d003888a9a854641f6db0fa7afc585fa2512f5d5858",
+      "dataset_sha256": "4697963a8918440ce25cf04dd515bf455380b6eb4f332caeb9db3ba8d10aac4e",
+      "adapter_sha256": "9770ccb4231e45933e183aaad2fde8acd11addd4cf6735115fb120354309ab20",
+      "train": 52,
+      "validation": 52,
+      "rank": 8,
+      "layers": 8,
+      "seed": 731,
+      "learning_rate": 0.0001,
+      "accumulate": 4,
+      "trainable": 655360,
+      "initial_val_nll": 0.857557498834878,
+      "history": [
+        {
+          "epoch": 1,
+          "train_nll": 1.2764785559144634,
+          "validation_nll": 0.7130021011504696
+        },
+        {
+          "epoch": 2,
+          "train_nll": 0.8603506417610054,
+          "validation_nll": 0.4391345629083645
+        }
+      ],
+      "device": "NVIDIA GeForce RTX 4070 Ti",
+      "peak_allocated_bytes": 4387443712,
+      "elapsed_s": 64.67
+    },
+    "evaluation": {
+      "project": "NS",
+      "dataset_sha256": "4697963a8918440ce25cf04dd515bf455380b6eb4f332caeb9db3ba8d10aac4e",
+      "adapter": {
+        "id": 0,
+        "loaded": true,
+        "initial_scale": 0.0
+      },
+      "base": {
+        "validation": {
+          "total": 52,
+          "routable": 52,
+          "correct": 42,
+          "accepted": 52,
+          "review_correct": 0,
+          "missed_review": 0,
+          "unnecessary_review": 0,
+          "accuracy": 0.8076923076923077,
+          "macro_f1": 0.8066666666666666,
+          "coverage": 1.0,
+          "precision_accepted": 0.8076923076923077,
+          "accuracy_including_review": 0.8076923076923077,
+          "p95_ms": 72
+        },
+        "test": {
+          "total": 52,
+          "routable": 52,
+          "correct": 44,
+          "accepted": 50,
+          "review_correct": 0,
+          "missed_review": 0,
+          "unnecessary_review": 2,
+          "accuracy": 0.8461538461538461,
+          "macro_f1": 0.8300000000000001,
+          "coverage": 0.9615384615384616,
+          "precision_accepted": 0.88,
+          "accuracy_including_review": 0.8461538461538461,
+          "p95_ms": 76
+        },
+        "blind": {
+          "total": 80,
+          "routable": 80,
+          "correct": 75,
+          "accepted": 80,
+          "review_correct": 0,
+          "missed_review": 0,
+          "unnecessary_review": 0,
+          "accuracy": 0.9375,
+          "macro_f1": 0.9292857142857143,
+          "coverage": 1.0,
+          "precision_accepted": 0.9375,
+          "accuracy_including_review": 0.9375,
+          "p95_ms": 463
+        },
+        "challenge": {
+          "total": 18,
+          "routable": 9,
+          "correct": 6,
+          "accepted": 13,
+          "review_correct": 5,
+          "missed_review": 4,
+          "unnecessary_review": 0,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.36666666666666664,
+          "coverage": 0.7222222222222222,
+          "precision_accepted": 0.46153846153846156,
+          "accuracy_including_review": 0.6111111111111112,
+          "p95_ms": 62
+        }
+      },
+      "lora": {
+        "validation": {
+          "total": 52,
+          "routable": 52,
+          "correct": 43,
+          "accepted": 52,
+          "review_correct": 0,
+          "missed_review": 0,
+          "unnecessary_review": 0,
+          "accuracy": 0.8269230769230769,
+          "macro_f1": 0.8233333333333333,
+          "coverage": 1.0,
+          "precision_accepted": 0.8269230769230769,
+          "accuracy_including_review": 0.8269230769230769,
+          "p95_ms": 74
+        },
+        "test": {
+          "total": 52,
+          "routable": 52,
+          "correct": 45,
+          "accepted": 51,
+          "review_correct": 0,
+          "missed_review": 0,
+          "unnecessary_review": 1,
+          "accuracy": 0.8653846153846154,
+          "macro_f1": 0.835,
+          "coverage": 0.9807692307692307,
+          "precision_accepted": 0.8823529411764706,
+          "accuracy_including_review": 0.8653846153846154,
+          "p95_ms": 64
+        },
+        "blind": {
+          "total": 80,
+          "routable": 80,
+          "correct": 75,
+          "accepted": 80,
+          "review_correct": 0,
+          "missed_review": 0,
+          "unnecessary_review": 0,
+          "accuracy": 0.9375,
+          "macro_f1": 0.9292857142857143,
+          "coverage": 1.0,
+          "precision_accepted": 0.9375,
+          "accuracy_including_review": 0.9375,
+          "p95_ms": 66
+        },
+        "challenge": {
+          "total": 18,
+          "routable": 9,
+          "correct": 6,
+          "accepted": 14,
+          "review_correct": 4,
+          "missed_review": 5,
+          "unnecessary_review": 0,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.32999999999999996,
+          "coverage": 0.7777777777777778,
+          "precision_accepted": 0.42857142857142855,
+          "accuracy_including_review": 0.5555555555555556,
+          "p95_ms": 58
+        }
+      },
+      "paired": {
+        "validation": {
+          "changed": 2,
+          "improved": 1,
+          "regressed": 0
+        },
+        "test": {
+          "changed": 1,
+          "improved": 1,
+          "regressed": 0
+        },
+        "blind": {
+          "changed": 0,
+          "improved": 0,
+          "regressed": 0
+        },
+        "challenge": {
+          "changed": 1,
+          "improved": 0,
+          "regressed": 1
+        }
+      }
+    },
+    "gguf_sha256": "7fefc5a68a08668a2e9deb4dbe79d4cfffee4fe8d5e3dec0319951cdb9720584"
+  },
+  "STD": {
+    "training": {
+      "project": "STD",
+      "base": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "prompt_sha256": "a3c2c01c62e0d61cbdc35274c66abe2ef4568c1a8ca3dce1013155e7f4b27ada",
+      "dataset_sha256": "f00aadbf2edb36d101654cd55c038e3e931d689b1c4ca1efee968d2ff15732cd",
+      "adapter_sha256": "f0f13909440fb98c7f523f1003f82b828c6eefb86a1d14cfa4ee77bfdf203bba",
+      "train": 12,
+      "validation": 4,
+      "rank": 8,
+      "layers": 8,
+      "seed": 731,
+      "learning_rate": 0.0001,
+      "accumulate": 4,
+      "trainable": 655360,
+      "initial_val_nll": 0.00036892493523055236,
+      "history": [
+        {
+          "epoch": 1,
+          "train_nll": 3.531562214220685e-06,
+          "validation_nll": 0.00025535897626127735
+        },
+        {
+          "epoch": 2,
+          "train_nll": 2.657366427645987e-06,
+          "validation_nll": 0.00013694275976661174
+        }
+      ],
+      "device": "NVIDIA GeForce RTX 4070 Ti",
+      "peak_allocated_bytes": 4022468096,
+      "elapsed_s": 8.63
+    },
+    "evaluation": {
+      "project": "STD",
+      "dataset_sha256": "f00aadbf2edb36d101654cd55c038e3e931d689b1c4ca1efee968d2ff15732cd",
+      "adapter": {
+        "id": 1,
+        "loaded": true,
+        "initial_scale": 0.0
+      },
+      "base": {
+        "validation": {
+          "total": 4,
+          "routable": 4,
+          "correct": 4,
+          "accepted": 4,
+          "review_correct": 0,
+          "missed_review": 0,
+          "unnecessary_review": 0,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "coverage": 1.0,
+          "precision_accepted": 1.0,
+          "accuracy_including_review": 1.0,
+          "p95_ms": 101
+        }
+      },
+      "lora": {
+        "validation": {
+          "total": 4,
+          "routable": 4,
+          "correct": 4,
+          "accepted": 4,
+          "review_correct": 0,
+          "missed_review": 0,
+          "unnecessary_review": 0,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "coverage": 1.0,
+          "precision_accepted": 1.0,
+          "accuracy_including_review": 1.0,
+          "p95_ms": 75
+        }
+      },
+      "paired": {
+        "validation": {
+          "changed": 0,
+          "improved": 0,
+          "regressed": 0
+        }
+      }
+    },
+    "gguf_sha256": "8fd384a54016cb656f67a29d99b745b6f5f6c0014abfa9fce6b1cb356f21e42e"
+  },
+  "LAB": {
+    "training": {
+      "project": "LAB",
+      "base": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "prompt_sha256": "2c8fa0a5073137dc9fba585ad00902700486347017c70d3fcd4ec98504dd86ff",
+      "dataset_sha256": "c2a68f5c9f6342d0cf167921d8af6656e34169f7dcdc2b89c3b27125c20e825b",
+      "adapter_sha256": "405a78dc39eaecd195bb691010936bfe0d2b5429caf9cd30994c5768ce3c890d",
+      "train": 19,
+      "validation": 5,
+      "rank": 8,
+      "layers": 8,
+      "seed": 731,
+      "learning_rate": 0.0001,
+      "accumulate": 4,
+      "trainable": 655360,
+      "initial_val_nll": 0.00016660726641930522,
+      "history": [
+        {
+          "epoch": 1,
+          "train_nll": 0.004333780736493808,
+          "validation_nll": 3.1754102406011955e-05
+        },
+        {
+          "epoch": 2,
+          "train_nll": 0.0026486397706548814,
+          "validation_nll": 5.054449366070912e-06
+        }
+      ],
+      "device": "NVIDIA GeForce RTX 4070 Ti",
+      "peak_allocated_bytes": 4022468096,
+      "elapsed_s": 9.68
+    },
+    "evaluation": {
+      "project": "LAB",
+      "dataset_sha256": "c2a68f5c9f6342d0cf167921d8af6656e34169f7dcdc2b89c3b27125c20e825b",
+      "adapter": {
+        "id": 2,
+        "loaded": true,
+        "initial_scale": 0.0
+      },
+      "base": {
+        "validation": {
+          "total": 5,
+          "routable": 5,
+          "correct": 5,
+          "accepted": 5,
+          "review_correct": 0,
+          "missed_review": 0,
+          "unnecessary_review": 0,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "coverage": 1.0,
+          "precision_accepted": 1.0,
+          "accuracy_including_review": 1.0,
+          "p95_ms": 202
+        }
+      },
+      "lora": {
+        "validation": {
+          "total": 5,
+          "routable": 5,
+          "correct": 5,
+          "accepted": 5,
+          "review_correct": 0,
+          "missed_review": 0,
+          "unnecessary_review": 0,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "coverage": 1.0,
+          "precision_accepted": 1.0,
+          "accuracy_including_review": 1.0,
+          "p95_ms": 74
+        }
+      },
+      "paired": {
+        "validation": {
+          "changed": 0,
+          "improved": 0,
+          "regressed": 0
+        }
+      }
+    },
+    "gguf_sha256": "50f9ae6292a66b2bd565ef6fd3b47fd5c361c99bcd94b93129bad37d82995bf6"
+  }
+}

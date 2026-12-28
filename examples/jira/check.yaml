@@ -1,0 +1,32 @@
+schema_version: 1
+profiles:
+  - project: META
+    issue_type: Incident
+    features: [summary, description]
+    class_fields: [components]
+    routes:
+      connectivity: {components: ["711"]}
+      payments: {components: ["712"]}
+    rules: []
+    training_jql: "labels = history OR labels = approved"
+    search:
+      jql: "labels = approved"
+      limit: 3
+      minimum: 0.6
+      comment_template: "{issues}"
+    write_enabled: false
+  - project: CATS
+    issue_type: Request
+    features: [summary, description]
+    class_fields: [customfield_731]
+    routes:
+      access: {customfield_731: "811"}
+      finance: {customfield_731: "812"}
+    rules: []
+    training_jql: "labels = history OR labels = approved"
+    search:
+      jql: "labels = approved"
+      limit: 3
+      minimum: 0.6
+      comment_template: "{issues}"
+    write_enabled: false

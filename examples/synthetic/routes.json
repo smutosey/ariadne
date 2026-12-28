@@ -1,0 +1,32 @@
+{
+  "r01": {
+    "team": "Workplace",
+    "level1": "Identity",
+    "level2": "Login"
+  },
+  "r02": {
+    "team": "Workplace",
+    "level1": "Connectivity",
+    "level2": "Remote access"
+  },
+  "r03": {
+    "team": "Finance",
+    "level1": "Billing",
+    "level2": "Invoices"
+  },
+  "r04": {
+    "team": "Finance",
+    "level1": "Billing",
+    "level2": "Refunds"
+  },
+  "r05": {
+    "team": "Engineering",
+    "level1": "Delivery",
+    "level2": "Builds"
+  },
+  "r06": {
+    "team": "Engineering",
+    "level1": "Data",
+    "level2": "Reports"
+  }
+}

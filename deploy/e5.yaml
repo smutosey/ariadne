@@ -1,0 +1,22 @@
+# Optional local E5 for label review. Combine with compose.yaml.
+services:
+  workspace:
+    image: ariadne:local-e5
+    build:
+      target: workspace-e5
+    volumes:
+      - type: bind
+        source: ./.local/e5/model.onnx
+        target: /app/.local/e5/model.onnx
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./.local/e5/tokenizer.json
+        target: /app/.local/e5/tokenizer.json
+        read_only: true
+        bind: {create_host_path: false}
+  # With --profile demo the lab still needs the ordinary Rust-only image.
+  lab:
+    build:
+      context: .
+      target: workspace

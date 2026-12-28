@@ -1,0 +1,553 @@
+source	package	version	declared_license
+cargo	android_system_properties	0.1.7	MIT OR Apache-2.0
+cargo	anyhow	1.0.105	MIT OR Apache-2.0
+cargo	approx	0.5.1	Apache-2.0
+cargo	argmin	0.11.0	MIT OR Apache-2.0
+cargo	argmin-math	0.5.1	MIT OR Apache-2.0
+cargo	argon2	0.5.3	MIT OR Apache-2.0
+cargo	async-trait	0.1.95	MIT OR Apache-2.0
+cargo	atomic-waker	1.1.2	Apache-2.0 OR MIT
+cargo	autocfg	1.5.2	Apache-2.0 OR MIT
+cargo	axum	0.8.9	MIT
+cargo	axum-core	0.5.6	MIT
+cargo	base64	0.22.1	MIT OR Apache-2.0
+cargo	base64	0.23.1	MIT OR Apache-2.0
+cargo	base64ct	1.8.3	Apache-2.0 OR MIT
+cargo	bitflags	2.13.2	MIT OR Apache-2.0
+cargo	blake2	0.10.6	MIT OR Apache-2.0
+cargo	block-buffer	0.10.4	MIT OR Apache-2.0
+cargo	block-buffer	0.12.3	MIT OR Apache-2.0
+cargo	bumpalo	3.20.4	MIT OR Apache-2.0
+cargo	byteorder	1.5.1	Unlicense OR MIT
+cargo	bytes	1.12.2	MIT
+cargo	cc	1.16.0	MIT OR Apache-2.0
+cargo	cfg-if	1.0.5	MIT OR Apache-2.0
+cargo	cfg_aliases	0.2.2	MIT
+cargo	chacha20	0.10.2	MIT OR Apache-2.0
+cargo	chrono	0.4.46	MIT OR Apache-2.0
+cargo	chrono-tz	0.10.4	MIT OR Apache-2.0
+cargo	cmov	0.5.4	Apache-2.0 OR MIT
+cargo	const-oid	0.10.3	Apache-2.0 OR MIT
+cargo	core-foundation-sys	0.8.7	MIT OR Apache-2.0
+cargo	cpufeatures	0.2.17	MIT OR Apache-2.0
+cargo	cpufeatures	0.3.2	MIT OR Apache-2.0
+cargo	croner	3.0.1	MIT
+cargo	crypto-common	0.1.7	MIT OR Apache-2.0
+cargo	crypto-common	0.2.2	MIT OR Apache-2.0
+cargo	csv	1.4.0	Unlicense/MIT
+cargo	csv-core	0.1.13	Unlicense/MIT
+cargo	ctutils	0.4.9	Apache-2.0 OR MIT
+cargo	darling	0.20.11	MIT
+cargo	darling_core	0.20.11	MIT
+cargo	darling_macro	0.20.11	MIT
+cargo	derive_builder	0.20.2	MIT OR Apache-2.0
+cargo	derive_builder_core	0.20.2	MIT OR Apache-2.0
+cargo	derive_builder_macro	0.20.2	MIT OR Apache-2.0
+cargo	digest	0.10.7	MIT OR Apache-2.0
+cargo	digest	0.11.3	MIT OR Apache-2.0
+cargo	displaydoc	0.2.7	MIT OR Apache-2.0
+cargo	either	1.19.0	MIT OR Apache-2.0
+cargo	equivalent	1.0.3	Apache-2.0 OR MIT
+cargo	fallible-iterator	0.2.0	MIT/Apache-2.0
+cargo	find-msvc-tools	0.1.18	MIT OR Apache-2.0
+cargo	fnv	1.0.7	Apache-2.0 / MIT
+cargo	form_urlencoded	1.2.3	MIT OR Apache-2.0
+cargo	futures-channel	0.3.34	MIT OR Apache-2.0
+cargo	futures-core	0.3.34	MIT OR Apache-2.0
+cargo	futures-sink	0.3.34	MIT OR Apache-2.0
+cargo	futures-task	0.3.34	MIT OR Apache-2.0
+cargo	futures-util	0.3.34	MIT OR Apache-2.0
+cargo	generic-array	0.14.7	MIT
+cargo	getrandom	0.2.17	MIT OR Apache-2.0
+cargo	getrandom	0.3.4	MIT OR Apache-2.0
+cargo	getrandom	0.4.4	MIT OR Apache-2.0
+cargo	hashbrown	0.17.2	MIT OR Apache-2.0
+cargo	heck	0.5.0	MIT OR Apache-2.0
+cargo	hmac	0.13.0	MIT OR Apache-2.0
+cargo	http	1.6.0	MIT OR Apache-2.0
+cargo	http-body	1.1.0	MIT
+cargo	http-body-util	0.1.5	MIT
+cargo	http-range-header	0.4.2	MIT
+cargo	httparse	1.10.1	MIT OR Apache-2.0
+cargo	httpdate	1.0.4	MIT OR Apache-2.0
+cargo	hybrid-array	0.4.16	MIT OR Apache-2.0
+cargo	hyper	1.13.1	MIT
+cargo	hyper-rustls	0.27.11	Apache-2.0 OR ISC OR MIT
+cargo	hyper-util	0.1.22	MIT
+cargo	iana-time-zone	0.1.65	MIT OR Apache-2.0
+cargo	iana-time-zone-haiku	0.1.2	MIT OR Apache-2.0
+cargo	icu_collections	2.4.0	Unicode-3.0
+cargo	icu_locale_core	2.4.0	Unicode-3.0
+cargo	icu_normalizer	2.4.0	Unicode-3.0
+cargo	icu_normalizer_data	2.4.0	Unicode-3.0
+cargo	icu_properties	2.4.0	Unicode-3.0
+cargo	icu_properties_data	2.4.0	Unicode-3.0
+cargo	icu_provider	2.4.0	Unicode-3.0
+cargo	ident_case	1.0.1	MIT/Apache-2.0
+cargo	idna	1.1.0	MIT OR Apache-2.0
+cargo	idna_adapter	1.2.2	Apache-2.0 OR MIT
+cargo	indexmap	2.15.0	Apache-2.0 OR MIT
+cargo	ipnet	2.12.3	MIT OR Apache-2.0
+cargo	itertools	0.13.0	MIT OR Apache-2.0
+cargo	itoa	1.0.19	MIT OR Apache-2.0
+cargo	js-sys	0.3.108	MIT OR Apache-2.0
+cargo	jsonwebtoken	9.3.1	MIT
+cargo	libc	0.2.192	MIT OR Apache-2.0
+cargo	libredox	0.1.25	MIT
+cargo	linfa	0.8.1	MIT OR Apache-2.0
+cargo	linfa-logistic	0.8.1	MIT OR Apache-2.0
+cargo	litemap	0.8.3	Unicode-3.0
+cargo	lock_api	0.4.14	MIT OR Apache-2.0
+cargo	log	0.4.35	MIT OR Apache-2.0
+cargo	lru-slab	0.1.3	MIT OR Apache-2.0 OR Zlib
+cargo	matchit	0.8.4	MIT AND BSD-3-Clause
+cargo	matrixmultiply	0.3.11	MIT/Apache-2.0
+cargo	md-5	0.11.0	MIT OR Apache-2.0
+cargo	memchr	2.8.4	Unlicense OR MIT
+cargo	mime	0.3.18	MIT OR Apache-2.0
+cargo	mime_guess	2.0.5	MIT
+cargo	mio	1.2.6	MIT
+cargo	ndarray	0.16.1	MIT OR Apache-2.0
+cargo	ndarray-stats	0.6.0	MIT/Apache-2.0
+cargo	noisy_float	0.2.1	Apache-2.0
+cargo	num-complex	0.4.6	MIT OR Apache-2.0
+cargo	num-integer	0.1.47	MIT OR Apache-2.0
+cargo	num-traits	0.2.19	MIT OR Apache-2.0
+cargo	objc2-core-foundation	0.3.2	Zlib OR Apache-2.0 OR MIT
+cargo	objc2-system-configuration	0.3.2	Zlib OR Apache-2.0 OR MIT
+cargo	once_cell	1.21.4	MIT OR Apache-2.0
+cargo	parking_lot	0.12.5	MIT OR Apache-2.0
+cargo	parking_lot_core	0.9.12	MIT OR Apache-2.0
+cargo	password-hash	0.5.0	MIT OR Apache-2.0
+cargo	paste	1.0.15	MIT OR Apache-2.0
+cargo	percent-encoding	2.3.2	MIT OR Apache-2.0
+cargo	phf	0.12.1	MIT
+cargo	phf	0.13.1	MIT
+cargo	phf_shared	0.12.1	MIT
+cargo	phf_shared	0.13.1	MIT
+cargo	pin-project-lite	0.2.19	Apache-2.0 OR MIT
+cargo	portable-atomic	1.15.0	Apache-2.0 OR MIT
+cargo	portable-atomic-util	0.2.8	Apache-2.0 OR MIT
+cargo	postgres-protocol	0.6.13	MIT OR Apache-2.0
+cargo	postgres-types	0.2.15	MIT OR Apache-2.0
+cargo	potential_utf	0.1.6	Unicode-3.0
+cargo	ppv-lite86	0.2.21	MIT OR Apache-2.0
+cargo	proc-macro2	1.0.113	MIT OR Apache-2.0
+cargo	quinn	0.11.12	MIT OR Apache-2.0
+cargo	quinn-proto	0.11.19	MIT OR Apache-2.0
+cargo	quinn-udp	0.5.16	MIT OR Apache-2.0
+cargo	quote	1.0.47	MIT OR Apache-2.0
+cargo	r-efi	5.3.0	MIT OR Apache-2.0 OR LGPL-2.1-or-later
+cargo	r-efi	7.2.0	MIT OR Apache-2.0 OR LGPL-2.1-or-later
+cargo	rand	0.10.5	MIT OR Apache-2.0
+cargo	rand	0.8.8	MIT OR Apache-2.0
+cargo	rand	0.9.5	MIT OR Apache-2.0
+cargo	rand_chacha	0.3.1	MIT OR Apache-2.0
+cargo	rand_chacha	0.9.0	MIT OR Apache-2.0
+cargo	rand_core	0.10.1	MIT OR Apache-2.0
+cargo	rand_core	0.6.4	MIT OR Apache-2.0
+cargo	rand_core	0.9.5	MIT OR Apache-2.0
+cargo	rand_pcg	0.10.3	MIT OR Apache-2.0
+cargo	rand_xoshiro	0.7.0	MIT OR Apache-2.0
+cargo	rawpointer	0.2.1	MIT/Apache-2.0
+cargo	redox_syscall	0.5.18	MIT
+cargo	reqwest	0.12.28	MIT OR Apache-2.0
+cargo	ring	0.17.14	Apache-2.0 AND ISC
+cargo	rustc-hash	2.1.5	Apache-2.0 OR MIT
+cargo	rustls	0.23.49	Apache-2.0 OR ISC OR MIT
+cargo	rustls-pki-types	1.16.0	MIT OR Apache-2.0
+cargo	rustls-webpki	0.103.17	ISC
+cargo	rustversion	1.0.23	MIT OR Apache-2.0
+cargo	ryu	1.0.23	Apache-2.0 OR BSL-1.0
+cargo	scopeguard	1.2.0	MIT OR Apache-2.0
+cargo	serde	1.0.230	MIT OR Apache-2.0
+cargo	serde_core	1.0.230	MIT OR Apache-2.0
+cargo	serde_derive	1.0.230	MIT OR Apache-2.0
+cargo	serde_json	1.0.157	MIT OR Apache-2.0
+cargo	serde_path_to_error	0.1.20	MIT OR Apache-2.0
+cargo	serde_urlencoded	0.7.1	MIT/Apache-2.0
+cargo	serde_yaml_ng	0.10.0	MIT
+cargo	sha2	0.10.9	MIT OR Apache-2.0
+cargo	sha2	0.11.3	MIT OR Apache-2.0
+cargo	shlex	2.0.1	MIT OR Apache-2.0
+cargo	siphasher	1.0.6	MIT OR Apache-2.0
+cargo	slab	0.4.12	MIT
+cargo	smallvec	1.16.7	MIT OR Apache-2.0
+cargo	socket2	0.6.7	MIT OR Apache-2.0
+cargo	sprs	0.11.2	MIT OR Apache-2.0
+cargo	stable_deref_trait	1.2.1	MIT OR Apache-2.0
+cargo	stringprep	0.1.5	MIT/Apache-2.0
+cargo	strsim	0.11.1	MIT
+cargo	strum	0.27.2	MIT
+cargo	strum_macros	0.27.2	MIT
+cargo	subtle	2.6.1	BSD-3-Clause
+cargo	syn	2.0.119	MIT OR Apache-2.0
+cargo	syn	3.0.11	MIT OR Apache-2.0
+cargo	sync_wrapper	1.0.3	Apache-2.0
+cargo	synstructure	0.14.0	MIT
+cargo	thiserror	2.0.24	MIT OR Apache-2.0
+cargo	thiserror-impl	2.0.24	MIT OR Apache-2.0
+cargo	tinystr	0.8.5	Unicode-3.0
+cargo	tinyvec	1.13.3	Zlib OR Apache-2.0 OR MIT
+cargo	tokio	1.55.1	MIT
+cargo	tokio-macros	2.7.2	MIT
+cargo	tokio-postgres	0.7.19	MIT OR Apache-2.0
+cargo	tokio-rustls	0.26.6	MIT OR Apache-2.0
+cargo	tokio-util	0.7.20	MIT
+cargo	tower	0.5.3	MIT
+cargo	tower-http	0.6.11	MIT
+cargo	tower-layer	0.3.3	MIT
+cargo	tower-service	0.3.3	MIT
+cargo	tracing	0.1.45	MIT
+cargo	tracing-core	0.1.37	MIT
+cargo	try-lock	0.2.5	MIT
+cargo	typenum	1.20.1	MIT OR Apache-2.0
+cargo	unicase	2.10.0	MIT OR Apache-2.0
+cargo	unicode-bidi	0.3.18	MIT OR Apache-2.0
+cargo	unicode-ident	1.0.27	(MIT OR Apache-2.0) AND Unicode-3.0
+cargo	unicode-normalization	0.1.26	(MIT OR Apache-2.0) AND Unicode-3.0
+cargo	unicode-properties	0.1.5	(MIT OR Apache-2.0) AND Unicode-3.0
+cargo	unsafe-libyaml	0.2.11	MIT
+cargo	untrusted	0.9.0	ISC
+cargo	url	2.5.9	MIT OR Apache-2.0
+cargo	utf8_iter	1.1.0	Apache-2.0 OR MIT
+cargo	utf_types	1.0.0	Apache-2.0 OR MIT
+cargo	version_check	0.9.5	MIT/Apache-2.0
+cargo	want	0.3.2	MIT
+cargo	wasi	0.11.1+wasi-snapshot-preview1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+cargo	wasi	0.14.7+wasi-0.2.4	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+cargo	wasip2	1.0.4+wasi-0.2.12	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+cargo	wasite	1.0.2	Apache-2.0 OR BSL-1.0 OR MIT
+cargo	wasm-bindgen	0.2.131	MIT OR Apache-2.0
+cargo	wasm-bindgen-futures	0.4.81	MIT OR Apache-2.0
+cargo	wasm-bindgen-macro	0.2.131	MIT OR Apache-2.0
+cargo	wasm-bindgen-macro-support	0.2.131	MIT OR Apache-2.0
+cargo	wasm-bindgen-shared	0.2.131	MIT OR Apache-2.0
+cargo	web-sys	0.3.108	MIT OR Apache-2.0
+cargo	web-time	1.1.0	MIT OR Apache-2.0
+cargo	webpki-roots	1.0.12	CDLA-Permissive-2.0
+cargo	whoami	2.1.3	Apache-2.0 OR BSL-1.0 OR MIT
+cargo	windows-core	0.62.2	MIT OR Apache-2.0
+cargo	windows-implement	0.60.2	MIT OR Apache-2.0
+cargo	windows-interface	0.59.3	MIT OR Apache-2.0
+cargo	windows-link	0.101.0	MIT OR Apache-2.0
+cargo	windows-link	0.2.1	MIT OR Apache-2.0
+cargo	windows-result	0.4.1	MIT OR Apache-2.0
+cargo	windows-strings	0.5.1	MIT OR Apache-2.0
+cargo	windows-sys	0.52.0	MIT OR Apache-2.0
+cargo	windows-sys	0.61.2	MIT OR Apache-2.0
+cargo	windows-targets	0.52.6	MIT OR Apache-2.0
+cargo	windows_aarch64_gnullvm	0.52.6	MIT OR Apache-2.0
+cargo	windows_aarch64_msvc	0.52.6	MIT OR Apache-2.0
+cargo	windows_i686_gnu	0.52.6	MIT OR Apache-2.0
+cargo	windows_i686_gnullvm	0.52.6	MIT OR Apache-2.0
+cargo	windows_i686_msvc	0.52.6	MIT OR Apache-2.0
+cargo	windows_x86_64_gnu	0.52.6	MIT OR Apache-2.0
+cargo	windows_x86_64_gnullvm	0.52.6	MIT OR Apache-2.0
+cargo	windows_x86_64_msvc	0.52.6	MIT OR Apache-2.0
+cargo	wit-bindgen	0.57.1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+cargo	writeable	0.6.4	Unicode-3.0
+cargo	yoke	0.8.4	Unicode-3.0
+cargo	yoke-derive	0.8.4	Unicode-3.0
+cargo	zerocopy	0.8.66	BSD-2-Clause OR Apache-2.0 OR MIT
+cargo	zerocopy-derive	0.8.66	BSD-2-Clause OR Apache-2.0 OR MIT
+cargo	zerofrom	0.1.8	Unicode-3.0
+cargo	zerofrom-derive	0.1.8	Unicode-3.0
+cargo	zeroize	1.9.2	Apache-2.0 OR MIT
+cargo	zerotrie	0.2.5	Unicode-3.0
+cargo	zerovec	0.11.9	Unicode-3.0
+cargo	zerovec-derive	0.11.7	Unicode-3.0
+cargo	zmij	1.0.23	MIT
+examples/frontend-study	@asamuzakjp/css-color	3.2.0	MIT
+examples/frontend-study	@babel/helper-string-parser	7.29.20	MIT
+examples/frontend-study	@babel/helper-validator-identifier	7.29.20	MIT
+examples/frontend-study	@babel/parser	7.29.21	MIT
+examples/frontend-study	@babel/types	7.29.20	MIT
+examples/frontend-study	@csstools/color-helpers	5.1.0	MIT-0
+examples/frontend-study	@csstools/css-calc	2.1.4	MIT
+examples/frontend-study	@csstools/css-color-parser	3.1.0	MIT
+examples/frontend-study	@csstools/css-parser-algorithms	3.0.5	MIT
+examples/frontend-study	@csstools/css-tokenizer	3.0.4	MIT
+examples/frontend-study	@esbuild/aix-ppc64	0.28.2	MIT
+examples/frontend-study	@esbuild/android-arm	0.28.2	MIT
+examples/frontend-study	@esbuild/android-arm64	0.28.2	MIT
+examples/frontend-study	@esbuild/android-x64	0.28.2	MIT
+examples/frontend-study	@esbuild/darwin-arm64	0.28.2	MIT
+examples/frontend-study	@esbuild/darwin-x64	0.28.2	MIT
+examples/frontend-study	@esbuild/freebsd-arm64	0.28.2	MIT
+examples/frontend-study	@esbuild/freebsd-x64	0.28.2	MIT
+examples/frontend-study	@esbuild/linux-arm	0.28.2	MIT
+examples/frontend-study	@esbuild/linux-arm64	0.28.2	MIT
+examples/frontend-study	@esbuild/linux-ia32	0.28.2	MIT
+examples/frontend-study	@esbuild/linux-loong64	0.28.2	MIT
+examples/frontend-study	@esbuild/linux-mips64el	0.28.2	MIT
+examples/frontend-study	@esbuild/linux-ppc64	0.28.2	MIT
+examples/frontend-study	@esbuild/linux-riscv64	0.28.2	MIT
+examples/frontend-study	@esbuild/linux-s390x	0.28.2	MIT
+examples/frontend-study	@esbuild/linux-x64	0.28.2	MIT
+examples/frontend-study	@esbuild/netbsd-arm64	0.28.2	MIT
+examples/frontend-study	@esbuild/netbsd-x64	0.28.2	MIT
+examples/frontend-study	@esbuild/openbsd-arm64	0.28.2	MIT
+examples/frontend-study	@esbuild/openbsd-x64	0.28.2	MIT
+examples/frontend-study	@esbuild/openharmony-arm64	0.28.2	MIT
+examples/frontend-study	@esbuild/sunos-x64	0.28.2	MIT
+examples/frontend-study	@esbuild/win32-arm64	0.28.2	MIT
+examples/frontend-study	@esbuild/win32-ia32	0.28.2	MIT
+examples/frontend-study	@esbuild/win32-x64	0.28.2	MIT
+examples/frontend-study	@jridgewell/gen-mapping	0.3.13	MIT
+examples/frontend-study	@jridgewell/remapping	2.3.5	MIT
+examples/frontend-study	@jridgewell/resolve-uri	3.1.3	MIT
+examples/frontend-study	@jridgewell/sourcemap-codec	1.6.0	MIT
+examples/frontend-study	@jridgewell/trace-mapping	0.3.31	MIT
+examples/frontend-study	@rolldown/pluginutils	1.1.2	MIT
+examples/frontend-study	@rollup/rollup-android-arm-eabi	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-android-arm64	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-android-x64	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-darwin-arm64	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-darwin-x64	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-freebsd-arm64	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-freebsd-x64	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-linux-arm-gnueabihf	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-linux-arm-musleabihf	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-linux-arm64-gnu	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-linux-arm64-musl	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-linux-loong64-gnu	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-linux-loong64-musl	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-linux-ppc64-gnu	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-linux-ppc64-musl	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-linux-riscv64-gnu	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-linux-riscv64-musl	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-linux-s390x-gnu	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-linux-x64-gnu	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-linux-x64-musl	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-openbsd-x64	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-openharmony-arm64	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-win32-arm64-msvc	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-win32-ia32-msvc	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-win32-x64-gnu	4.71.1	MIT
+examples/frontend-study	@rollup/rollup-win32-x64-msvc	4.71.1	MIT
+examples/frontend-study	@sveltejs/acorn-typescript	1.0.13	MIT
+examples/frontend-study	@sveltejs/vite-plugin-svelte	6.2.4	MIT
+examples/frontend-study	@sveltejs/vite-plugin-svelte-inspector	5.0.2	MIT
+examples/frontend-study	@types/estree	1.0.11	MIT
+examples/frontend-study	@vitejs/plugin-vue	6.1.2	MIT
+examples/frontend-study	@vue/compiler-core	3.5.48	MIT
+examples/frontend-study	@vue/compiler-dom	3.5.48	MIT
+examples/frontend-study	@vue/compiler-sfc	3.5.48	MIT
+examples/frontend-study	@vue/compiler-ssr	3.5.48	MIT
+examples/frontend-study	@vue/reactivity	3.5.48	MIT
+examples/frontend-study	@vue/runtime-core	3.5.48	MIT
+examples/frontend-study	@vue/runtime-dom	3.5.48	MIT
+examples/frontend-study	@vue/server-renderer	3.5.48	MIT
+examples/frontend-study	@vue/shared	3.5.48	MIT
+examples/frontend-study	acorn	8.19.2	MIT
+examples/frontend-study	agent-base	7.1.4	MIT
+examples/frontend-study	aria-query	5.3.1	Apache-2.0
+examples/frontend-study	axobject-query	4.1.0	Apache-2.0
+examples/frontend-study	cssstyle	4.6.0	MIT
+examples/frontend-study	csstype	3.2.4	MIT
+examples/frontend-study	data-urls	5.0.0	MIT
+examples/frontend-study	debug	4.4.3	MIT
+examples/frontend-study	decimal.js	10.6.0	MIT
+examples/frontend-study	deepmerge	4.3.1	MIT
+examples/frontend-study	devalue	6.0.4	MIT
+examples/frontend-study	entities	6.0.1	BSD-2-Clause
+examples/frontend-study	entities	7.0.1	BSD-2-Clause
+examples/frontend-study	esbuild	0.28.2	MIT
+examples/frontend-study	esm-env	1.2.2	MIT
+examples/frontend-study	esrap	2.4.2	MIT
+examples/frontend-study	estree-walker	2.0.2	MIT
+examples/frontend-study	fdir	6.5.0	MIT
+examples/frontend-study	fsevents	2.3.3	MIT
+examples/frontend-study	html-encoding-sniffer	4.0.0	MIT
+examples/frontend-study	htmx.org	2.0.11	0BSD
+examples/frontend-study	http-proxy-agent	7.0.2	MIT
+examples/frontend-study	https-proxy-agent	7.0.6	MIT
+examples/frontend-study	iconv-lite	0.6.3	MIT
+examples/frontend-study	is-potential-custom-element-name	1.0.1	MIT
+examples/frontend-study	is-reference	3.0.3	MIT
+examples/frontend-study	jsdom	26.1.0	MIT
+examples/frontend-study	locate-character	3.0.0	MIT
+examples/frontend-study	lru-cache	10.4.3	ISC
+examples/frontend-study	magic-string	0.30.21	MIT
+examples/frontend-study	ms	2.1.3	MIT
+examples/frontend-study	nanoid	3.3.20	MIT
+examples/frontend-study	nwsapi	2.2.28	MIT
+examples/frontend-study	obug	2.2.1	MIT
+examples/frontend-study	parse5	7.3.0	MIT
+examples/frontend-study	picocolors	1.1.1	ISC
+examples/frontend-study	picomatch	4.0.7	MIT
+examples/frontend-study	postcss	8.5.35	MIT
+examples/frontend-study	punycode	2.3.1	MIT
+examples/frontend-study	react	19.3.1	MIT
+examples/frontend-study	react-dom	19.3.1	MIT
+examples/frontend-study	rollup	4.71.1	MIT
+examples/frontend-study	rrweb-cssom	0.8.0	MIT
+examples/frontend-study	safer-buffer	2.1.2	MIT
+examples/frontend-study	saxes	6.0.0	ISC
+examples/frontend-study	scheduler	0.28.0	MIT
+examples/frontend-study	source-map-js	1.3.0	BSD-3-Clause
+examples/frontend-study	svelte	5.63.0	MIT
+examples/frontend-study	symbol-tree	3.2.4	MIT
+examples/frontend-study	tinyglobby	0.2.17	MIT
+examples/frontend-study	tldts	6.1.86	MIT
+examples/frontend-study	tldts-core	6.1.86	MIT
+examples/frontend-study	tough-cookie	5.1.2	BSD-3-Clause
+examples/frontend-study	tr46	5.1.1	MIT
+examples/frontend-study	vite	7.3.8	MIT
+examples/frontend-study	vitefu	1.1.4	MIT
+examples/frontend-study	vue	3.5.48	MIT
+examples/frontend-study	w3c-xmlserializer	5.0.0	MIT
+examples/frontend-study	webidl-conversions	7.0.0	BSD-2-Clause
+examples/frontend-study	whatwg-encoding	3.1.1	MIT
+examples/frontend-study	whatwg-mimetype	4.0.0	MIT
+examples/frontend-study	whatwg-url	14.2.0	MIT
+examples/frontend-study	ws	8.23.4	MIT
+examples/frontend-study	xml-name-validator	5.0.0	Apache-2.0
+examples/frontend-study	xmlchars	2.2.0	MIT
+examples/frontend-study	zimmerframe	1.1.5	MIT
+frontend	@esbuild/aix-ppc64	0.28.2	MIT
+frontend	@esbuild/android-arm	0.28.2	MIT
+frontend	@esbuild/android-arm64	0.28.2	MIT
+frontend	@esbuild/android-x64	0.28.2	MIT
+frontend	@esbuild/darwin-arm64	0.28.2	MIT
+frontend	@esbuild/darwin-x64	0.28.2	MIT
+frontend	@esbuild/freebsd-arm64	0.28.2	MIT
+frontend	@esbuild/freebsd-x64	0.28.2	MIT
+frontend	@esbuild/linux-arm	0.28.2	MIT
+frontend	@esbuild/linux-arm64	0.28.2	MIT
+frontend	@esbuild/linux-ia32	0.28.2	MIT
+frontend	@esbuild/linux-loong64	0.28.2	MIT
+frontend	@esbuild/linux-mips64el	0.28.2	MIT
+frontend	@esbuild/linux-ppc64	0.28.2	MIT
+frontend	@esbuild/linux-riscv64	0.28.2	MIT
+frontend	@esbuild/linux-s390x	0.28.2	MIT
+frontend	@esbuild/linux-x64	0.28.2	MIT
+frontend	@esbuild/netbsd-arm64	0.28.2	MIT
+frontend	@esbuild/netbsd-x64	0.28.2	MIT
+frontend	@esbuild/openbsd-arm64	0.28.2	MIT
+frontend	@esbuild/openbsd-x64	0.28.2	MIT
+frontend	@esbuild/openharmony-arm64	0.28.2	MIT
+frontend	@esbuild/sunos-x64	0.28.2	MIT
+frontend	@esbuild/win32-arm64	0.28.2	MIT
+frontend	@esbuild/win32-ia32	0.28.2	MIT
+frontend	@esbuild/win32-x64	0.28.2	MIT
+frontend	@fontsource-variable/inter	6.0.1	OFL-1.1
+frontend	@jridgewell/gen-mapping	0.3.13	MIT
+frontend	@jridgewell/remapping	2.3.5	MIT
+frontend	@jridgewell/resolve-uri	3.1.3	MIT
+frontend	@jridgewell/sourcemap-codec	1.6.0	MIT
+frontend	@jridgewell/trace-mapping	0.3.31	MIT
+frontend	@lucide/svelte	1.96.0	ISC
+frontend	@rollup/rollup-android-arm-eabi	4.71.1	MIT
+frontend	@rollup/rollup-android-arm64	4.71.1	MIT
+frontend	@rollup/rollup-android-x64	4.71.1	MIT
+frontend	@rollup/rollup-darwin-arm64	4.71.1	MIT
+frontend	@rollup/rollup-darwin-x64	4.71.1	MIT
+frontend	@rollup/rollup-freebsd-arm64	4.71.1	MIT
+frontend	@rollup/rollup-freebsd-x64	4.71.1	MIT
+frontend	@rollup/rollup-linux-arm-gnueabihf	4.71.1	MIT
+frontend	@rollup/rollup-linux-arm-musleabihf	4.71.1	MIT
+frontend	@rollup/rollup-linux-arm64-gnu	4.71.1	MIT
+frontend	@rollup/rollup-linux-arm64-musl	4.71.1	MIT
+frontend	@rollup/rollup-linux-loong64-gnu	4.71.1	MIT
+frontend	@rollup/rollup-linux-loong64-musl	4.71.1	MIT
+frontend	@rollup/rollup-linux-ppc64-gnu	4.71.1	MIT
+frontend	@rollup/rollup-linux-ppc64-musl	4.71.1	MIT
+frontend	@rollup/rollup-linux-riscv64-gnu	4.71.1	MIT
+frontend	@rollup/rollup-linux-riscv64-musl	4.71.1	MIT
+frontend	@rollup/rollup-linux-s390x-gnu	4.71.1	MIT
+frontend	@rollup/rollup-linux-x64-gnu	4.71.1	MIT
+frontend	@rollup/rollup-linux-x64-musl	4.71.1	MIT
+frontend	@rollup/rollup-openbsd-x64	4.71.1	MIT
+frontend	@rollup/rollup-openharmony-arm64	4.71.1	MIT
+frontend	@rollup/rollup-win32-arm64-msvc	4.71.1	MIT
+frontend	@rollup/rollup-win32-ia32-msvc	4.71.1	MIT
+frontend	@rollup/rollup-win32-x64-gnu	4.71.1	MIT
+frontend	@rollup/rollup-win32-x64-msvc	4.71.1	MIT
+frontend	@sveltejs/acorn-typescript	1.0.13	MIT
+frontend	@sveltejs/load-config	0.2.4	MIT
+frontend	@sveltejs/vite-plugin-svelte	6.2.4	MIT
+frontend	@sveltejs/vite-plugin-svelte-inspector	5.0.2	MIT
+frontend	@types/estree	1.0.11	MIT
+frontend	acorn	8.19.2	MIT
+frontend	aria-query	5.3.1	Apache-2.0
+frontend	axobject-query	4.1.0	Apache-2.0
+frontend	chokidar	4.0.3	MIT
+frontend	deepmerge	4.3.1	MIT
+frontend	devalue	6.0.4	MIT
+frontend	esbuild	0.28.2	MIT
+frontend	esm-env	1.2.2	MIT
+frontend	esrap	2.4.2	MIT
+frontend	fdir	6.5.0	MIT
+frontend	fsevents	2.3.3	MIT
+frontend	is-reference	3.0.3	MIT
+frontend	locate-character	3.0.0	MIT
+frontend	magic-string	0.30.21	MIT
+frontend	mri	1.2.0	MIT
+frontend	nanoid	3.3.20	MIT
+frontend	obug	2.2.1	MIT
+frontend	picocolors	1.1.1	ISC
+frontend	picomatch	4.0.7	MIT
+frontend	playwright-core	1.66.1	Apache-2.0
+frontend	postcss	8.5.35	MIT
+frontend	readdirp	4.1.2	MIT
+frontend	rollup	4.71.1	MIT
+frontend	sade	1.8.1	MIT
+frontend	source-map-js	1.3.0	BSD-3-Clause
+frontend	svelte	5.63.0	MIT
+frontend	svelte-check	4.8.2	MIT
+frontend	tinyglobby	0.2.17	MIT
+frontend	typescript	5.9.3	Apache-2.0
+frontend	vite	7.3.8	MIT
+frontend	vitefu	1.1.4	MIT
+frontend	zimmerframe	1.1.5	MIT
+ml/lora-requirements.txt	accelerate	1.12.0	Apache
+ml/lora-requirements.txt	bitsandbytes	0.48.2	MIT
+ml/lora-requirements.txt	certifi	2026.11.20	MPL-2.0
+ml/lora-requirements.txt	charset-normalizer	3.5.3	MIT
+ml/lora-requirements.txt	filelock	4.7.0	MIT
+ml/lora-requirements.txt	fsspec	2026.9.0	BSD-3-Clause
+ml/lora-requirements.txt	hf-xet	1.8.2	Apache-2.0
+ml/lora-requirements.txt	huggingface-hub	0.36.2	Apache
+ml/lora-requirements.txt	idna	3.22	BSD-3-Clause
+ml/lora-requirements.txt	jinja2	3.1.6	BSD License
+ml/lora-requirements.txt	markupsafe	3.0.4	BSD-3-Clause
+ml/lora-requirements.txt	mpmath	1.3.0	BSD
+ml/lora-requirements.txt	networkx	3.7	BSD-3-Clause
+ml/lora-requirements.txt	numpy	2.2.6	BSD License (bundled components include BSD, MIT, Zlib, Apache 2.0, GPL-3.0-with-GCC-exception, LGPL-2.1-or-later)
+ml/lora-requirements.txt	nvidia-cublas-cu12	12.8.4.1	NVIDIA Proprietary Software
+ml/lora-requirements.txt	nvidia-cuda-cupti-cu12	12.8.90	NVIDIA Proprietary Software
+ml/lora-requirements.txt	nvidia-cuda-nvrtc-cu12	12.8.93	NVIDIA Proprietary Software
+ml/lora-requirements.txt	nvidia-cuda-runtime-cu12	12.8.90	NVIDIA Proprietary Software
+ml/lora-requirements.txt	nvidia-cudnn-cu12	9.10.2.21	LicenseRef-NVIDIA-Proprietary
+ml/lora-requirements.txt	nvidia-cufft-cu12	11.3.3.83	NVIDIA Proprietary Software
+ml/lora-requirements.txt	nvidia-cufile-cu12	1.13.1.3	NVIDIA Proprietary Software
+ml/lora-requirements.txt	nvidia-curand-cu12	10.3.9.90	NVIDIA Proprietary Software
+ml/lora-requirements.txt	nvidia-cusolver-cu12	11.7.3.90	NVIDIA Proprietary Software
+ml/lora-requirements.txt	nvidia-cusparse-cu12	12.5.8.93	NVIDIA Proprietary Software
+ml/lora-requirements.txt	nvidia-cusparselt-cu12	0.7.1	NVIDIA Proprietary Software
+ml/lora-requirements.txt	nvidia-nccl-cu12	2.27.3	BSD-3-Clause
+ml/lora-requirements.txt	nvidia-nvjitlink-cu12	12.8.93	NVIDIA Proprietary Software
+ml/lora-requirements.txt	nvidia-nvtx-cu12	12.8.90	Apache 2.0
+ml/lora-requirements.txt	packaging	26.4	Apache-2.0 OR BSD-2-Clause
+ml/lora-requirements.txt	peft	0.17.1	Apache
+ml/lora-requirements.txt	protobuf	7.37.1	BSD-3-Clause
+ml/lora-requirements.txt	psutil	7.2.2	BSD-3-Clause
+ml/lora-requirements.txt	pyyaml	6.0.5	MIT
+ml/lora-requirements.txt	regex	2026.12.31	Apache-2.0 AND CNRI-Python
+ml/lora-requirements.txt	requests	2.34.2	Apache-2.0
+ml/lora-requirements.txt	safetensors	0.8.0	Apache Software License
+ml/lora-requirements.txt	sentencepiece	0.2.3	Apache-2.0
+ml/lora-requirements.txt	setuptools	84.2.1	MIT
+ml/lora-requirements.txt	sympy	1.14.0	BSD
+ml/lora-requirements.txt	tokenizers	0.22.2	Apache Software License
+ml/lora-requirements.txt	torch	2.8.0	BSD-3-Clause
+ml/lora-requirements.txt	tqdm	4.70.2	MPL-2.0 AND MIT
+ml/lora-requirements.txt	transformers	4.57.3	Apache 2.0 License
+ml/lora-requirements.txt	triton	3.4.0	MIT License
+ml/lora-requirements.txt	typing-extensions	4.16.0	PSF-2.0
+ml/lora-requirements.txt	urllib3	2.8.1	MIT
+ml/requirements.txt	numpy	2.5.5	BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
+ml/requirements.txt	onnxruntime	1.32.0	MIT License
+ml/requirements.txt	tokenizers	1.0.1	Apache-2.0

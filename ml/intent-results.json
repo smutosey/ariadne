@@ -1,0 +1,156 @@
+{
+  "contrast": {
+    "model": "Qwen3 4B \u00b7 local",
+    "order_changes": 4,
+    "columns": [
+      "same_intent",
+      "different_intent",
+      "unclear"
+    ],
+    "all": {
+      "same_intent": [
+        12,
+        0,
+        0
+      ],
+      "different_intent": [
+        0,
+        11,
+        1
+      ],
+      "unclear": [
+        0,
+        0,
+        0
+      ]
+    },
+    "e5_at_least_0.94": {
+      "same_intent": [
+        0,
+        0,
+        0
+      ],
+      "different_intent": [
+        0,
+        6,
+        1
+      ],
+      "unclear": [
+        0,
+        0,
+        0
+      ]
+    },
+    "consensus": {
+      "same_intent": [
+        11,
+        0,
+        1
+      ],
+      "different_intent": [
+        0,
+        8,
+        4
+      ],
+      "unclear": [
+        0,
+        0,
+        0
+      ]
+    },
+    "e5_consensus": {
+      "same_intent": [
+        0,
+        0,
+        0
+      ],
+      "different_intent": [
+        0,
+        5,
+        2
+      ],
+      "unclear": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "holdout": {
+    "model": "Qwen3 4B \u00b7 local",
+    "order_changes": 10,
+    "columns": [
+      "same_intent",
+      "different_intent",
+      "unclear"
+    ],
+    "all": {
+      "same_intent": [
+        14,
+        0,
+        0
+      ],
+      "different_intent": [
+        0,
+        11,
+        3
+      ],
+      "unclear": [
+        1,
+        2,
+        11
+      ]
+    },
+    "e5_at_least_0.94": {
+      "same_intent": [
+        0,
+        0,
+        0
+      ],
+      "different_intent": [
+        0,
+        3,
+        1
+      ],
+      "unclear": [
+        0,
+        0,
+        0
+      ]
+    },
+    "consensus": {
+      "same_intent": [
+        13,
+        0,
+        1
+      ],
+      "different_intent": [
+        0,
+        9,
+        5
+      ],
+      "unclear": [
+        1,
+        0,
+        13
+      ]
+    },
+    "e5_consensus": {
+      "same_intent": [
+        0,
+        0,
+        0
+      ],
+      "different_intent": [
+        0,
+        3,
+        1
+      ],
+      "unclear": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

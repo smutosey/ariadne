@@ -1,0 +1,97 @@
+x-app: &app
+  image: ariadne:local
+  healthcheck:
+    test: ["CMD", "ariadne", "health"]
+    interval: 5s
+    timeout: 4s
+    retries: 12
+  pull_policy: never
+  read_only: true
+  cap_drop: [ALL]
+  security_opt:
+    - "no-new-privileges:true"
+
+services:
+  workspace:
+    init: true
+    restart: "on-failure:5"
+    <<: *app
+    build:
+      context: .
+      target: workspace
+    depends_on:
+      db:
+        condition: service_healthy
+      fixture:
+        condition: service_healthy
+    environment:
+      ARIADNE_BIND: "0.0.0.0:8787"
+      ARIADNE_IMPORT_WORKERS: "${ARIADNE_IMPORT_WORKERS:-2}"
+      ARIADNE_AUDIT_DAYS:
+      ARIADNE_ADMIN_PASSWORD: "${ARIADNE_ADMIN_PASSWORD:?Set a local admin password of at least 16 characters}"
+      ARIADNE_DATABASE_URL: "postgres://ariadne:${ARIADNE_DB_PASSWORD:?Set a random hex database password}@db:5432/ariadne"
+      ARIADNE_WEBHOOK_SECRET: "${ARIADNE_WEBHOOK_SECRET:-}"
+      ARIADNE_INTAKE_MODE: "${ARIADNE_INTAKE_MODE:-hybrid}"
+      ARIADNE_JIRA_URL: "http://fixture:8790"
+      ARIADNE_JIRA_TARGETS:
+      ARIADNE_JIRA_KEY:
+      ARIADNE_JIRA_WRITE_URLS:
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - models:/app/models
+
+  db:
+    image: postgres:18-bookworm
+    pull_policy: never
+    environment:
+      POSTGRES_USER: ariadne
+      POSTGRES_DB: ariadne
+      POSTGRES_PASSWORD: "${ARIADNE_DB_PASSWORD:?Set a random hex database password}"
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "ariadne", "-d", "ariadne"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  fixture:
+    init: true
+    image: ariadne-jira-fixture:local
+    pull_policy: never
+    build:
+      context: .
+      target: fixture
+    environment:
+      ARIADNE_WEBHOOK_SECRET: "${ARIADNE_WEBHOOK_SECRET:-}"
+      ARIADNE_MOCK_WEBHOOK: "http://workspace:8787/api/webhooks/jira"
+      ARIADNE_MOCK_STATE: "/state/fixture.json"
+      ARIADNE_MOCK_BIND: "0.0.0.0"
+    volumes:
+      - simulator:/state
+    healthcheck:
+      test: ["CMD", "python", "-B", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8790/rest/api/2/issue/STD-1', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - "no-new-privileges:true"
+
+  lab:
+    <<: *app
+    profiles: [demo]
+    command: ["serve", "examples/northstar"]
+    ports:
+      - "127.0.0.1:8788:8787"
+    networks: [lab]
+
+networks:
+  default: {}
+  lab: {}
+volumes:
+  postgres: {}
+  models: {}
+  simulator: {}

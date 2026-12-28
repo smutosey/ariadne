@@ -1,0 +1,58 @@
+# Add to compose.yaml with Linux containers. Only the fixed inbound relays have
+# an external network interface. Each relay connects to one internal service.
+x-relay: &relay
+  image: ariadne-jira-fixture:local
+  pull_policy: never
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  command:
+    - python
+    - -B
+    - -c
+    - |
+      import asyncio, os
+      async def forward(src, dst):
+          try:
+              while data := await asyncio.wait_for(src.read(65536), 180):
+                  dst.write(data)
+                  await dst.drain()
+          finally:
+              dst.close()
+      async def handle(reader, writer):
+          try:
+              upstream, out = await asyncio.open_connection(os.environ["TARGET"], 8787)
+              await asyncio.gather(forward(reader, out), forward(upstream, writer))
+          except (OSError, TimeoutError):
+              pass
+          finally:
+              writer.close()
+      async def serve():
+          server = await asyncio.start_server(handle, "0.0.0.0", 8787)
+          await server.serve_forever()
+      asyncio.run(serve())
+services:
+  workspace:
+    ports: !reset []
+  lab:
+    ports: !reset []
+  entrance:
+    <<: *relay
+    environment: {TARGET: workspace}
+    networks: [default, ingress]
+    ports: ["127.0.0.1:8787:8787"]
+    depends_on:
+      workspace: {condition: service_healthy}
+  lab-entrance:
+    <<: *relay
+    profiles: [demo]
+    environment: {TARGET: lab}
+    networks: [lab, lab-ingress]
+    ports: ["127.0.0.1:8788:8787"]
+    depends_on:
+      lab: {condition: service_healthy}
+networks:
+  default: {internal: true}
+  lab: {internal: true}
+  ingress: {}
+  lab-ingress: {}

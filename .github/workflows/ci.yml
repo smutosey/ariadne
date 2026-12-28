@@ -1,0 +1,72 @@
+name: Ariadne CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+      - name: Check release files
+        run: python3 -B deploy/check_release.py
+      - name: Validate registry configuration
+        run: |
+          bash -n deploy/compose.sh
+          export ARIADNE_ADMIN_PASSWORD=placeholder-only ARIADNE_DB_PASSWORD=placeholder-only
+          docker compose -f compose.yaml -f deploy/registry.yaml --profile demo config --quiet
+          ARIADNE_REGISTRY_VARIANT=-e5 docker compose -f compose.yaml -f deploy/e5.yaml -f deploy/registry.yaml config --quiet
+      - name: Validate Helm chart
+        run: |
+          helm lint charts/ariadne
+          helm template ariadne charts/ariadne > /dev/null
+      - name: Validate release tools, documentation and examples
+        run: |
+          python3 -m venv "$RUNNER_TEMP/docs"
+          source "$RUNNER_TEMP/docs/bin/activate"
+          python -m pip install -r deploy/check_docs_requirements.txt
+          python -B -m unittest discover -s deploy
+          python -B deploy/check_docs.py
+      - name: Check synthetic ML workflows
+        run: python3 -B -m unittest discover -s ml
+      - name: Check Rust and simulator
+        run: |
+          cargo fmt --check
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+          cargo test --workspace --locked
+          cargo build --locked --bin ariadne
+          python3 -B deploy/check_jira_contract.py
+          python3 -B -m unittest discover -s examples/jira
+          python3 -B deploy/licenses.py --check
+      - name: Build UI
+        run: |
+          npm ci --prefix frontend --no-audit --no-fund
+          npm --prefix frontend run check
+          npm --prefix frontend run build
+      - name: Exercise disposable CPU installation
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 -B deploy/check_release.py --smoke
+      - name: Verify Linux launcher and backup recovery
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          export ARIADNE_ADMIN_PASSWORD="$(openssl rand -hex 24)"
+          export ARIADNE_DB_PASSWORD="$(openssl rand -hex 24)"
+          export ARIADNE_WEBHOOK_SECRET="$(openssl rand -hex 24)"
+          trap 'bash deploy/compose.sh --stop' EXIT
+          bash deploy/compose.sh --build --demo
+          curl -fsS http://127.0.0.1:8787/workspace -o /dev/null
+          curl -fsS http://127.0.0.1:8788/ -o /dev/null
+          bash deploy/compose.sh --stop
+          trap - EXIT
+          python3 -B deploy/check_operations.py

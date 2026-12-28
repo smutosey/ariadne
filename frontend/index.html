@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#261e26" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply the stored choice before the app stylesheet loads.
+      try {
+        const choice = localStorage.getItem('ariadne.theme')
+        if (choice === 'dark' || choice === 'light') {
+          document.documentElement.dataset.theme = choice
+          document.documentElement.style.colorScheme = choice
+        }
+      } catch { /* The browser can still follow system appearance. */ }
+    </script>
+    <title>Routing lab · Ariadne</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

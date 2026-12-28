@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "required": ["schema_version", "profiles"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "profiles": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/profile"}}
+  },
+  "$defs": {
+    "name": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "names": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/name"}},
+    "outputs": {
+      "type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/name"},
+      "additionalProperties": {"oneOf": [{"$ref": "#/$defs/name"}, {"$ref": "#/$defs/names"}]}
+    },
+    "rule": {
+      "type": "object", "additionalProperties": false, "required": ["when", "route"],
+      "properties": {
+        "when": {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/name"}, "additionalProperties": {"$ref": "#/$defs/name"}},
+        "route": {"$ref": "#/$defs/name"}
+      }
+    },
+    "profile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["project", "issue_type", "features", "class_fields", "routes", "rules", "write_enabled"],
+      "properties": {
+        "project": {"$ref": "#/$defs/name"},
+        "issue_type": {"$ref": "#/$defs/name"},
+        "features": {"$ref": "#/$defs/names"},
+        "class_fields": {"$ref": "#/$defs/names"},
+        "routes": {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/name"}, "additionalProperties": {"$ref": "#/$defs/outputs"}},
+        "rules": {"type": "array", "items": {"$ref": "#/$defs/rule"}},
+        "write_enabled": {"const": false}
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+# Add to compose.yaml. No host port or external route for the inference service.
+x-client: &client
+  ARIADNE_QWEN: "1"
+  ARIADNE_QWEN_COMPOSE: "1"
+  ARIADNE_FEWSHOT: "1"
+
+services:
+  qwen:
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:997afcc08f53e946733e60c3677171103c47cd0d588b68375f30eca3978a5647
+    pull_policy: never
+    command: ["--model", "/models/qwen.gguf", "--host", "0.0.0.0", "--port", "8080",
+              "--offline", "--no-webui", "--no-slots", "--parallel", "1",
+              "--ctx-size", "4096", "--alias", "qwen3-4b"]
+    volumes:
+      - type: bind
+        source: ./.local/qwen.gguf
+        target: /models/qwen.gguf
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [workspace-inference, lab-inference]
+    read_only: true
+    tmpfs: ["/tmp:size=64m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 4s
+      retries: 36
+  workspace:
+    environment: *client
+    networks: [default, workspace-inference]
+    depends_on:
+      qwen: {condition: service_healthy}
+  lab:
+    environment: *client
+    networks: [lab-inference]
+    depends_on:
+      qwen: {condition: service_healthy}
+    healthcheck:
+      start_period: 10m
+
+networks:
+  workspace-inference: {internal: true}
+  lab-inference: {internal: true}

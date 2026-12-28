@@ -1,0 +1,383 @@
+{
+  "training": 52,
+  "classes_per_training_count": {
+    "3": 6,
+    "1": 34
+  },
+  "validation": {
+    "E5 + catalog": {
+      "total": 52,
+      "routable": 52,
+      "correct_first": 27,
+      "correct_accepted": 20,
+      "accepted": 27,
+      "missed_review": 0,
+      "prompt_sha256": null,
+      "by_training_count": {
+        "1": {
+          "routable": 34,
+          "correct_first": 16,
+          "predicted_into_group": 16,
+          "correct_accepted": 12
+        },
+        "3": {
+          "routable": 18,
+          "correct_first": 11,
+          "predicted_into_group": 11,
+          "correct_accepted": 8
+        }
+      }
+    },
+    "E5 + centered catalog": {
+      "total": 52,
+      "routable": 52,
+      "correct_first": 31,
+      "correct_accepted": 21,
+      "accepted": 27,
+      "missed_review": 0,
+      "prompt_sha256": null,
+      "by_training_count": {
+        "1": {
+          "routable": 34,
+          "correct_first": 18,
+          "predicted_into_group": 17,
+          "correct_accepted": 11
+        },
+        "3": {
+          "routable": 18,
+          "correct_first": 13,
+          "predicted_into_group": 10,
+          "correct_accepted": 10
+        }
+      }
+    },
+    "Qwen all": {
+      "total": 52,
+      "routable": 52,
+      "correct_first": 42,
+      "correct_accepted": 42,
+      "accepted": 52,
+      "missed_review": 0,
+      "prompt_sha256": "cec80693a163e3eba7ae6d003888a9a854641f6db0fa7afc585fa2512f5d5858",
+      "by_training_count": {
+        "1": {
+          "routable": 34,
+          "correct_first": 31,
+          "predicted_into_group": 41,
+          "correct_accepted": 31
+        },
+        "3": {
+          "routable": 18,
+          "correct_first": 11,
+          "predicted_into_group": 11,
+          "correct_accepted": 11
+        }
+      }
+    },
+    "Qwen one": {
+      "total": 52,
+      "routable": 52,
+      "correct_first": 40,
+      "correct_accepted": 40,
+      "accepted": 52,
+      "missed_review": 0,
+      "prompt_sha256": "0dee98344b9bba5b580aaa4529218c7ea3ddede190ed43f587e3e2ac0f20cb49",
+      "by_training_count": {
+        "1": {
+          "routable": 34,
+          "correct_first": 31,
+          "predicted_into_group": 43,
+          "correct_accepted": 31
+        },
+        "3": {
+          "routable": 18,
+          "correct_first": 9,
+          "predicted_into_group": 9,
+          "correct_accepted": 9
+        }
+      }
+    }
+  },
+  "test": {
+    "E5 + catalog": {
+      "total": 52,
+      "routable": 52,
+      "correct_first": 30,
+      "correct_accepted": 21,
+      "accepted": 25,
+      "missed_review": 0,
+      "prompt_sha256": null,
+      "by_training_count": {
+        "1": {
+          "routable": 34,
+          "correct_first": 18,
+          "predicted_into_group": 14,
+          "correct_accepted": 12
+        },
+        "3": {
+          "routable": 18,
+          "correct_first": 12,
+          "predicted_into_group": 11,
+          "correct_accepted": 9
+        }
+      }
+    },
+    "E5 + centered catalog": {
+      "total": 52,
+      "routable": 52,
+      "correct_first": 32,
+      "correct_accepted": 21,
+      "accepted": 25,
+      "missed_review": 0,
+      "prompt_sha256": null,
+      "by_training_count": {
+        "1": {
+          "routable": 34,
+          "correct_first": 18,
+          "predicted_into_group": 16,
+          "correct_accepted": 12
+        },
+        "3": {
+          "routable": 18,
+          "correct_first": 14,
+          "predicted_into_group": 9,
+          "correct_accepted": 9
+        }
+      }
+    },
+    "Qwen all": {
+      "total": 52,
+      "routable": 52,
+      "correct_first": 44,
+      "correct_accepted": 44,
+      "accepted": 50,
+      "missed_review": 0,
+      "prompt_sha256": "cec80693a163e3eba7ae6d003888a9a854641f6db0fa7afc585fa2512f5d5858",
+      "by_training_count": {
+        "1": {
+          "routable": 34,
+          "correct_first": 30,
+          "predicted_into_group": 36,
+          "correct_accepted": 30
+        },
+        "3": {
+          "routable": 18,
+          "correct_first": 14,
+          "predicted_into_group": 14,
+          "correct_accepted": 14
+        }
+      }
+    },
+    "Qwen one": {
+      "total": 52,
+      "routable": 52,
+      "correct_first": 43,
+      "correct_accepted": 43,
+      "accepted": 50,
+      "missed_review": 0,
+      "prompt_sha256": "0dee98344b9bba5b580aaa4529218c7ea3ddede190ed43f587e3e2ac0f20cb49",
+      "by_training_count": {
+        "1": {
+          "routable": 34,
+          "correct_first": 30,
+          "predicted_into_group": 37,
+          "correct_accepted": 30
+        },
+        "3": {
+          "routable": 18,
+          "correct_first": 13,
+          "predicted_into_group": 13,
+          "correct_accepted": 13
+        }
+      }
+    }
+  },
+  "blind": {
+    "E5 + catalog": {
+      "total": 80,
+      "routable": 80,
+      "correct_first": 51,
+      "correct_accepted": 35,
+      "accepted": 48,
+      "missed_review": 0,
+      "prompt_sha256": null,
+      "by_training_count": {
+        "1": {
+          "routable": 68,
+          "correct_first": 41,
+          "predicted_into_group": 31,
+          "correct_accepted": 25
+        },
+        "3": {
+          "routable": 12,
+          "correct_first": 10,
+          "predicted_into_group": 17,
+          "correct_accepted": 10
+        }
+      }
+    },
+    "E5 + centered catalog": {
+      "total": 80,
+      "routable": 80,
+      "correct_first": 56,
+      "correct_accepted": 36,
+      "accepted": 41,
+      "missed_review": 0,
+      "prompt_sha256": null,
+      "by_training_count": {
+        "1": {
+          "routable": 68,
+          "correct_first": 46,
+          "predicted_into_group": 30,
+          "correct_accepted": 27
+        },
+        "3": {
+          "routable": 12,
+          "correct_first": 10,
+          "predicted_into_group": 11,
+          "correct_accepted": 9
+        }
+      }
+    },
+    "Qwen all": {
+      "total": 80,
+      "routable": 80,
+      "correct_first": 75,
+      "correct_accepted": 75,
+      "accepted": 80,
+      "missed_review": 0,
+      "prompt_sha256": "cec80693a163e3eba7ae6d003888a9a854641f6db0fa7afc585fa2512f5d5858",
+      "by_training_count": {
+        "1": {
+          "routable": 68,
+          "correct_first": 63,
+          "predicted_into_group": 68,
+          "correct_accepted": 63
+        },
+        "3": {
+          "routable": 12,
+          "correct_first": 12,
+          "predicted_into_group": 12,
+          "correct_accepted": 12
+        }
+      }
+    },
+    "Qwen one": {
+      "total": 80,
+      "routable": 80,
+      "correct_first": 74,
+      "correct_accepted": 74,
+      "accepted": 80,
+      "missed_review": 0,
+      "prompt_sha256": "0dee98344b9bba5b580aaa4529218c7ea3ddede190ed43f587e3e2ac0f20cb49",
+      "by_training_count": {
+        "1": {
+          "routable": 68,
+          "correct_first": 63,
+          "predicted_into_group": 69,
+          "correct_accepted": 63
+        },
+        "3": {
+          "routable": 12,
+          "correct_first": 11,
+          "predicted_into_group": 11,
+          "correct_accepted": 11
+        }
+      }
+    }
+  },
+  "challenge": {
+    "E5 + catalog": {
+      "total": 18,
+      "routable": 9,
+      "correct_first": 6,
+      "correct_accepted": 4,
+      "accepted": 6,
+      "missed_review": 2,
+      "prompt_sha256": null,
+      "by_training_count": {
+        "1": {
+          "routable": 0,
+          "correct_first": 0,
+          "predicted_into_group": 1,
+          "correct_accepted": 0
+        },
+        "3": {
+          "routable": 9,
+          "correct_first": 6,
+          "predicted_into_group": 5,
+          "correct_accepted": 4
+        }
+      }
+    },
+    "E5 + centered catalog": {
+      "total": 18,
+      "routable": 9,
+      "correct_first": 5,
+      "correct_accepted": 2,
+      "accepted": 4,
+      "missed_review": 1,
+      "prompt_sha256": null,
+      "by_training_count": {
+        "1": {
+          "routable": 0,
+          "correct_first": 0,
+          "predicted_into_group": 1,
+          "correct_accepted": 0
+        },
+        "3": {
+          "routable": 9,
+          "correct_first": 5,
+          "predicted_into_group": 3,
+          "correct_accepted": 2
+        }
+      }
+    },
+    "Qwen all": {
+      "total": 18,
+      "routable": 9,
+      "correct_first": 6,
+      "correct_accepted": 6,
+      "accepted": 13,
+      "missed_review": 4,
+      "prompt_sha256": "cec80693a163e3eba7ae6d003888a9a854641f6db0fa7afc585fa2512f5d5858",
+      "by_training_count": {
+        "1": {
+          "routable": 0,
+          "correct_first": 0,
+          "predicted_into_group": 3,
+          "correct_accepted": 0
+        },
+        "3": {
+          "routable": 9,
+          "correct_first": 6,
+          "predicted_into_group": 10,
+          "correct_accepted": 6
+        }
+      }
+    },
+    "Qwen one": {
+      "total": 18,
+      "routable": 9,
+      "correct_first": 5,
+      "correct_accepted": 5,
+      "accepted": 12,
+      "missed_review": 3,
+      "prompt_sha256": "0dee98344b9bba5b580aaa4529218c7ea3ddede190ed43f587e3e2ac0f20cb49",
+      "by_training_count": {
+        "1": {
+          "routable": 0,
+          "correct_first": 0,
+          "predicted_into_group": 4,
+          "correct_accepted": 0
+        },
+        "3": {
+          "routable": 9,
+          "correct_first": 5,
+          "predicted_into_group": 8,
+          "correct_accepted": 5
+        }
+      }
+    }
+  }
+}

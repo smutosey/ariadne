@@ -1,0 +1,7 @@
+{
+  "issue": {"type":"Incident","summary":"VPN unavailable","customfield_101":"network"},
+  "profiles": [
+    {"project":"DEMO","type":"Incident","service_field":"customfield_101","routes":{"network":"connectivity"},"expected":{"action":"suggest","route":"connectivity","reason":"service_match"}},
+    {"project":"LAB","type":"Incident","service_field":"customfield_202","routes":{"network":"helpdesk"},"expected":{"action":"review","reason":"missing_service"}}
+  ]
+}

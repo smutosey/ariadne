@@ -1,0 +1,10 @@
+[
+  {"id":"standard","project":"STD","issue_type":"Incident","fields":{"labels":["vpn"]},"expected":{"action":"suggest","route":"network","reason":"rule_match"}},
+  {"id":"dependent","project":"LAB","issue_type":"Incident","fields":{"labels":["vpn"]},"expected":{"action":"suggest","route":"remote","reason":"rule_match"}},
+  {"id":"sibling","project":"LAB","issue_type":"Incident","fields":{"labels":["login"]},"expected":{"action":"suggest","route":"signin","reason":"rule_match"}},
+  {"id":"unknown-project","project":"OTHER","issue_type":"Incident","fields":{"labels":["vpn"]},"expected":{"action":"review","route":null,"reason":"unknown_context"}},
+  {"id":"unknown-type","project":"STD","issue_type":"Task","fields":{"labels":["vpn"]},"expected":{"action":"review","route":null,"reason":"unknown_context"}},
+  {"id":"conflict","project":"LAB","issue_type":"Incident","fields":{"labels":["login","vpn"]},"expected":{"action":"review","route":null,"reason":"rule_conflict"}},
+  {"id":"absent","project":"STD","issue_type":"Incident","fields":{},"expected":{"action":"review","route":null,"reason":"missing_input"}},
+  {"id":"no-match","project":"STD","issue_type":"Incident","fields":{"labels":["other"]},"expected":{"action":"review","route":null,"reason":"no_match"}}
+]

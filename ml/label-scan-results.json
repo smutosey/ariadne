@@ -1,0 +1,56 @@
+{
+  "WEB": {
+    "e5": {
+      "flagged": 2,
+      "reasons": {
+        "semantic": 2
+      }
+    },
+    "lexical": {
+      "flagged": 0,
+      "reasons": {}
+    },
+    "scanned": 96
+  },
+  "INT": {
+    "e5": {
+      "flagged": 345,
+      "reasons": {
+        "semantic": 291,
+        "similar": 54
+      },
+      "route_pairs_by_flagged_row": {
+        "C04/C05": 38,
+        "C11/C12": 24,
+        "C08/C13": 2,
+        "C07/C10": 167,
+        "C07/C09": 8,
+        "C08/C09": 36,
+        "C07/C08": 2,
+        "C08/C10": 2,
+        "C13/C14": 7,
+        "C02/C03": 3,
+        "C01/C03": 54,
+        "C09/C10": 2
+      }
+    },
+    "lexical": {
+      "flagged": 54,
+      "reasons": {
+        "similar": 54
+      }
+    },
+    "scanned": 1679
+  },
+  "NS": {
+    "e5": {
+      "flagged": 0,
+      "reasons": {}
+    },
+    "lexical": {
+      "flagged": 0,
+      "reasons": {}
+    },
+    "scanned": 104
+  }
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "accepted": 51,
+    "accuracy": 0.6538461538461539,
+    "correct": 34,
+    "coverage": 0.9807692307692307,
+    "language_correct_total": {
+      "en": [
+        13,
+        18
+      ],
+      "mixed": [
+        11,
+        17
+      ],
+      "ru": [
+        10,
+        17
+      ]
+    },
+    "macro_f1": 0.6759523809523811,
+    "missed_review": 0,
+    "model": "Qwen3 4B · local",
+    "p95_ms": 991,
+    "precision_accepted": 0.6666666666666666,
+    "review_correct": 0,
+    "routable": 52,
+    "split": "validation",
+    "total": 52,
+    "unnecessary_review": 1
+  },
+  {
+    "accepted": 50,
+    "accuracy": 0.7307692307692307,
+    "correct": 38,
+    "coverage": 0.9615384615384616,
+    "language_correct_total": {
+      "en": [
+        16,
+        17
+      ],
+      "mixed": [
+        14,
+        18
+      ],
+      "ru": [
+        8,
+        17
+      ]
+    },
+    "macro_f1": 0.6958333333333333,
+    "missed_review": 0,
+    "model": "Qwen3 4B · local",
+    "p95_ms": 40,
+    "precision_accepted": 0.76,
+    "review_correct": 0,
+    "routable": 52,
+    "split": "test",
+    "total": 52,
+    "unnecessary_review": 2
+  },
+  {
+    "accepted": 11,
+    "accuracy": 0.2222222222222222,
+    "correct": 2,
+    "coverage": 0.6111111111111112,
+    "language_correct_total": {
+      "en": [
+        0,
+        3
+      ],
+      "mixed": [
+        0,
+        3
+      ],
+      "ru": [
+        2,
+        3
+      ]
+    },
+    "macro_f1": 0.07272727272727274,
+    "missed_review": 2,
+    "model": "Qwen3 4B · local",
+    "p95_ms": 529,
+    "precision_accepted": 0.18181818181818182,
+    "review_correct": 7,
+    "routable": 9,
+    "split": "challenge",
+    "total": 18,
+    "unnecessary_review": 0
+  }
+]

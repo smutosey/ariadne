@@ -1,0 +1,3 @@
+services:
+  workspace:
+    ports: !override ["127.0.0.1:${ARIADNE_RESTORE_PORT:?Choose an unused restore port}:8787"]

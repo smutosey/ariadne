@@ -1,0 +1,5 @@
+apiVersion: v2
+name: ariadne
+description: Internal Ariadne workspace and loopback Jira simulator with external PostgreSQL
+type: application
+version: 0.1.0

@@ -1,0 +1,31 @@
+schema_version: 1
+profiles:
+  - project: STD
+    issue_type: Incident
+    features: [summary, description]
+    class_fields: [components]
+    routes:
+      network: {components: [net]}
+      billing: {components: [accounts]}
+    rules:
+      - when: {labels: vpn}
+        route: network
+      - when: {labels: payment}
+        route: billing
+    write_enabled: false
+  - project: LAB
+    issue_type: Incident
+    features: [summary, description]
+    class_fields: [customfield_101, customfield_102]
+    routes:
+      remote: {customfield_101: access, customfield_102: tunnel}
+      signin: {customfield_101: access, customfield_102: identity}
+      invoice: {customfield_101: finance, customfield_102: invoice}
+    rules:
+      - when: {labels: vpn}
+        route: remote
+      - when: {labels: login}
+        route: signin
+      - when: {labels: payment}
+        route: invoice
+    write_enabled: false

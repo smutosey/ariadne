@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "@sveltejs/vite-plugin-svelte": "6.2.4",
+    "@vitejs/plugin-vue": "6.1.2",
+    "htmx.org": "2.0.11",
+    "jsdom": "26.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "svelte": "5.63.0",
+    "vite": "7.3.8",
+    "vue": "3.5.48"
+  },
+  "name": "northstar-ui-probe",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "node probe.mjs"
+  },
+  "type": "module",
+  "private": true
+}

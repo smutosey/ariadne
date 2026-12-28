@@ -1,0 +1,5 @@
+# Use on a fresh synthetic Compose project only. This does not alter production profiles.
+services:
+  fixture:
+    environment:
+      ARIADNE_MOCK_LOAD: "1"

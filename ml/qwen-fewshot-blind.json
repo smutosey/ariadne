@@ -1,0 +1,1 @@
+{"accepted":80,"accuracy":0.9375,"correct":75,"coverage":1.0,"examples":true,"language_correct_total":{"en":[38,40],"ru":[37,40]},"macro_f1":0.929285714285714,"missed_review":0,"model":"Qwen3 4B · local","p95_ms":56,"precision_accepted":0.9375,"review_correct":0,"routable":80,"split":"blind","total":80,"unnecessary_review":0}

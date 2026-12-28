@@ -1,0 +1,52 @@
+{
+  "history": 50000,
+  "requested": 100,
+  "min_interval_s": 0.25,
+  "webhook_failures": 0,
+  "initial_train_s": 15.156,
+  "index_s": 9.484,
+  "training_s": 20.609,
+  "arrivals_during_training": 66,
+  "observed_peak_unfinished": 2,
+  "submission_span_s": 29.281,
+  "actual_interval_s": {
+    "p50": 0.25,
+    "p95": 0.343,
+    "p100": 2.891
+  },
+  "ready_s": {
+    "p50": 0.108,
+    "p95": 0.355,
+    "p100": 2.934
+  },
+  "applied_s": {
+    "p50": 0.874,
+    "p95": 2.578,
+    "p100": 4.046
+  },
+  "within_15s": 100,
+  "over_15s": 0,
+  "errors": 0,
+  "resources": {
+    "workspace": {
+      "lifetime_peak_mib": 1430.4,
+      "current_mib": 1173.1,
+      "cpu_seconds": 27.035
+    },
+    "fixture": {
+      "lifetime_peak_mib": 55.1,
+      "current_mib": 43.6,
+      "cpu_seconds": 5.842
+    },
+    "db": {
+      "lifetime_peak_mib": 690.2,
+      "current_mib": 506.9,
+      "cpu_seconds": 2.467
+    }
+  },
+  "analytics_ms": {
+    "p50": 204.0,
+    "p95": 219.0,
+    "p100": 219.0
+  }
+}

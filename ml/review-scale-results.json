@@ -1,0 +1,46 @@
+{
+  "repeated": {
+    "rows": 50000,
+    "distinct_texts": 1999,
+    "reference_rows": 1679,
+    "reference_seconds": 12.12,
+    "expanded_seconds": 13.15,
+    "reference_semantic_rows": 291,
+    "expanded_semantic_rows": 286,
+    "retained_rows": 286,
+    "identical_peers": 281
+  },
+  "unique": {
+    "rows": 50000,
+    "distinct_texts": 50000,
+    "reference_rows": 1679,
+    "reference_seconds": 12.94,
+    "expanded_seconds": 121.08,
+    "reference_semantic_rows": 291,
+    "expanded_semantic_rows": 285,
+    "retained_rows": 285,
+    "identical_peers": 277
+  },
+  "contrast": {
+    "0.85": {
+      "paraphrases": 11,
+      "other_actions": 12,
+      "pairs_per_group": 12
+    },
+    "0.9": {
+      "paraphrases": 8,
+      "other_actions": 12,
+      "pairs_per_group": 12
+    },
+    "0.94": {
+      "paraphrases": 0,
+      "other_actions": 7,
+      "pairs_per_group": 12
+    },
+    "0.97": {
+      "paraphrases": 0,
+      "other_actions": 2,
+      "pairs_per_group": 12
+    }
+  }
+}

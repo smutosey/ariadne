@@ -1,0 +1,140 @@
+{
+  "INT": {
+    "selected": "Word TF-IDF",
+    "train": 1399,
+    "classes": 14,
+    "validation": [
+      {
+        "name": "Word TF-IDF",
+        "n": 280,
+        "correct": 237,
+        "accepted": 141,
+        "missed_review": 0,
+        "precision_accepted": 0.9219858156028369
+      },
+      {
+        "name": "Char TF-IDF",
+        "n": 280,
+        "correct": 234,
+        "accepted": 141,
+        "missed_review": 0,
+        "precision_accepted": 0.9290780141843972
+      }
+    ],
+    "test": [
+      {
+        "name": "Word TF-IDF",
+        "n": 419,
+        "correct": 345,
+        "accepted": 208,
+        "missed_review": 0,
+        "precision_accepted": 0.9134615384615384
+      },
+      {
+        "name": "Char TF-IDF",
+        "n": 419,
+        "correct": 353,
+        "accepted": 203,
+        "missed_review": 0,
+        "precision_accepted": 0.9458128078817734
+      }
+    ],
+    "challenge": [
+      {
+        "name": "Word TF-IDF",
+        "n": 0,
+        "correct": 0,
+        "accepted": 97,
+        "missed_review": 97,
+        "precision_accepted": 0.0
+      },
+      {
+        "name": "Char TF-IDF",
+        "n": 0,
+        "correct": 0,
+        "accepted": 5,
+        "missed_review": 5,
+        "precision_accepted": 0.0
+      }
+    ]
+  },
+  "WEB": {
+    "selected": "Char TF-IDF",
+    "train": 72,
+    "classes": 12,
+    "validation": [
+      {
+        "name": "Word TF-IDF",
+        "n": 24,
+        "correct": 13,
+        "accepted": 13,
+        "missed_review": 0,
+        "precision_accepted": 0.6923076923076923
+      },
+      {
+        "name": "Char TF-IDF",
+        "n": 24,
+        "correct": 17,
+        "accepted": 13,
+        "missed_review": 0,
+        "precision_accepted": 0.8461538461538461
+      }
+    ],
+    "test": [
+      {
+        "name": "Word TF-IDF",
+        "n": 48,
+        "correct": 17,
+        "accepted": 24,
+        "missed_review": 0,
+        "precision_accepted": 0.5416666666666666
+      },
+      {
+        "name": "Char TF-IDF",
+        "n": 48,
+        "correct": 20,
+        "accepted": 9,
+        "missed_review": 0,
+        "precision_accepted": 0.7777777777777778
+      },
+      {
+        "name": "Qwen3 4B",
+        "total": 48,
+        "routable": 48,
+        "correct": 46,
+        "accepted": 46,
+        "missed_review": 0,
+        "precision_accepted": 1.0,
+        "prompt_sha256": "ec3dafbd30eb84fd8b0139f1dd3682e4c032646acf58bac1068c0d82b6041a15"
+      }
+    ],
+    "challenge": [
+      {
+        "name": "Word TF-IDF",
+        "n": 6,
+        "correct": 3,
+        "accepted": 9,
+        "missed_review": 4,
+        "precision_accepted": 0.3333333333333333
+      },
+      {
+        "name": "Char TF-IDF",
+        "n": 6,
+        "correct": 4,
+        "accepted": 5,
+        "missed_review": 2,
+        "precision_accepted": 0.4
+      },
+      {
+        "name": "Qwen3 4B",
+        "total": 12,
+        "routable": 6,
+        "correct": 6,
+        "accepted": 8,
+        "missed_review": 2,
+        "precision_accepted": 0.75,
+        "prompt_sha256": "ec3dafbd30eb84fd8b0139f1dd3682e4c032646acf58bac1068c0d82b6041a15"
+      }
+    ]
+  }
+}

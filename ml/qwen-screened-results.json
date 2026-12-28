@@ -1,0 +1,78 @@
+{
+  "INT": {
+    "test": {
+      "retrieved": {
+        "model": "Qwen3 4B \u00b7 local",
+        "limit": 5,
+        "total": 419,
+        "routable": 419,
+        "correct": 361,
+        "accepted": 402,
+        "unnecessary_review": 17,
+        "review_correct": 0,
+        "missed_review": 0,
+        "mean_prompt_tokens": 395.6109785202864,
+        "max_prompt_tokens": 456,
+        "mean_ms": 47.11694510739857,
+        "p95_ms": 64,
+        "prompt_sha256": "8f47c7769cbad49e6afa0fa157da7fa6628894ac04071f2199879aacf7a1cd7c"
+      }
+    },
+    "challenge": {
+      "retrieved": {
+        "model": "Qwen3 4B \u00b7 local",
+        "limit": 5,
+        "total": 1000,
+        "routable": 0,
+        "correct": 0,
+        "accepted": 17,
+        "unnecessary_review": 0,
+        "review_correct": 983,
+        "missed_review": 17,
+        "mean_prompt_tokens": 394.14,
+        "max_prompt_tokens": 444,
+        "mean_ms": 40.483,
+        "p95_ms": 55,
+        "prompt_sha256": "8f47c7769cbad49e6afa0fa157da7fa6628894ac04071f2199879aacf7a1cd7c"
+      }
+    }
+  },
+  "WEB": {
+    "test": {
+      "retrieved": {
+        "model": "Qwen3 4B \u00b7 local",
+        "limit": 5,
+        "total": 48,
+        "routable": 48,
+        "correct": 41,
+        "accepted": 42,
+        "unnecessary_review": 6,
+        "review_correct": 0,
+        "missed_review": 0,
+        "mean_prompt_tokens": 324.7708333333333,
+        "max_prompt_tokens": 381,
+        "mean_ms": 47.9375,
+        "p95_ms": 72,
+        "prompt_sha256": "e22df83364b7a95d76ddb02963fb696c7a4eead41a6a203d136d52778f8d5937"
+      }
+    },
+    "challenge": {
+      "retrieved": {
+        "model": "Qwen3 4B \u00b7 local",
+        "limit": 5,
+        "total": 12,
+        "routable": 6,
+        "correct": 6,
+        "accepted": 9,
+        "unnecessary_review": 0,
+        "review_correct": 3,
+        "missed_review": 3,
+        "mean_prompt_tokens": 337.4166666666667,
+        "max_prompt_tokens": 368,
+        "mean_ms": 46.0,
+        "p95_ms": 64,
+        "prompt_sha256": "e22df83364b7a95d76ddb02963fb696c7a4eead41a6a203d136d52778f8d5937"
+      }
+    }
+  }
+}

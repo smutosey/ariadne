@@ -1,0 +1,46 @@
+# Add after deploy/qwen.yaml. IDs are resolved by digest and project, never by order.
+services:
+  qwen:
+    command:
+      - --model
+      - /models/qwen.gguf
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --offline
+      - --no-ui
+      - --no-slots
+      - --parallel
+      - "1"
+      - --ctx-size
+      - "4096"
+      - --alias
+      - qwen3-4b
+      - --lora-scaled
+      - "/adapters/${LORA_NS:?Missing NS adapter fingerprint}/NS.gguf:0,/adapters/${LORA_STD:?Missing STD adapter fingerprint}/STD.gguf:0,/adapters/${LORA_LAB:?Missing LAB adapter fingerprint}/LAB.gguf:0"
+    volumes:
+      - type: bind
+        source: ./.local/lora/NS.gguf
+        target: /adapters/${LORA_NS}/NS.gguf
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./.local/lora/STD.gguf
+        target: /adapters/${LORA_STD}/STD.gguf
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./.local/lora/LAB.gguf
+        target: /adapters/${LORA_LAB}/LAB.gguf
+        read_only: true
+        bind: {create_host_path: false}
+  workspace:
+    environment:
+      ARIADNE_LORA: "1"
+      ARIADNE_PROMPT_STD: "${PROMPT_STD:?Missing STD catalog fingerprint}"
+      ARIADNE_PROMPT_LAB: "${PROMPT_LAB:?Missing LAB catalog fingerprint}"
+  lab:
+    environment:
+      ARIADNE_LORA: "1"
+      ARIADNE_PROMPT_NS: "${PROMPT_NS:?Missing NS catalog fingerprint}"

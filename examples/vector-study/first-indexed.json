@@ -1,0 +1,77 @@
+{
+  "qdrant_indexed": 50000,
+  "runs": [
+    {
+      "engine": "rust",
+      "mode": 0,
+      "p50_ms": 1.703,
+      "p95_ms": 1.939,
+      "hits_of_150": 150,
+      "short": 0
+    },
+    {
+      "engine": "pg",
+      "mode": 0,
+      "p50_ms": 2.201,
+      "p95_ms": 8.663,
+      "hits_of_150": 37,
+      "short": 0
+    },
+    {
+      "engine": "qdrant",
+      "mode": 0,
+      "p50_ms": 0.96,
+      "p95_ms": 1.209,
+      "hits_of_150": 115,
+      "short": 0
+    },
+    {
+      "engine": "rust",
+      "mode": 1,
+      "p50_ms": 3.908,
+      "p95_ms": 4.583,
+      "hits_of_150": 150,
+      "short": 0
+    },
+    {
+      "engine": "pg",
+      "mode": 1,
+      "p50_ms": 1.923,
+      "p95_ms": 2.366,
+      "hits_of_150": 41,
+      "short": 0
+    },
+    {
+      "engine": "qdrant",
+      "mode": 1,
+      "p50_ms": 0.975,
+      "p95_ms": 1.247,
+      "hits_of_150": 116,
+      "short": 0
+    },
+    {
+      "engine": "rust",
+      "mode": 2,
+      "p50_ms": 0.336,
+      "p95_ms": 0.408,
+      "hits_of_150": 150,
+      "short": 0
+    },
+    {
+      "engine": "pg",
+      "mode": 2,
+      "p50_ms": 2.738,
+      "p95_ms": 13.569,
+      "hits_of_150": 34,
+      "short": 0
+    },
+    {
+      "engine": "qdrant",
+      "mode": 2,
+      "p50_ms": 0.559,
+      "p95_ms": 0.701,
+      "hits_of_150": 150,
+      "short": 0
+    }
+  ]
+}

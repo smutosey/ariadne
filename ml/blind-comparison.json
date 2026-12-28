@@ -1,0 +1,62 @@
+{
+  "e5_1nn": {
+    "all": {
+      "n": 80,
+      "correct": 33,
+      "accuracy": 0.4125,
+      "macro_f1": 0.4192261904761905
+    },
+    "en": {
+      "n": 40,
+      "correct": 16,
+      "accuracy": 0.4,
+      "macro_f1": 0.32130952380952377
+    },
+    "ru": {
+      "n": 40,
+      "correct": 17,
+      "accuracy": 0.425,
+      "macro_f1": 0.3375
+    }
+  },
+  "e5_blend": {
+    "all": {
+      "n": 80,
+      "correct": 51,
+      "accuracy": 0.6375,
+      "macro_f1": 0.6552380952380952
+    },
+    "en": {
+      "n": 40,
+      "correct": 29,
+      "accuracy": 0.725,
+      "macro_f1": 0.6541666666666666
+    },
+    "ru": {
+      "n": 40,
+      "correct": 22,
+      "accuracy": 0.55,
+      "macro_f1": 0.4833333333333333
+    }
+  },
+  "rubert_tiny_1nn": {
+    "all": {
+      "n": 80,
+      "correct": 19,
+      "accuracy": 0.2375,
+      "macro_f1": 0.19875
+    },
+    "en": {
+      "n": 40,
+      "correct": 8,
+      "accuracy": 0.2,
+      "macro_f1": 0.11166666666666666
+    },
+    "ru": {
+      "n": 40,
+      "correct": 11,
+      "accuracy": 0.275,
+      "macro_f1": 0.21833333333333332
+    }
+  }
+}

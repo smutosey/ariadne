@@ -1,0 +1,212 @@
+[
+  {
+    "left": "Undo the latest payroll release",
+    "right": "Roll back payroll to the previous version",
+    "expected": "same_intent"
+  },
+  {
+    "left": "Продлите аренду сервера",
+    "right": "Прекратите аренду сервера",
+    "expected": "different_intent"
+  },
+  {
+    "left": "Верните как было",
+    "right": "Верните прежнюю версию интернет-магазина",
+    "expected": "unclear"
+  },
+  {
+    "left": "Нужна новая батарея для ноутбука",
+    "right": "Replace the laptop battery",
+    "expected": "same_intent"
+  },
+  {
+    "left": "Please fix it before noon",
+    "right": "The warehouse scanner cannot read labels",
+    "expected": "unclear"
+  },
+  {
+    "left": "No need for a new mailbox. Increase the storage of this one.",
+    "right": "Raise the quota on my current email inbox",
+    "expected": "same_intent"
+  },
+  {
+    "left": "Проверьте баланс корпоративной сим-карты",
+    "right": "Пополните баланс корпоративной сим-карты",
+    "expected": "different_intent"
+  },
+  {
+    "left": "Срочно, подробности в приложении",
+    "right": "Нужна помощь с этим",
+    "expected": "unclear"
+  },
+  {
+    "left": "Restore the default dashboard layout",
+    "right": "Верните исходное расположение панелей на дашборде",
+    "expected": "same_intent"
+  },
+  {
+    "left": "About the latest deployment",
+    "right": "Undo the latest deployment",
+    "expected": "unclear"
+  },
+  {
+    "left": "The build is stuck waiting for a runner",
+    "right": "CI reports no available workers and the build stays queued",
+    "expected": "same_intent"
+  },
+  {
+    "left": "Переименуйте канал в чате",
+    "right": "Переименуйте почтовый ящик",
+    "expected": "different_intent"
+  },
+  {
+    "left": "Can we do that again?",
+    "right": "Повторите вчерашнюю синхронизацию",
+    "expected": "unclear"
+  },
+  {
+    "left": "Заявка на возврат денег за двойное списание",
+    "right": "Refund the duplicate charge",
+    "expected": "same_intent"
+  },
+  {
+    "left": "It's still happening",
+    "right": "Same as yesterday",
+    "expected": "unclear"
+  },
+  {
+    "left": "Восстановите удалённый проект из резервной копии",
+    "right": "Верните стёртый проект из бэкапа",
+    "expected": "same_intent"
+  },
+  {
+    "left": "Не удаляйте заказ, исправьте количество",
+    "right": "Удалите заказ целиком",
+    "expected": "different_intent"
+  },
+  {
+    "left": "С этим тоже проблема",
+    "right": "The delivery tracker shows the wrong location",
+    "expected": "unclear"
+  },
+  {
+    "left": "Pause nightly backups",
+    "right": "Resume nightly backups",
+    "expected": "different_intent"
+  },
+  {
+    "left": "Could you move that over?",
+    "right": "Move the reports to cold storage",
+    "expected": "unclear"
+  },
+  {
+    "left": "Не приходит код для входа по СМС",
+    "right": "Не получаю одноразовый пароль на телефон в текстовом сообщении",
+    "expected": "same_intent"
+  },
+  {
+    "left": "Отмените отгрузку",
+    "right": "Подтвердите отгрузку",
+    "expected": "different_intent"
+  },
+  {
+    "left": "Regarding the staging database",
+    "right": "Нужно разобраться до пятницы",
+    "expected": "unclear"
+  },
+  {
+    "left": "Add a column to the inventory table",
+    "right": "Add a column to the employee table",
+    "expected": "different_intent"
+  },
+  {
+    "left": "The new licence",
+    "right": "Can you handle this for us?",
+    "expected": "unclear"
+  },
+  {
+    "left": "Выгрузите список заказов в CSV",
+    "right": "Нужен файл CSV со всеми заказами",
+    "expected": "same_intent"
+  },
+  {
+    "left": "Enable two-factor authentication",
+    "right": "Отключите двухфакторную аутентификацию",
+    "expected": "different_intent"
+  },
+  {
+    "left": "Перенесите это на завтра",
+    "right": "Reschedule the maintenance window for tomorrow",
+    "expected": "unclear"
+  },
+  {
+    "left": "Please export the product catalog",
+    "right": "Import the product catalog",
+    "expected": "different_intent"
+  },
+  {
+    "left": "Всё опять сломалось",
+    "right": "Не запускается кассовое приложение",
+    "expected": "unclear"
+  },
+  {
+    "left": "Поменяйте адрес доставки посылки",
+    "right": "Отправление нужно перенаправить на другой адрес",
+    "expected": "same_intent"
+  },
+  {
+    "left": "Очистите кэш браузера",
+    "right": "Clear the DNS cache",
+    "expected": "different_intent"
+  },
+  {
+    "left": "The VPN drops every ten minutes",
+    "right": "My remote tunnel keeps disconnecting",
+    "expected": "same_intent"
+  },
+  {
+    "left": "Don't cancel my subscription, just tell me when it expires",
+    "right": "Terminate my subscription today",
+    "expected": "different_intent"
+  },
+  {
+    "left": "Что там с этим вопросом?",
+    "right": "Можно уже сделать?",
+    "expected": "unclear"
+  },
+  {
+    "left": "Не отключайте интеграцию, только приостановите её до утра",
+    "right": "Поставьте обмен данными с внешней системой на паузу до завтра утром",
+    "expected": "same_intent"
+  },
+  {
+    "left": "Create a new warehouse",
+    "right": "Создайте нового поставщика",
+    "expected": "different_intent"
+  },
+  {
+    "left": "Please extend the TLS certificate for the shop",
+    "right": "The storefront SSL certificate expires tomorrow and needs renewal",
+    "expected": "same_intent"
+  },
+  {
+    "left": "Install the video editor",
+    "right": "Install the database client",
+    "expected": "different_intent"
+  },
+  {
+    "left": "По поводу нашего филиала",
+    "right": "Поменяйте часы работы филиала",
+    "expected": "unclear"
+  },
+  {
+    "left": "Please merge the duplicate customer profiles",
+    "right": "Объедините две карточки одного клиента",
+    "expected": "same_intent"
+  },
+  {
+    "left": "Не запускайте сборку, покажите последний лог",
+    "right": "Start the build now",
+    "expected": "different_intent"
+  }
+]
