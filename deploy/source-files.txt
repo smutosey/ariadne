@@ -94,6 +94,7 @@ deploy/check_discovery.py
 deploy/check_docs.py
 deploy/check_docs_requirements.txt
 deploy/check_experiments.py
+deploy/check_images.py
 deploy/check_index_modes.py
 deploy/check_jira_contract.py
 deploy/check_judge.py
@@ -125,7 +126,6 @@ deploy/load.yaml
 deploy/lora.yaml
 deploy/qwen-cuda.yaml
 deploy/qwen.yaml
-deploy/registry-isolated.yaml
 deploy/registry.yaml
 deploy/restore.py
 deploy/restore.yaml

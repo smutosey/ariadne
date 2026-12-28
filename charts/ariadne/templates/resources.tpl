@@ -73,7 +73,7 @@ spec:
           hostnames: ["workspace"]
       containers:
         - name: workspace
-          image: {{ required "images.workspace is required" .Values.images.workspace | quote }}
+          image: {{ default (printf "ghcr.io/smutosey/ariadne:%s" .Chart.AppVersion) .Values.images.workspace | quote }}
           imagePullPolicy: {{ .Values.images.pullPolicy }}
           securityContext:
             {{- include "ariadne.security" . | nindent 12 }}
@@ -109,7 +109,7 @@ spec:
             - name: models
               mountPath: /app/models
         - name: fixture
-          image: {{ required "images.fixture is required" .Values.images.fixture | quote }}
+          image: {{ default (printf "ghcr.io/smutosey/ariadne-jira-fixture:%s" .Chart.AppVersion) .Values.images.fixture | quote }}
           imagePullPolicy: {{ .Values.images.pullPolicy }}
           securityContext:
             {{- include "ariadne.security" . | nindent 12 }}

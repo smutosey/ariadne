@@ -1,7 +1,8 @@
-# Preload these images on every eligible node or supply pinned registry references.
+# Empty image references use the GHCR images tagged with Chart.appVersion.
+# Set a complete tag or digest reference to override either image.
 images:
-  workspace: ariadne:local
-  fixture: ariadne-jira-fixture:local
+  workspace: ""
+  fixture: ""
   pullPolicy: IfNotPresent
 imagePullSecrets: []
 

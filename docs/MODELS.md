@@ -4,7 +4,7 @@ Start with **Models → Train models** in a synthetic workspace project. The def
 
 ## Where the work runs
 
-| Compose service | Default image | Responsibility |
+| Compose service | Local build image | Responsibility |
 | --- | --- | --- |
 | `workspace` | `ariadne:local` | Serves the UI and API on port 8787. The Rust process trains, evaluates and runs project models. It saves model bundles in the volume mounted at `/app/models`. |
 | `db` | `postgres:18-bookworm` | Stores project settings, model selections, feedback and job history. Back it up together with the model volume. |

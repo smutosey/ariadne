@@ -81,11 +81,12 @@ python3 -B -m unittest discover -s ml
 
 ### Helm chart
 
-Lint and render the chart locally. Neither command needs a Kubernetes cluster.
+Use Helm 3, Docker Compose and the Python environment above to verify release references offline. No Kubernetes cluster is required.
 
 ~~~sh
 helm lint charts/ariadne
 helm template ariadne charts/ariadne > /dev/null
+python3 -B deploy/check_images.py
 ~~~
 
 ### Source and installation

@@ -44,7 +44,7 @@ Stop with `bash deploy/compose.sh --stop`. Restart with `bash deploy/compose.sh 
 
 ### Image and model options
 
-The default build creates local images. Once the 0.1.0 packages are available, use [registry mode](deploy/README.md#registry-images) for a prebuilt installation on Linux amd64. The [model guide](docs/MODELS.md) explains where training runs, how to mount E5 and Qwen, and what the workspace saves.
+Compose and Helm default to versioned GHCR images. Git tag `v0.1.0` maps to image tag `0.1.0`. The launcher keeps source builds under separate local tags. Once the 0.1.0 packages are available, use [registry mode](deploy/README.md#registry-images) for a prebuilt installation on Linux amd64. The [model guide](docs/MODELS.md) explains where training runs, how to mount E5 and Qwen, and what the workspace saves.
 
 ## Adapt the workflow
 

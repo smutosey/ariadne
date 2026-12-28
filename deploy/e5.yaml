@@ -1,7 +1,7 @@
 # Optional local E5 for label review. Combine with compose.yaml.
 services:
   workspace:
-    image: ariadne:local-e5
+    image: "${ARIADNE_E5_IMAGE:-ghcr.io/smutosey/ariadne:0.1.0-e5}"
     build:
       target: workspace-e5
     volumes:

@@ -58,6 +58,9 @@ def restore(project, directory, port):
     if {project + "_" + v for v in ("postgres", "models", "simulator")}.intersection(docker("volume", "ls", "-q")):
         raise RuntimeError("Target volume already exists.")
     os.environ["ARIADNE_RESTORE_PORT"] = str(port)
+    # Offline restores default to the CPU images prepared in BACKUP.md.
+    os.environ.setdefault("ARIADNE_WORKSPACE_IMAGE", "ariadne:local")
+    os.environ.setdefault("ARIADNE_FIXTURE_IMAGE", "ariadne-jira-fixture:local")
     compose = ("compose", "-p", project, "-f", ROOT / "compose.yaml", "-f", ROOT / "deploy/restore.yaml")
     up = (*compose, "up", "-d", "--wait", "--no-build", "--pull", "never")
     docker(*up, "db")

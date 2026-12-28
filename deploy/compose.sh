@@ -85,10 +85,13 @@ if $lora; then
     stack+=(-f deploy/lora.yaml)
 fi
 if $registry; then
-    export ARIADNE_REGISTRY_VARIANT=
-    if $e5; then ARIADNE_REGISTRY_VARIANT=-e5; fi
+    unset ARIADNE_WORKSPACE_IMAGE ARIADNE_FIXTURE_IMAGE ARIADNE_E5_IMAGE
     stack+=(-f deploy/registry.yaml)
-    if $isolated; then stack+=(-f deploy/registry-isolated.yaml); fi
+else
+    # Keep source builds separate from the cached release tags.
+    export ARIADNE_WORKSPACE_IMAGE=ariadne:local
+    export ARIADNE_FIXTURE_IMAGE=ariadne-jira-fixture:local
+    export ARIADNE_E5_IMAGE=ariadne:local-e5
 fi
 if $demo; then stack+=(--profile demo); fi
 

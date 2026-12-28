@@ -6,23 +6,30 @@ This Helm 3 chart runs one workspace with a Jira simulator for internal evaluati
 
 1. Choose a dedicated namespace with restricted access, a network policy enforcing CNI and a StorageClass that supports ReadWriteOnce and group ownership for GID 10001. The default class provisions 5 GiB for models and 1 GiB for simulator state. Set `storage.className`, `storage.models` and `storage.simulator` before installation.
 2. Provision a dedicated PostgreSQL 18 database and an application role that can create and own the `ariadne` schema. The [database client](../../backend/src/workstore.rs) uses plaintext PostgreSQL. Provide an encrypted network or a trusted transport proxy. Restrict outbound access to necessary destinations with your cluster policy.
-3. Build both [Dockerfile](../../Dockerfile) targets from the same revision at the repository root.
+3. Choose an image source. The chart uses the CPU baseline. Check that both images are available to your nodes before installing.
+
+### Registry defaults
+
+Empty image settings use the tag from `appVersion` in [Chart.yaml](Chart.yaml). For this release the Linux amd64 references are `ghcr.io/smutosey/ariadne:0.1.0` and `ghcr.io/smutosey/ariadne-jira-fixture:0.1.0`. Once published, these require no image overrides. The default pull policy is `IfNotPresent`.
+
+To use a mirror or pin digests, set `images.workspace` and `images.fixture` to complete references in a values file. The chart uses each nonempty reference unchanged. Supply registry credentials through `imagePullSecrets` as a list of objects with a `name` field.
+
+### Local builds before publication
+
+If the registry images are unavailable, build both [Dockerfile](../../Dockerfile) targets from the same revision at the repository root.
 
 ```sh
 docker build --target workspace -t ariadne:local .
 docker build --target fixture -t ariadne-jira-fixture:local .
 ```
 
-Load both images on every eligible node. For registry deployments set `images.workspace` and `images.fixture` to complete immutable image references in a values file. Supply any registry credentials through `imagePullSecrets` as a list of objects with a `name` field. The default pull policy is `IfNotPresent`.
-
-### Prebuilt images
-
-After the 0.1.0 images become available, Linux amd64 nodes can use this override file with `helm upgrade --install` and `-f registry-values.yaml`. For an air-gapped cluster, mirror these images first and replace the references with the internal paths and digests. This chart runs the CPU baseline.
+Load both images into the container runtime of every eligible node. Save these settings as `local-values.yaml` and add `-f local-values.yaml` to the Helm template and install commands below. The `Never` policy requires both images to be present locally.
 
 ```yaml
 images:
-  workspace: ghcr.io/smutosey/ariadne:0.1.0
-  fixture: ghcr.io/smutosey/ariadne-jira-fixture:0.1.0
+  workspace: ariadne:local
+  fixture: ariadne-jira-fixture:local
+  pullPolicy: Never
 ```
 
 ## Supply credentials

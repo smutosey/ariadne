@@ -57,6 +57,8 @@ def drill(root):
         env["ARIADNE_" + key] = secrets.token_hex(24)
     env["ARIADNE_TEST_PORT"] = env["ARIADNE_RESTORE_PORT"] = local_port()
     env["ARIADNE_MOCK_MARKER"] = marker
+    env["ARIADNE_WORKSPACE_IMAGE"] = "ariadne:local"
+    env["ARIADNE_FIXTURE_IMAGE"] = "ariadne-jira-fixture:local"
     overlay = root / "probe.yaml"
     overlay.write_text("services:\n  fixture:\n    environment:\n      ARIADNE_MOCK_MARKER:\n", encoding="utf-8")
 

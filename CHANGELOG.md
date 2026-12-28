@@ -17,6 +17,8 @@
 
 ### Changed
 
+- Use matching release tags for Compose and Helm images. Check both rendered deployments against the release workflow and Rust package version in CI.
+
 - Use rose actions, plum navigation and warm surfaces across sign-in, the workspace and the lab. Keep error, review and confirmation colors separate.
 
 - Show all dispatch restrictions beside the locked confirmation button. Administrators can edit routing settings and return to the same issue and route.

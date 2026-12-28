@@ -42,9 +42,9 @@ bash deploy/compose.sh --stop
 bash deploy/compose.sh --registry --demo
 ~~~
 
-The [registry override](registry.yaml) selects `ghcr.io/smutosey/ariadne:0.1.0` for the CPU workspace and lab and `ghcr.io/smutosey/ariadne-jira-fixture:0.1.0` for the simulator. Adding `--e5` selects `ghcr.io/smutosey/ariadne:0.1.0-e5` for the workspace. The lab keeps its CPU image. PostgreSQL and optional Qwen inference run from upstream images. Only Linux amd64 packages are planned for this release. For restricted packages, authenticate Docker to GHCR before pulling.
+The [base Compose file](../compose.yaml) defaults to `ghcr.io/smutosey/ariadne:0.1.0` for the CPU workspace and lab and `ghcr.io/smutosey/ariadne-jira-fixture:0.1.0` for the simulator. Adding `--e5` selects `ghcr.io/smutosey/ariadne:0.1.0-e5` for the workspace. The lab keeps its CPU image. PostgreSQL and optional Qwen inference run from upstream images. Only Linux amd64 packages are planned for this release. For restricted packages, authenticate Docker to GHCR before pulling.
 
-The default [Compose file](../compose.yaml) retains local tags and a no-pull policy. A plain Compose start on an empty host requires prior image preparation. Keep the source or registry choice consistent across restarts.
+The [registry override](registry.yaml) removes build targets for both registry launcher modes. Direct Compose commands use release tags by default and keep the no-pull policy. Use `docker compose --profile demo config --images` to check names without printing credentials. Prepare images before starting. The launcher selects local tags for `--build` and subsequent starts without image flags. It ignores custom image variables in both modes.
 
 ### Full local stack
 
@@ -104,6 +104,14 @@ export COMPOSE_PROJECT_NAME=ariadne
 
 ## Prepare images
 
+For direct Compose commands, set these image variables in every shell on both the build and offline hosts before the following steps. Without them, a direct build would tag local images with the release names. Offline [restore](BACKUP.md) defaults to these two local CPU tags and also accepts explicit image references for cached releases.
+
+~~~sh
+export ARIADNE_WORKSPACE_IMAGE=ariadne:local
+export ARIADNE_FIXTURE_IMAGE=ariadne-jira-fixture:local
+export ARIADNE_E5_IMAGE=ariadne:local-e5
+~~~
+
 On a networked build host with the same target architecture, fetch the base images and dependencies during preparation.
 
 ~~~sh
@@ -159,7 +167,7 @@ The [API smoke check](check_workspace.py) also needs operator and viewer account
 
 ## Isolated verification
 
-After preparing images, use an unused Compose project name and free ports. The [override](isolated.yaml) places the workspace, lab, database and simulator on internal networks. Inbound Python relays have separate bridge networks, fixed destinations and no application secrets. Only the relays publish loopback ports. Host-wide internet filtering is outside the scope of this test.
+After [preparing images and setting local tags](#prepare-images), use an unused Compose project name and free ports. The [override](isolated.yaml) places the workspace, lab, database and simulator on internal networks. Inbound Python relays have separate bridge networks, fixed destinations and no application secrets. Only the relays publish loopback ports. Host-wide internet filtering is outside the scope of this test.
 
     docker compose -p ariadne-offline -f compose.yaml -f deploy/isolated.yaml --profile demo up -d --wait --no-build --pull never
     docker compose -p ariadne-offline -f compose.yaml -f deploy/isolated.yaml exec -T workspace cat /proc/net/route
@@ -230,6 +238,8 @@ Use a fresh Bash session with new ARIADNE_DB_PASSWORD, ARIADNE_ADMIN_PASSWORD an
 
 ~~~bash
 set -e
+export ARIADNE_WORKSPACE_IMAGE=ariadne:local
+export ARIADNE_FIXTURE_IMAGE=ariadne-jira-fixture:local
 export COMPOSE_PROJECT_NAME='ariadne-load01'
 export COMPOSE_FILE='compose.yaml:deploy/restore.yaml:deploy/load.yaml'
 export ARIADNE_RESTORE_PORT='18890'
@@ -244,6 +254,8 @@ The second run retains the first batch. See [measurements](../docs/LOAD.md). For
 
 ~~~bash
 set -e
+export ARIADNE_WORKSPACE_IMAGE=ariadne:local
+export ARIADNE_FIXTURE_IMAGE=ariadne-jira-fixture:local
 export COMPOSE_PROJECT_NAME='ariadne-recovery01'
 export COMPOSE_FILE='compose.yaml:deploy/restore.yaml'
 export ARIADNE_RESTORE_PORT='18891'
@@ -273,7 +285,7 @@ For the Linux launcher add `--e5` to the existing invocation, preserving any oth
 bash deploy/compose.sh --demo --e5 --build
 ```
 
-With the Compose CLI and the documented environment variables set, run
+For a direct source build, set the [local image variables](#prepare-images) and credentials first, then run
 
 ```sh
 docker compose -p ariadne -f compose.yaml -f deploy/e5.yaml --profile demo up -d --wait --build

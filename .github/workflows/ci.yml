@@ -21,16 +21,10 @@ jobs:
           node-version: '22'
       - name: Check release files
         run: python3 -B deploy/check_release.py
-      - name: Validate registry configuration
+      - name: Validate deployment files
         run: |
           bash -n deploy/compose.sh
-          export ARIADNE_ADMIN_PASSWORD=placeholder-only ARIADNE_DB_PASSWORD=placeholder-only
-          docker compose -f compose.yaml -f deploy/registry.yaml --profile demo config --quiet
-          ARIADNE_REGISTRY_VARIANT=-e5 docker compose -f compose.yaml -f deploy/e5.yaml -f deploy/registry.yaml config --quiet
-      - name: Validate Helm chart
-        run: |
           helm lint charts/ariadne
-          helm template ariadne charts/ariadne > /dev/null
       - name: Validate release tools, documentation and examples
         run: |
           python3 -m venv "$RUNNER_TEMP/docs"
@@ -38,6 +32,7 @@ jobs:
           python -m pip install -r deploy/check_docs_requirements.txt
           python -B -m unittest discover -s deploy
           python -B deploy/check_docs.py
+          python -B deploy/check_images.py
       - name: Check synthetic ML workflows
         run: python3 -B -m unittest discover -s ml
       - name: Check Rust and simulator

@@ -45,6 +45,7 @@ Timing includes a local HTTP request for one issue at a time. It depends on warm
 
 Download the GGUF linked above to `.local/qwen.gguf`. The [Linux launcher](../deploy/compose.sh) checks its SHA-256. The CLI procedure assumes you have checked it yourself. Configure [Compose credentials](../deploy/README.md) first. Use the same project name and file set throughout.
 
+    export ARIADNE_WORKSPACE_IMAGE=ariadne:local ARIADNE_FIXTURE_IMAGE=ariadne-jira-fixture:local
     docker compose -f compose.yaml -f deploy/qwen.yaml pull --policy always qwen
     docker compose -f compose.yaml -f deploy/qwen.yaml build
     docker compose -f compose.yaml -f deploy/qwen.yaml --profile demo up -d --wait --no-build --pull never
