@@ -1,10 +1,11 @@
 <script lang="ts">
   import NewClasses from './NewClasses.svelte'
   import { t } from './i18n'
-  import { api, type Draft, type Fields } from './workspace'
-  import { ListFilter, Plus, X } from '@lucide/svelte'
+  import { api, metadataDraft, type Draft, type Fields } from './workspace'
+  import { Plus, X } from '@lucide/svelte'
+  import type { Snippet } from 'svelte'
 
-  let {draft = $bindable(), admin}: {draft: Draft, admin:boolean} = $props()
+  let {draft = $bindable(), admin, children}: {draft: Draft, admin:boolean, children:Snippet} = $props()
   type Preview={total:number,matched:number,classes:{outputs:Fields,count:number}[]}
   const params=$derived(JSON.stringify({project:draft.project,connection:draft.connection,issue_type:draft.type,features:draft.features,
     class_fields:draft.outputs,training_jql:draft.training_jql?.trim()??''}))
@@ -32,7 +33,7 @@
     const base=Object.values(outputs).flat().join('').toLowerCase().replace(/[^a-z0-9]/g,'') || 'route'
     let name=base
     for(let n=2;draft.routes.some(r=>r.name===name);n++) name=base+n
-    draft.routes.push({name,original:undefined,minimum:undefined,raised:undefined,values:values(outputs)})
+    draft.routes.push({metadata:metadataDraft(),name,original:undefined,minimum:undefined,raised:undefined,values:values(outputs)})
   }
   async function preview() {
     busy=true
@@ -45,13 +46,15 @@
   }
 </script>
 
-<section>
+<section id="profile-history" tabindex="-1">
   <div class="row">
-    <h2><ListFilter/>{$t('Training history')}</h2>
+    <h2><span class="step-number" aria-hidden="true">2</span>{$t('Training history')}</h2>
     {#if admin}
       <button type="button" class="link" disabled={busy||tooLong} onclick={preview}>{$t('Preview history')}</button>
     {/if}
   </div>
+  <p>{$t('Start with all resolved issues or narrow the sample with a Jira query (JQL). Each distinct combination of output values is a potential class.')}</p>
+  {#if admin}<p>{$t('Preview history to check the counts. Add a class to create a route in step 3, or exclude a combination from discovery.')}</p>{/if}
   <label class="filter">{$t('Training JQL')}
     <input bind:this={filterInput} maxlength="1024" placeholder={$t('All resolved issues')} bind:value={draft.training_jql}/>
   </label>
@@ -95,13 +98,17 @@
       <button type="button" class="icon" aria-label={$t('Remove merge')+' '+(i+1)} onclick={()=>removeAlias(i)}><X size={15}/></button>
     </div>
   {/each}
+  {@render children()}
 </section>
 
 <style>
   .combination { border-bottom:1px solid var(--line); padding:8px 0; font-size:13px; overflow-wrap:anywhere }
   .combination div { display:flex; flex-wrap:wrap; gap:12px }
 
-  section{container-type:inline-size}
+  section{container-type:inline-size;scroll-margin-top:135px}
+  @media(max-width:480px){
+    section, section :global(input), section :global(select) { scroll-margin-top:165px }
+  }
   .row h2{margin-bottom:0}
   .row:first-child{margin-bottom:16px}
   .filter input{font:13px/1.6 var(--mono)}

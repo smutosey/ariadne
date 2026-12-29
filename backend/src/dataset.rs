@@ -18,6 +18,9 @@ pub struct Dataset {
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Route {
+    // Admin-authored intent belongs to the project, never to offline route fixtures.
+    #[serde(skip)]
+    pub metadata: Option<serde_json::Value>,
     pub team: String,
     pub level1: String,
     pub level2: String,

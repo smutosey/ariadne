@@ -2,7 +2,7 @@
   "openapi": "3.0.4",
   "info": {
     "title": "Ariadne pilot API",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Project workflows use the simulator by default. Bound Jira sites support reads. Administrative operations require an admin cookie."
   },
   "servers": [
@@ -5295,6 +5295,13 @@
           "connection": {
             "type": "string",
             "description": "ID of the saved Jira connection. Omit for the simulator."
+          },
+          "route_metadata": {
+            "type": "object",
+            "description": "Optional hints keyed by an existing route ID. Terms must be distinct across both lists after trimming and lowercasing.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/RouteMetadata"
+            }
           }
         },
         "required": [
@@ -5498,6 +5505,14 @@
                 "nullable": true
               }
             }
+          },
+          "hybrid_name": {
+            "type": "string",
+            "description": "Activation name for the Word TF-IDF and Qwen cascade."
+          },
+          "model_sample": {
+            "type": "string",
+            "description": "Unlabeled simulator example for checking the model. Empty for external Jira."
           }
         },
         "required": [
@@ -5755,6 +5770,16 @@
           },
           "source_unassigned": {
             "type": "boolean"
+          },
+          "classifier_stage": {
+            "type": "string",
+            "enum": [
+              "word",
+              "qwen",
+              "qwen_unavailable",
+              "qwen_input_too_long"
+            ],
+            "description": "Stage that handled a hybrid prediction, omitted for rule-only decisions."
           }
         },
         "required": [
@@ -5808,6 +5833,16 @@
             "minimum": 0,
             "maximum": 1,
             "nullable": true
+          },
+          "classifier_stage": {
+            "type": "string",
+            "enum": [
+              "word",
+              "qwen",
+              "qwen_unavailable",
+              "qwen_input_too_long"
+            ],
+            "description": "Stage that handled a hybrid prediction, omitted for rule-only decisions."
           }
         },
         "required": [
@@ -6157,6 +6192,7 @@
                           "features",
                           "class_fields",
                           "routes",
+                          "route_metadata",
                           "aliases",
                           "new_classes",
                           "training_jql",
@@ -6334,6 +6370,13 @@
             "maximum": 8,
             "nullable": true,
             "description": "Request-level TF-IDF retrieval. Requires base Qwen without LoRA or qwen_per_route."
+          },
+          "hybrid_threshold": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 1,
+            "description": "Minimum accepted Word TF-IDF score for the hybrid candidate. Requires base Qwen without LoRA."
           }
         },
         "required": [
@@ -7872,6 +7915,18 @@
           },
           "data_quality": {
             "$ref": "#/components/schemas/DataQualityReport"
+          },
+          "hybrid_threshold": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 1,
+            "description": "Minimum accepted Word TF-IDF score for the hybrid candidate. Requires base Qwen without LoRA."
+          },
+          "qwen_calls": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of validation issues passed to Qwen by the hybrid candidate."
           }
         }
       },
@@ -8852,6 +8907,18 @@
             "type": "integer",
             "minimum": 0,
             "nullable": true
+          },
+          "qwen_calls": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of validation issues passed to Qwen by the hybrid candidate."
+          },
+          "hybrid_threshold": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 1,
+            "description": "Minimum accepted Word TF-IDF score for the hybrid candidate. Requires base Qwen without LoRA."
           }
         },
         "required": [
@@ -9576,7 +9643,12 @@
             "description": "All project-level restrictions in display order. An empty list still requires an eligible issue.",
             "items": {
               "type": "string",
-              "enum": ["shadow", "manual_disabled", "writes_disabled", "incomplete"]
+              "enum": [
+                "shadow",
+                "manual_disabled",
+                "writes_disabled",
+                "incomplete"
+              ]
             }
           },
           "blocked": {
@@ -9752,6 +9824,45 @@
           "operation"
         ],
         "additionalProperties": false
+      },
+      "RouteMetadata": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "keywords": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "exclude": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          }
+        }
       }
     }
   }

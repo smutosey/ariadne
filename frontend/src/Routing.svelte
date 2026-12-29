@@ -2,7 +2,7 @@
   import SettingsYaml from './SettingsYaml.svelte'
   let editingYaml=$state(false)
   import { onMount } from 'svelte'
-  import { CircleStop, History, RefreshCw, Route, ScanSearch, ShieldCheck } from '@lucide/svelte'
+  import { CircleStop, History, RefreshCw, Route, Save, ScanSearch, ShieldCheck } from '@lucide/svelte'
   import { api, ApiError } from './workspace'
   import { t, language } from './i18n'
 
@@ -122,8 +122,9 @@
     </section>
     <div class="grid">
       <section>
-        <div class="row heading"><h2><Route/>{project}</h2><small>v{data.revision}</small></div>
-        <form data-settings-dirty={dirty} oninput={()=>{result=undefined;notice=''}} onsubmit={e=>{e.preventDefault();save()}}>
+        <div class="row heading"><h2><span class="step-number" aria-hidden="true">1</span> <Route/>{project}</h2><small>v{data.revision}</small></div>
+        <p class="step-hint">{$t("Start with recommendations. Manual dispatch is a separate permission. Preview the draft before saving this project.")}</p>
+        <form id="routing-policy" data-settings-dirty={dirty||editingYaml} oninput={()=>{result=undefined;notice=''}} onsubmit={e=>{e.preventDefault();save()}}>
           <fieldset disabled={busy} oninput={()=>result=undefined} onchange={()=>result=undefined}>
             <label class="inline"><input type="checkbox" checked={draft.manual===true} onchange={e=>{if(draft)draft.manual=e.currentTarget.checked||undefined}}/>{$t('Allow manual dispatch')}</label>
             <small>{$t('Operators can submit a confirmed route from the duty desk. Select all routing fields. Global writes must be on and shadow mode off.')}</small>
@@ -171,24 +172,31 @@
             {/if}
             {#if invalid}<span class="warning" role="alert">{$t(invalid)}</span>{/if}
             {#if policy}<SettingsYaml {project} kind="routing" {busy} value={policy} apply={fromYaml} bind:dirty={editingYaml}/>{/if}
-            <button disabled={!dirty||!!invalid||editingYaml}>{$t('Save routing')}</button>
           </fieldset>
         </form>
       </section>
       <div class="stack">
         <section>
-          <h2><ScanSearch/>{$t('Test draft')}</h2>
+          <h2><span class="step-number" aria-hidden="true">2</span> <ScanSearch/>{$t('Test draft')}</h2>
           <p>{$t('Use an open, unassigned simulator issue at version 1. Preview respects global settings and makes no changes.')}</p>
           <form onsubmit={e=>{e.preventDefault();preview()}}>
             <fieldset disabled={busy}>
               <label>{$t('Issue key')}<input bind:value={issue} oninput={()=>result=undefined} required/></label>
-              <button class="link" disabled={!!invalid||!issue.trim()}>{$t('Preview actions')}</button>
+              <button class="link" disabled={editingYaml||!!invalid||!issue.trim()}>{$t('Preview actions')}</button>
             </fieldset>
           </form>
           {#if result}<div role="status">{@render outcome(result)}</div>{/if}
         </section>
+        <section class="apply">
+          <h2><span class="step-number" aria-hidden="true">3</span> <Save/>{$t("Apply the policy")}</h2>
+          <div class="row">
+            <button type="submit" form="routing-policy" disabled={busy||!dirty||!!invalid||editingYaml}>{$t('Save routing')}</button>
+            {#if dirty || editingYaml}<small>{$t('Unsaved changes')}</small>{/if}
+          </div>
+        </section>
         <section>
-          <h2><History/>{$t('Latest routing results')}</h2>
+          <h2><span class="step-number" aria-hidden="true">4</span> <History/>{$t('Latest routing results')}</h2>
+          <p class="step-hint">{$t("Check the outcome after processing an issue. Draft previews do not appear here.")}</p>
           <div class="history">
             {#each data.recent as item}
               {@render outcome(item)}
@@ -219,7 +227,9 @@
   .inline input { flex:none }
   legend { padding:0; margin-bottom:8px; font-weight:620; font-size:13px }
   small,.outcome { font-size:13px; color:var(--muted) }
-  .history { max-height:420px; overflow:auto }
+  .history { max-height:420px; overflow:auto; scrollbar-gutter:stable; padding-inline-end:14px }
+  .history .outcome:first-child { margin-top:0 }
+  .apply h2 { margin-bottom:16px }
   .outcome { display:grid; gap:5px; padding-top:14px; margin-top:14px; border-top:1px solid var(--line) }
   strong,.details { color:var(--ink); font:600 13px var(--mono) }
   .details,time { font-size:12px }
@@ -232,18 +242,19 @@
   .master h2{margin-bottom:6px}
   .master button.link{color:var(--accent-strong);border:1px solid var(--accent-edge);padding-inline:14px}
   .routing .grid>section,.stack{min-width:0}
-  .heading{align-items:baseline;margin-bottom:18px}
+  .heading{align-items:center;margin-bottom:8px}
   .heading h2{margin:0}
   form>fieldset{gap:16px}
   form>fieldset>button{justify-self:start}
   .stack fieldset{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
   .stack fieldset label{flex:1 1 160px}
+  .stack fieldset button.link,.master button.link,.toolbar button.link{min-height:44px}
   .outcome{line-height:1.6;overflow-wrap:anywhere}
   .outcome b{font-size:12px}
   .outcome time{font-variant-numeric:tabular-nums}
   @container(max-width:430px){
     .thresholds{grid-template-columns:minmax(0,1fr)}
-    .master button,form>fieldset>button{width:100%}
+    .master button,form>fieldset>button,.apply button{width:100%}
   }
 
 </style>

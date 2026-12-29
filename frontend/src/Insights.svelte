@@ -305,6 +305,7 @@
   td,th { text-align:right; border-bottom:1px solid var(--line); padding:11px 12px; white-space:nowrap }
   th { position:sticky; top:0; background:var(--surface); z-index:1 }
   th:first-child { text-align:left; left:0; top:auto; border-right:1px solid var(--line); white-space:normal; max-width:160px; min-width:85px; overflow-wrap:anywhere }
+  .input-shape th:first-child { min-width:106px; max-width:160px }
   thead th { background:var(--paper); font-size:12px; white-space:normal; line-height:1.3; min-width:72px; vertical-align:bottom; overflow-wrap:normal }
   thead th:first-child { top:0; z-index:2 }
   tbody tr:hover { background:var(--hover) }

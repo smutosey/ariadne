@@ -8,7 +8,9 @@ mod load_smoke;
 
 impl Bundle {
     fn retriever(&mut self, active: &str) -> Result<&mut Model, String> {
-        let name = if matches!(
+        let name = if active == crate::hybrid::NAME {
+            crate::hybrid::WORD
+        } else if matches!(
             active,
             crate::catalog_llm::NAME | crate::catalog_llm::lora::LORA
         ) {

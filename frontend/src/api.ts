@@ -5,6 +5,8 @@ export interface Ticket {
 }
 type Rate = number | null
 export interface QwenStats {
+  hybrid_threshold?:number|null
+  qwen_calls?:number
   qwen_per_route?:number|null
   qwen_neighbors?:number|null
   mean_prompt_tokens?:number|null

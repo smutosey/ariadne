@@ -1,5 +1,34 @@
 # Changelog
 
+## Unreleased
+
+## [0.2.0](https://github.com/smutosey/ariadne/releases/tag/v0.2.0) · 2026-12-29
+
+### Added
+
+- **Hybrid classification.** Word TF-IDF handles confident predictions. Below the configured threshold (80% initially), or when Word cannot select a route, local Qwen reviews the issue. Compare accuracy, coverage and Qwen calls before activation. Each prediction identifies the stage that handled it.
+- **Model setup.** Review history, train candidates, compare results, activate a model and test a sample issue in one guided flow. Scheduled training reuses the active hybrid settings. Rollback restores the threshold with its model.
+- **Route descriptions.** Give each class a display name, description, keywords and exclusions in Profile or YAML. Operators see the name alongside the stable ID. Qwen uses the hints without adding them to Jira fields. Search for routes that still need descriptions.
+- **Guided configuration.** Follow numbered steps for Jira connections, project creation, profiles, label review, schedules, routing and access. Open in-page instructions for routine operator tasks.
+
+### Changed
+
+- Hybrid suggestions from Qwen require human confirmation in every simulator write mode. If Qwen is unavailable or the issue exceeds its context, the hybrid sends the issue for review.
+- Compose and Helm now select the 0.2.0 images. The CPU demo still works without model downloads. Qwen, E5 and LoRA artifacts are optional and supplied separately.
+
+### Fixed
+
+- Removed duplicate instruction numbers, aligned checkboxes and headings, and kept scrollbars clear of routing results and label queues.
+- Aligned audit columns, improved readability of resource metrics on narrow screens and restored the top of the page when switching sections.
+
+### Upgrade from 0.1.0
+
+- Back up the deployment and keep the existing credentials and volumes. Existing profiles work without the optional `route_metadata` section. Hybrid classification is opt-in. Train and activate a candidate to enable it.
+- Before editing a profile, export its YAML and record the routing policy. Saving clears active, pending and rollback model selections and resets that policy. Retrain and verify routing before enabling writes. LoRA adapters must match the new catalog.
+- Live Jira compatibility and Kubernetes deployment remain unverified. Automatic routing and operator dispatch are limited to the simulator.
+
+[Full comparison](https://github.com/smutosey/ariadne/compare/v0.1.0...v0.2.0) · [Model setup](docs/MODELS.md) · [Deployment](deploy/README.md)
+
 ## [0.1.0](https://github.com/smutosey/ariadne/releases/tag/v0.1.0) · 2026-12-29
 
 ### Added

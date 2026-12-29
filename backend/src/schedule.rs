@@ -275,21 +275,40 @@ async fn claim(db: &Client) -> Result<Option<tokio_postgres::Row>, Error> {
 async fn execute(a: &App, key: &str, kind: &str, actor: &str) -> Result<(), Error> {
     match kind {
         "train" => {
-            train_candidate(
-                a,
-                key,
-                Training {
-                    revision: a.db.get(key).await?.revision,
-                    tuning: None,
-                    qwen_per_route: None,
-                    qwen_neighbors: None,
-                    include_qwen: Some(catalog_llm::enabled()),
-                    include_lora: Some(lora::status(key).await == "ready"),
-                },
-                actor,
-                true,
-            )
-            .await
+            let r = a.db.get(key).await?;
+            // Adapters are tied to the exact catalog they were trained on.
+            // A mounted legacy adapter must not block base-model retraining
+            // after route descriptions have been added to the project.
+            let use_adapter = r.active.as_deref() == Some(LORA)
+                || r.profile["route_metadata"]
+                    .as_object()
+                    .is_none_or(|metadata| metadata.is_empty());
+            let mut input = Training {
+                revision: r.revision,
+                tuning: None,
+                hybrid_threshold: None,
+                qwen_per_route: None,
+                qwen_neighbors: None,
+                include_qwen: Some(catalog_llm::enabled()),
+                include_lora: Some(use_adapter && lora::status(key).await == "ready"),
+            };
+            // Preserve the deployed hybrid gate, even when another candidate is pending.
+            if r.active.as_deref() == Some(hybrid::NAME) {
+                let bundle = a.cache.model(&r).await?.ok_or("Missing bundle")?;
+                let row = hybrid::settings(&bundle)?;
+                input.hybrid_threshold = row["hybrid_threshold"].as_f64();
+                input.include_qwen = Some(true);
+                input.include_lora = Some(false);
+                if bundle.report["tuning"] != json!(crate::ml::Tuning::default()) {
+                    input.tuning = Some(
+                        serde_json::from_value(bundle.report["tuning"].clone())
+                            .map_err(|_| "Invalid training parameters")?,
+                    );
+                }
+                input.qwen_per_route = row["qwen_per_route"].as_u64().map(|n| n as u8);
+                input.qwen_neighbors = row["qwen_neighbors"].as_u64().map(|n| n as u8);
+            }
+            train_candidate(a, key, input, actor, true).await
         }
         "index" => Ok(refresh_index(a, key, actor).await?),
         _ => Err("Unknown operation".into()),

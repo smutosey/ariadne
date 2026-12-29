@@ -43,7 +43,7 @@ Prepare the [pinned Q4_K_M base](qwen.md) and follow the [Compose setup](../READ
 bash deploy/compose.sh --demo --cuda --lora
 ```
 
-In **Workspace → Models**, enable **Include Qwen in comparison** and **Include Qwen LoRA in comparison**. **Train models** evaluates the mounted adapter alongside the local base and trains the CPU candidates. Only the offline script updates Qwen adapters. Choose **Activate** on **Qwen3 4B · LoRA** to use it for this project. **Roll back** restores the previous model while its dependencies are available. Switch active LoRA projects to CPU or base Qwen before removing or replacing adapters.
+In **Workspace → Models**, choose **Full Qwen comparison** and **Include Qwen LoRA in comparison**. **Train models** evaluates the mounted adapter alongside the local base and trains the CPU candidates. Only the offline script updates Qwen adapters. Choose **Activate** on **Qwen3 4B · LoRA** to use it for this project. **Roll back** restores the previous model while its dependencies are available. Switch active LoRA projects to CPU or base Qwen before removing or replacing adapters.
 
 The [Compose layer](../deploy/lora.yaml) mounts immutable-by-convention files with their SHA-256 in the path. Global scales stay at zero. The [resolver](../backend/src/lora.rs) matches the project and checks IDs and scales. A changed catalog blocks a new LoRA comparison. A missing or replaced active adapter blocks inference. The installer checks hashes against the local manifest, which must be trusted. No model server port is published.
 

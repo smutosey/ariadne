@@ -1,7 +1,7 @@
 # Add to compose.yaml with Linux containers. Only the fixed inbound relays have
 # an external network interface. Each relay connects to one internal service.
 x-relay: &relay
-  image: "${ARIADNE_FIXTURE_IMAGE:-ghcr.io/smutosey/ariadne-jira-fixture:0.1.0}"
+  image: "${ARIADNE_FIXTURE_IMAGE:-ghcr.io/smutosey/ariadne-jira-fixture:0.2.0}"
   pull_policy: never
   read_only: true
   cap_drop: [ALL]

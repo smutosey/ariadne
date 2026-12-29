@@ -29,11 +29,11 @@ For Kubernetes, [validate the Helm chart](../charts/ariadne/README.md#install-an
 - Confirm the project name and a private [security contact](../SECURITY.md). Review public documentation for internal references.
 - Repeat checks in a clean clone, including the [CI workflow](../.github/workflows/ci.yml). It has read-only repository permissions and no publishing step. Require separate authorization to publish.
 
-## Prepare version 0.1.0
+## Prepare version 0.2.0
 
-After the source review, verify the hosted checks and the [browser rehearsal](#browser-rehearsal). Finalize the dated changelog and confirm authorization to publish the versioned images. Use the same reviewed commit for main and tag `v0.1.0`. Keep release tags immutable.
+After the source review, verify the hosted checks and the [browser rehearsal](#browser-rehearsal). Finalize the dated changelog and confirm authorization to publish the versioned images. Use the same reviewed commit for main and tag `v0.2.0`. Keep release tags immutable.
 
-The [release workflow](../.github/workflows/release.yml) is manual. Select main and enter `v0.1.0` to run the base tests and packaging checks, verify the tag, build three Linux amd64 images and push to GHCR. It then creates a draft GitHub release with a Helm package and its checksum. **Images are pushed before the draft is created.** A fresh runner downloads all three images, verifies the source revision, tests the CPU demo, checks the E5 runtime and restarts from cached images. Only publish the draft after that job succeeds.
+The [release workflow](../.github/workflows/release.yml) is manual. Select main and enter `v0.2.0` to run the base tests and packaging checks, verify the tag, build three Linux amd64 images and push to GHCR. It then creates a draft GitHub release with a Helm package and its checksum. **Images are pushed before the draft is created.** A fresh runner downloads all three images anonymously, verifies the source revision, tests the CPU demo, checks the E5 runtime and restarts from cached images. Only publish the draft after that job succeeds.
 
 Verify the package access policy and image digests individually. If a push fails, inspect the registry for partial uploads before retrying. Test [registry mode](../deploy/README.md#registry-images) on a fresh machine, check the attached chart checksum and review the draft before publishing. Do not include model files or credentials.
 

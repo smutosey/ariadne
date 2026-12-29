@@ -2,7 +2,9 @@
 
 **Jira triage for first-line support teams.** Ariadne suggests a route for each incoming issue, shows similar resolved requests and flags conflicting rules for human review. Each project defines its own fields, routing rules and history filters.
 
-[Run the demo](#run-the-demo) · [Operator guide](docs/DUTY-DESK.md) · [Documentation](docs/README.md) · [API](docs/API.md) · [На русском](docs/QUICKSTART.ru.md)
+[Run the demo](#run-the-demo) · [Operator guide](docs/DUTY-DESK.md) · [Documentation](docs/README.md) · [Changelog](CHANGELOG.md) · [API](docs/API.md) · [На русском](docs/QUICKSTART.ru.md)
+
+[Set up classification](docs/MODELS.md) with a CPU model or let local Qwen review uncertain predictions. Compare both on project history before activation.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/duty-dark.png">
@@ -44,7 +46,7 @@ Stop with `bash deploy/compose.sh --stop`. Restart with `bash deploy/compose.sh 
 
 ### Image and model options
 
-Compose and Helm default to versioned GHCR images. Git tag `v0.1.0` maps to image tag `0.1.0`. The launcher keeps source builds under separate local tags. With GHCR access, use [registry mode](deploy/README.md#registry-images) for a prebuilt installation on Linux amd64. The [model guide](docs/MODELS.md) explains where training runs, how to mount E5 and Qwen, and what the workspace saves.
+For an unreleased checkout, use the local source build. Compose and Helm default to versioned GHCR images. Git tag `v0.2.0` maps to image tag `0.2.0`. The launcher keeps source builds under separate local tags. With GHCR access, use [registry mode](deploy/README.md#registry-images) for a prebuilt installation on Linux amd64. The [model guide](docs/MODELS.md) explains where training runs, how to mount E5 and Qwen, and what the workspace saves.
 
 ## Adapt the workflow
 

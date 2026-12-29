@@ -189,7 +189,7 @@ fn plan(issue: &str, d: &Value, p: &Policy, enabled: bool, shadow: bool) -> Valu
         || p.fields.iter().any(|k| d["outputs"][k].is_null())
     {
         "manual_review"
-    } else if adaptive && score.is_none() {
+    } else if d["classifier_stage"] == "qwen" || (adaptive && score.is_none()) {
         "confidence_unavailable"
     } else if adaptive && score < Some(p.fill_threshold) {
         "low_confidence"
@@ -596,4 +596,23 @@ fn manual_dispatch_requires_separate_consent_and_complete_mapping() {
     }
     s["policy"]["fields"] = json!(["a"]);
     assert!(dispatch_allowed(&s).is_err());
+}
+
+#[test]
+fn hybrid_catalog_suggestions_require_human_confirmation_in_every_write_mode() {
+    let mut p = policy(json!({})).unwrap();
+    p.enabled = true;
+    p.fields.push("area".into());
+    let mut d = json!({"source_version":1,"source_unassigned":true,
+        "decision":"suggest","route":"net","outputs":{"area":"vpn"},"confidence":null,
+        "classifier_stage":"qwen"});
+    for mode in ["auto", "semi", "adaptive"] {
+        p.mode = mode.into();
+        let action = plan("OPS-1", &d, &p, true, false);
+        assert!(action.get("intent").is_none());
+        assert_eq!(action["outcome"]["status"], "review");
+    }
+    d["classifier_stage"] = json!("word");
+    d["confidence"] = json!(0.95);
+    assert!(plan("OPS-1", &d, &p, true, false).get("intent").is_some());
 }

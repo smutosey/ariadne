@@ -1,7 +1,7 @@
 <script lang="ts">
   import {onMount,tick} from 'svelte'
   import {ArrowRight, LockKeyhole, Settings2, Check, Clock3, Inbox, RefreshCw, Search, SkipForward, Undo2} from '@lucide/svelte'
-  import {api, ApiError, type Decision, type Project} from './workspace'
+  import {api, ApiError, routeLabel, type Decision, type Project} from './workspace'
   import Routing from './Routing.svelte'
   import {t, language} from './i18n'
 
@@ -234,7 +234,7 @@
             aria-pressed={selected?.issue===item.issue} onclick={()=>pick(item)}>
             <span class="row"><strong>{item.issue}</strong><span class={['state',item.status]}>{$t(labels[item.status])}</span></span>
             <span class="subject">{item.summary}</span>
-            <small>{item.route??$t(item.decision==='review'?'Human review':'Pending')}</small>
+            <small>{item.route ? routeLabel(project.profile,item.route) : $t(item.decision==='review'?'Human review':'Pending')}</small>
           </button>
         {:else}
           <p>{$t(loading?'Loading issues…':'No issues match these filters.')}</p>
@@ -248,7 +248,7 @@
       {#if receipt}
         <div data-testid="desk-result" role="status">
           <h2><Check/>{$t('Dispatched')} · {receipt.issue}</h2>
-          <p>{$t('Route')} · <strong>{receipt.route}</strong> · v{receipt.version}</p>
+          <p>{$t('Route')} · <strong>{routeLabel(project.profile,receipt.route)}</strong> · v{receipt.version}</p>
           <p>{$t('Updated fields')} · {receipt.fields.join(', ')}</p>
         </div>
         <button disabled={!rows.some(r=>r.status==='open')} onclick={nextOpen}>{$t('Next issue')} <ArrowRight size={16}/></button>
@@ -267,7 +267,7 @@
             <small>{$t('Reporter')} · {result.ticket?.author||$t('Not provided')}</small>
             <p class="description">{result.ticket?.description||$t('No description provided.')}</p>
             <div class="recommendation">
-              <div><small>{$t('Suggested route')}</small><strong>{suggested||$t('Human review')}</strong></div>
+              <div><small>{$t('Suggested route')}</small><strong>{suggested ? routeLabel(project.profile,suggested) : $t('Human review')}</strong></div>
               <div><small>{$t('Confidence')}</small><strong>{percent(result.confidence)}</strong></div>
               <span>{$t(result.reason.replaceAll('_',' '))}</span>
             </div>
@@ -288,7 +288,7 @@
             <button disabled={busy||outdated} onclick={()=>defer(item)}><Undo2 size={16}/>{$t('Return to queue')}</button>
           {:else if preview&&fields}
             <div class="preview" data-testid="desk-preview" tabindex="-1" bind:this={confirmation}>
-              <h3>{item.issue} → {route}</h3>
+              <h3>{item.issue} → {routeLabel(project.profile,route)}</h3>
               <dl>
                 {#each Object.entries(fields) as [id,value]}
                   <dt>{queue?.fields[id]||id}{#if queue?.fields[id]&&queue.fields[id]!==id}<small>{id}</small>{/if}</dt>
@@ -330,7 +330,7 @@
             <label>{$t('Route')}
               <select aria-label={$t('Route')} bind:value={route} onchange={e=>changed=e.currentTarget.value!==(suggested??'')} disabled={!result||busy||outdated}>
                 <option value="">{$t('Select a route')}</option>
-                {#each Object.keys(project.profile.routes) as name}<option value={name}>{name}</option>{/each}
+                {#each Object.keys(project.profile.routes) as name}<option value={name}>{routeLabel(project.profile,name)}</option>{/each}
               </select>
             </label>
             <div class="actions">
@@ -340,7 +340,7 @@
             </div>
           {/if}
         {:else}
-          <p>{$t('Route')} · <strong>{item.route??'—'}</strong></p>
+          <p>{$t('Route')} · <strong>{item.route ? routeLabel(project.profile,item.route) : '—'}</strong></p>
           <p>{$t(item.status==='dispatched'?(item.manual?'Dispatched by an operator.':'Dispatched automatically.'):item.status==='processing'?'Processing is underway. Refresh to see the result.':'This issue cannot be dispatched manually.')}</p>
         {/if}
       {:else}

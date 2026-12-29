@@ -4,6 +4,7 @@ pub mod catalog_llm;
 pub mod dataset;
 mod encoder;
 mod filter;
+mod hybrid;
 pub mod jira;
 pub mod label_scan;
 pub mod logistic;

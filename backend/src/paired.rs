@@ -61,6 +61,8 @@ pub(crate) fn metrics(row: &Value) -> Value {
         "prompt_sha256",
         "qwen_per_route",
         "qwen_neighbors",
+        "hybrid_threshold",
+        "qwen_calls",
         "mean_prompt_tokens",
         "max_prompt_tokens",
         "mean_ms",

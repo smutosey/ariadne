@@ -47,6 +47,8 @@ try {
   await picker.selectOption('STD')
   await page.locator('.tabs').getByRole('button',{name:'Models',exact:true}).click()
   assert.equal(await min.inputValue(),'7')
+  await page.locator('#model-qwen').check()
+  await page.locator('.qwen-options summary').click()
   const limit=page.getByRole('combobox',{name:'Qwen example limit per route'})
   await limit.selectOption({label:'1'})
   const result=await action('Train models','train')

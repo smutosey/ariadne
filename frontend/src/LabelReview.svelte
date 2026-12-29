@@ -139,10 +139,10 @@
 </script>
 
 <section class="labels" aria-busy={busy}>
-  <h2>{$t('Review training labels')}</h2>
+  <h2><span class="step-number" aria-hidden="true">1</span> {$t('Review training labels')}</h2>
   <p>{$t('Suggestions need human review. Corrections and quarantine apply to future training. Validation labels are read-only.')}</p>
   {#if semantic || checked.length}
-    <p class="review">{$t('Check the requested action before grouping issues. Granting and revoking access can score highly for similarity.')}</p>
+    <p class="flash review">{$t('Check the requested action before grouping issues. Granting and revoking access can score highly for similarity.')}</p>
   {/if}
   {#if analyzing}<p role="status">{$t('Qwen is comparing requests…')}</p>
   {:else if busy && semantic}<p role="status">{$t('Checking local E5 matches. The first scan of a large project can take several minutes.')}</p>{/if}
@@ -180,7 +180,7 @@
   {/if}
   <form onsubmit={e=>{e.preventDefault();query=search.trim().toUpperCase();refresh()}}>
     {#if data?.semantic_available}
-      <label><input type="checkbox" checked={semantic} disabled={busy} onchange={e=>{semantic=e.currentTarget.checked;query=search.trim().toUpperCase();refresh()}}/>{$t('Include local E5 matches')}</label>
+      <label class="tick"><input type="checkbox" checked={semantic} disabled={busy} onchange={e=>{semantic=e.currentTarget.checked;query=search.trim().toUpperCase();refresh()}}/>{$t('Include local E5 matches')}</label>
     {/if}
     <label>{$t('Label queue')}
       <select disabled={busy} bind:value={filter} onchange={e=>{filter=e.currentTarget.value;query=search.trim().toUpperCase();refresh()}}>
@@ -196,6 +196,8 @@
     <button disabled={busy}>{$t(busy?'Loading…':'Refresh')}</button>
   </form>
   {#if data && current}
+    <h3><span class="step-number" aria-hidden="true">2</span> {$t("Compare intent and route")}</h3>
+    <p class="step-hint">{$t("Read the issue and check which team can resolve it. Quarantine uncertain examples to leave them out of training.")}</p>
     {#if candidates.length}
       {#if data.qwen_available}
         <div class="judge">
@@ -291,6 +293,9 @@
             </div>
           {/if}
         {/if}
+        {#if !checked.length || current.split==='validation'}
+          <h3><span class="step-number" aria-hidden="true">3</span> {$t("Label decision")}</h3>
+        {/if}
         {#if current.split==='validation'}
           <p>{$t('Validation labels are read-only.')}</p>
         {:else if !checked.length}
@@ -328,7 +333,7 @@
 <style>
   .judge{margin:12px 0}
   .judge button{max-width:100%;height:auto;white-space:normal}
-  .counts,.actions,form,.pager,.reason{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+  .counts,.actions,form,.pager{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
   .counts{padding:16px 0;border-block:1px solid var(--line);color:var(--muted)}
   b{display:block;color:var(--ink);font:600 19px var(--mono);margin-top:5px}
   .comparison{color:var(--ink)}
@@ -339,13 +344,15 @@
   .tick{display:flex;align-items:center;gap:8px;cursor:pointer}
   .pick,details,.batch{margin-top:16px}
   summary{cursor:pointer;font-weight:600}
-  input[type=checkbox]{width:16px;height:16px;flex-shrink:0;accent-color:var(--accent)}
-  .queue{display:grid;max-height:490px;overflow:auto}
+  input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin:0;accent-color:var(--accent)}
+  form .tick{min-height:44px}
+  .queue{display:grid;max-height:490px;overflow:auto;padding-inline-end:12px}
   .queue button{display:grid;text-align:left;color:var(--ink);justify-content:stretch;gap:4px;overflow-wrap:anywhere;white-space:normal}
   .queue button[aria-pressed=true]{box-shadow:inset 3px 0 var(--accent)}
   small,.queue span{font-size:12px;font-weight:450}
   article{font-size:14px;min-width:0}
-  .reason{align-items:center;color:var(--warning);font-weight:600;gap:7px}
+  .reason{display:flex;align-items:center;color:var(--warning);font-weight:600;gap:7px}
+  .reason :global(svg){flex:none}
   .text{white-space:pre-wrap;max-height:13rem;overflow:auto}
   .actions{margin-top:18px;align-items:center}
   .actions:last-child{padding-top:16px;border-top:1px solid var(--line);align-items:flex-end}
@@ -358,7 +365,7 @@
   .batch { padding:14px 0; background:none; border-block:1px solid var(--line); border-radius:0 }
   .split { gap:clamp(16px,2.4vw,36px); grid-template-columns:minmax(220px,1fr) minmax(0,2fr) }
   .pager { padding-bottom:8px; border-bottom:1px solid var(--line) }
-  .queue { gap:0; scrollbar-width:thin }
+  .queue { gap:0; scrollbar-width:thin; scrollbar-gutter:stable }
   .queue .item { border-bottom:1px solid var(--line); padding-block:4px }
   .queue button { padding:11px 12px; background:transparent; border-radius:5px; line-height:1.4 }
   .queue button:hover:enabled { color:var(--ink); background:var(--paper) }
@@ -366,6 +373,7 @@
   .queue small { color:var(--muted) }
   .queue span { color:var(--warning) }
   article h3 { font-size:19px; margin-bottom:6px }
+  h3:has(>.step-number) { margin-top:22px }
   article>strong,.peer>strong { display:block; font-size:16px; font-weight:620; line-height:1.45; letter-spacing:-.02em }
   .peer { border-left:2px solid var(--line); background:var(--paper); padding:14px 18px; margin-top:14px }
   .peer p:first-child { margin:0 0 8px }

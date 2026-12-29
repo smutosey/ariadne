@@ -6,8 +6,8 @@ Use a synthetic project in **Models → Experiments**. New training runs and pai
 
 1. Activate a baseline using **Train models** and **Activate**. For a first comparison, choose Word TF-IDF. A baseline created before schema 10 needs retraining and manual activation because its validation inputs cannot be verified.
 2. Select **Advanced settings**. Try minimum document frequency 1, confidence quantile 0.5 and Hybrid TF-IDF enabled.
-3. Choose **Train candidate**. This fits Word and Char TF-IDF and optionally the hybrid on CPU. It replaces a pending bundle, skips Qwen in the UI and always waits for manual activation. The ordinary **Train models** button and scheduler keep their standard settings and [activation policy](GUIDE.md#model-activation).
-4. **Reuse settings** copies the recorded TF-IDF controls into the form. It does not restore old data. Check the dataset and label revisions. History for new runs starts at the upgrade.
+3. Choose **Train candidate**. This fits Word and Char TF-IDF and optionally the hybrid on CPU. It replaces a pending bundle, skips Qwen in the UI and always waits for manual activation. This CPU experiment combines word and character features. The [Word TF-IDF and Qwen cascade](MODELS.md#hybrid-classification) is a separate choice in the main training flow. See the [activation policy](GUIDE.md#model-activation).
+4. **Reuse TF-IDF settings** copies the recorded TF-IDF controls into the form. It does not restore old data. Check the dataset and label revisions. History for new runs starts at the upgrade.
 
 Minimum document frequency counts distinct training documents containing each term. Higher values remove rare terms and can empty the vocabulary. The confidence quantile sets a cutoff using calibration examples. The hybrid encodes words and character trigrams as distinct features in one normalized vector. It is an optional candidate. Activate it manually or use Roll back to restore the previous version.
 

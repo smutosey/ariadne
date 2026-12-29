@@ -1,21 +1,21 @@
-name: Release 0.1.0
+name: Release 0.2.0
 
 on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: Type v0.1.0 to push the three GHCR images and create a draft release
+        description: Type v0.2.0 to push the three GHCR images and create a draft release
         required: true
         type: string
 
 permissions:
   contents: read
 
-concurrency: release-0.1.0
+concurrency: release-0.2.0
 
 jobs:
   checks:
-    if: github.repository == 'smutosey/ariadne' && github.ref == 'refs/heads/main' && inputs.confirm == 'v0.1.0'
+    if: github.repository == 'smutosey/ariadne' && github.ref == 'refs/heads/main' && inputs.confirm == 'v0.2.0'
     uses: ./.github/workflows/ci.yml
     with:
       release: true
@@ -28,7 +28,7 @@ jobs:
       contents: write
       packages: write
     env:
-      VERSION: 0.1.0
+      VERSION: 0.2.0
       IMAGE: ghcr.io/smutosey/ariadne
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -81,7 +81,7 @@ jobs:
           inspect similar requests and confirm field changes in the Jira simulator.
           The optional E5 image requires separately mounted model files.
 
-          From the matching source checkout, sign in to GHCR if needed and run
+          From the matching source checkout, run
           \`bash deploy/compose.sh --pull --demo\`. For offline restarts use
           \`bash deploy/compose.sh --registry --demo\`.
 
@@ -104,18 +104,14 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-      packages: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Install from GHCR on a fresh runner
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Install anonymously from GHCR on a fresh runner
         run: |
           set -euo pipefail
-          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          unset GH_TOKEN
+          export DOCKER_CONFIG="$(mktemp -d)"
           export ARIADNE_ADMIN_PASSWORD="$(openssl rand -hex 24)"
           export ARIADNE_DB_PASSWORD="$(openssl rand -hex 24)"
           export ARIADNE_WEBHOOK_SECRET="$(openssl rand -hex 24)"
@@ -133,6 +129,5 @@ jobs:
           python3 -B deploy/check_setup.py
           python3 -B deploy/check_simulator.py
           bash deploy/compose.sh --stop
-          docker logout ghcr.io
           bash deploy/compose.sh --registry --demo
           curl -fsS http://127.0.0.1:8787/health -o /dev/null

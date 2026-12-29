@@ -6,7 +6,7 @@
   let {project}: {project: string} = $props()
   type Entry = {at:string, category:string, action:string, actor:string, details:Record<string,unknown>}
   const sections:Record<string,string> = {
-    issue_type:'Issue type',features:'Input fields',class_fields:'Class fields',routes:'Routes',
+    issue_type:'Issue type',features:'Input fields',class_fields:'Class fields',routes:'Routes',route_metadata:'Route descriptions',
     aliases:'Route aliases',new_classes:'New classes',training_jql:'Training JQL',rules:'Rules',
     search:'Related issues',write_enabled:'Write permission'
   }
@@ -77,7 +77,7 @@
   {#if error}<p role="alert">{$t(error)}</p>{/if}
   {#if page && applied===filters}
     {#if page.entries.length}
-      <div class="columns" aria-hidden="true"><span>{$t('Time (UTC)')}</span><span>{$t('Event')}</span><span>{$t('Actor')}</span><span>{$t('Category')}</span></div>
+      <div class="audit-columns" aria-hidden="true"><span>{$t('Time (UTC)')}</span><span>{$t('Event')}</span><span>{$t('Actor')}</span><span>{$t('Category')}</span></div>
     {/if}
     {#key applied}
     {#each page.entries as event}
@@ -110,10 +110,10 @@
   input,select{width:100%;font-size:13px}
   .actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;grid-column:1/-1;flex-wrap:wrap}
   .actions button,.row button{min-height:36px}
-  .columns,summary{display:grid;grid-template-columns:12px 1.15fr 1fr 1fr .75fr;align-items:center;gap:12px;padding:12px 6px}
-  .columns:before{content:''}
-  .columns,time,summary span{color:var(--muted);font-size:12px}
-  .columns{font-weight:600;padding-block:8px}
+  .audit-columns,summary{display:grid;grid-template-columns:12px 1.15fr 1fr 1fr .75fr;align-items:center;gap:12px;padding:12px 6px}
+  .audit-columns:before{content:''}
+  .audit-columns,time,summary span{color:var(--muted);font-size:12px}
+  .audit-columns{font-weight:600;padding-block:8px}
   details,.empty-audit{border-top:1px solid var(--line)}
   .empty-audit,details p{padding:14px 0}
   summary{cursor:pointer;list-style:none;font-size:13px}
@@ -126,7 +126,7 @@
   pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 16px;border-left:2px solid var(--accent);font:12px/1.6 var(--mono);margin:0 0 12px}
   @container(max-width:800px){
     form{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .columns{display:none}
+    .audit-columns{display:none}
     summary{grid-template-columns:12px 1.25fr 1fr;gap:4px 10px}
     summary span:first-of-type{grid-column:2}
   }

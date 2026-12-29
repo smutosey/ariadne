@@ -42,7 +42,7 @@ bash deploy/compose.sh --stop
 bash deploy/compose.sh --registry --demo
 ~~~
 
-The [base Compose file](../compose.yaml) defaults to `ghcr.io/smutosey/ariadne:0.1.0` for the CPU workspace and lab and `ghcr.io/smutosey/ariadne-jira-fixture:0.1.0` for the simulator. Adding `--e5` selects `ghcr.io/smutosey/ariadne:0.1.0-e5` for the workspace. The lab keeps its CPU image. PostgreSQL and optional Qwen inference run from upstream images. This release supports Linux amd64 images. For restricted packages, authenticate Docker to GHCR before pulling.
+The [base Compose file](../compose.yaml) defaults to `ghcr.io/smutosey/ariadne:0.2.0` for the CPU workspace and lab and `ghcr.io/smutosey/ariadne-jira-fixture:0.2.0` for the simulator. Adding `--e5` selects `ghcr.io/smutosey/ariadne:0.2.0-e5` for the workspace. The lab keeps its CPU image. PostgreSQL and optional Qwen inference run from upstream images. This release supports Linux amd64 images. For restricted packages, authenticate Docker to GHCR before pulling.
 
 The [registry override](registry.yaml) removes build targets for both registry launcher modes. Direct Compose commands use release tags by default and keep the no-pull policy. Use `docker compose --profile demo config --images` to check names without printing credentials. Prepare images before starting. The launcher selects local tags for `--build` and subsequent starts without image flags. It ignores custom image variables in both modes.
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t, language } from './i18n'
   import {onMount} from 'svelte'
-  import {api,type Project} from './workspace'
+  import {api,routeLabel,type Project} from './workspace'
   let {project,path,admin,initialIssue}:{project:Project,path:string,admin:boolean,initialIssue?:string}=$props()
   type Change={id:number,reasons:string[],issue:string,route:string,status:string,actor:string,reviewer:string|null,at:string}
   type Policy={revision:number,mode:'all'|'selective'|'off',threshold:number,high_confidence:boolean,repeated:boolean}
@@ -94,8 +94,8 @@
       {#if issue&&!selected}<option value={issue} disabled>{issue}</option>{/if}
       {#each inbox as row}<option value={row.issue}>{row.issue}</option>{/each}
     </select></label>
-    <label>{$t("Original route")}<input readonly value={selected ? selected.route??$t(selected.decision==='review'?'Human review':'Pending') : '—'}/></label>
-    <label>{$t("Proposed route")}<select disabled={busy||!selected?.decision||!!waiting} bind:value={route} onchange={()=>submitted=false}><option value="">{$t("Select a route")}</option>{#each Object.keys(project.profile.routes) as k}<option value={k}>{k}</option>{/each}</select></label>
+    <label>{$t("Original route")}<input readonly value={selected ? selected.route ? routeLabel(project.profile,selected.route) : $t(selected.decision==='review'?'Human review':'Pending') : '—'}/></label>
+    <label>{$t("Proposed route")}<select disabled={busy||!selected?.decision||!!waiting} bind:value={route} onchange={()=>submitted=false}><option value="">{$t("Select a route")}</option>{#each Object.keys(project.profile.routes) as k}<option value={k}>{routeLabel(project.profile,k)}</option>{/each}</select></label>
   </div>
   {#if issue&&!selected}
     <p role="alert">{$t('This issue is missing from the inbox. Refresh or choose another issue.')}</p>
@@ -107,7 +107,7 @@
   {#if submitted||waiting}
     <p class="receipt" role="status">
       {#if submitted}{$t('Correction saved in Ariadne.')}{/if}
-      {#if waiting}{$t('A correction is awaiting review.')} <strong>{issue} → {waiting.route}</strong>{/if}
+      {#if waiting}{$t('A correction is awaiting review.')} <strong>{issue} → {routeLabel(project.profile,waiting.route)}</strong>{/if}
     </p>
   {/if}
   <div class="row history">
@@ -115,7 +115,7 @@
     <label class="inline"><input type="checkbox" bind:checked={onlyPending}/>{$t('Pending only')} · {pending.length}</label>
   </div>
   {#each onlyPending?pending:history as c (c.id)}
-    <div class="record"><strong>{c.issue} → {c.route}</strong>
+    <div class="record"><strong>{c.issue} → {routeLabel(project.profile,c.route)}</strong>
       <span>{c.actor} · {new Date(c.at).toLocaleString($language)}</span>
       <span><b class={['decision-state',c.status]}>{$t(c.status)}</b> {c.reviewer??''}
         <small>{c.reasons.map(reason=>$t(reasons[reason]??reason)).join(' · ')}</small>

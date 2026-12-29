@@ -408,7 +408,7 @@ impl Store {
                 SELECT project_key, revision, $7, $3, COALESCE($6, active),
                     CASE WHEN $3='save' THEN ARRAY(
                         SELECT section FROM ariadne.projects prior
-                        CROSS JOIN unnest(ARRAY['issue_type','features','class_fields','routes',
+                        CROSS JOIN unnest(ARRAY['issue_type','features','class_fields','routes','route_metadata',
                             'aliases','new_classes','training_jql','rules','search','write_enabled'])
                             WITH ORDINALITY AS sections(section,position)
                         WHERE prior.project_key=$1 AND prior.revision=$2
