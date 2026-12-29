@@ -1,5 +1,5 @@
 x-app: &app
-  image: "${ARIADNE_WORKSPACE_IMAGE:-ghcr.io/smutosey/ariadne:0.1.0}"
+  image: "${ARIADNE_WORKSPACE_IMAGE:-ghcr.io/smutosey/ariadne:0.2.0}"
   healthcheck:
     test: ["CMD", "ariadne", "health"]
     interval: 5s
@@ -58,7 +58,7 @@ services:
 
   fixture:
     init: true
-    image: "${ARIADNE_FIXTURE_IMAGE:-ghcr.io/smutosey/ariadne-jira-fixture:0.1.0}"
+    image: "${ARIADNE_FIXTURE_IMAGE:-ghcr.io/smutosey/ariadne-jira-fixture:0.2.0}"
     pull_policy: never
     build:
       context: .

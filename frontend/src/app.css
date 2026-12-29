@@ -133,9 +133,9 @@ button.link:hover:enabled { background:var(--selected); color:var(--accent-stron
 .key { font:600 12px var(--mono); background:var(--paper); padding:4px 6px; border-radius:5px }
 .decision .key { background:var(--surface) }
 ul { padding:0; list-style:none }
-li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px; padding:10px 0; font-size:13px; overflow-wrap:anywhere }
-li+li { border-top:1px solid var(--line) }
-li.none { display:block; color:var(--muted) }
+ul > li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px; padding:10px 0; font-size:13px; overflow-wrap:anywhere }
+ul > li+li { border-top:1px solid var(--line) }
+ul > li.none { display:block; color:var(--muted) }
 .empty { min-height:220px; padding:24px; text-align:center; display:grid; align-content:center; justify-items:center; gap:10px; color:var(--muted); background:var(--subtle); border:1px dashed var(--line); border-radius:10px }
 .empty svg { color:var(--accent) }
 .empty strong { color:var(--ink); font-size:16px }

@@ -145,6 +145,7 @@ pub fn dataset(p: &Value, history: Vec<jira::Issue>) -> Result<Dataset, String> 
             (
                 id.clone(),
                 Route {
+                    metadata: p["route_metadata"].get(id).cloned(),
                     team: String::new(),
                     level1: id.clone(),
                     level2: String::new(),
@@ -199,6 +200,13 @@ pub(crate) fn decide_with_route(
             return Ok(result);
         }
         let prediction = match external {
+            Some(route) if name == crate::hybrid::NAME => bundle.score(
+                &summary,
+                &description,
+                Some(crate::hybrid::WORD),
+                &issue.key,
+                Some(route),
+            )?,
             Some(route) => {
                 bundle.predict_catalog_excluding(&summary, &description, route, &issue.key)?
             }
@@ -321,6 +329,7 @@ fn merged_history_respects_scope_and_training_filter() {
             "project":"OPS","issue_type":"Incident","features":["summary"],
             "class_fields":["area"],"rules":[],"write_enabled":false,
             "routes":{"auth":{"area":"login"},"net":{"area":"vpn"}},
+            "route_metadata":{"auth":{"name":"Sign in","keywords":["password reset"]}},
             "aliases":[{"outputs":{"area":"password"},"route":"auth"}],
             "training_jql":"project=OPS AND (labels=priority OR labels=urgent)",
             "search":{"limit":1,"jql":"labels = other OR (project=OPS AND labels=urgent)","comment_template":"{issues}","raised":0.85}
@@ -334,6 +343,12 @@ fn merged_history_respects_scope_and_training_filter() {
     }).collect();
     let ds = dataset(&profile, rows.clone()).unwrap();
     assert_eq!(ds.issues.len(), 5);
+    assert_eq!(
+        ds.routes["auth"].metadata.as_ref(),
+        Some(&profile["route_metadata"]["auth"])
+    );
+    assert!(ds.routes["net"].metadata.is_none());
+    assert_eq!(ds.issues[0].text(), "Synthetic example\n");
     assert_eq!(ds.issues[0].route.as_deref(), Some("auth"));
     assert_eq!(ds.issues[4].split, "validation");
     let index = search_rows(&profile, rows.clone()).unwrap();

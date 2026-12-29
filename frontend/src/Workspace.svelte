@@ -3,10 +3,11 @@
   import Language from './Language.svelte'
   import { onMount, tick } from 'svelte'
   import { ArrowRight, Inbox, Tags, BookOpenCheck, BrainCircuit, ChevronRight, Download, FileCode2, LogOut,
-    ChartNoAxesCombined, ClipboardList, Link2, Cable, Play, RefreshCw, Save, Search, Settings2, Users, Undo2, Upload, CalendarClock, History, GitFork, Eye, EyeOff, X, CornerDownLeft, Folder, FolderPlus, FlaskConical, Activity, Waypoints } from '@lucide/svelte'
-  import { api, ApiError, fromDraft, toDraft, type Draft, type Tuning, type Session, type Project, type Decision } from './workspace'
+    ChartNoAxesCombined, ClipboardList, Link2, Cable, RefreshCw, Save, Search, Settings2, Users, Upload, CalendarClock, History, GitFork, Eye, EyeOff, X, CornerDownLeft, Folder, FolderPlus, FlaskConical, Activity, Waypoints } from '@lucide/svelte'
+  import { api, ApiError, metadataProblem, routeLabel, trainingOptions, trainingRequest, unavailable, fromDraft, toDraft, type Draft, type Tuning, type Session, type Project, type Decision } from './workspace'
   import Experiments from './Experiments.svelte'
-  import Activation from './Activation.svelte'
+  import TaskGuide from './TaskGuide.svelte'
+  import ModelFlow from './ModelFlow.svelte'
   import LabelReview from './LabelReview.svelte'
   import Quality from './Quality.svelte'
   import Relevance from './Relevance.svelte'
@@ -44,6 +45,7 @@
     pairedYaml = text
   }
   let issue = $state('')
+  let issueTouched = $state(false)
   let issueInput = $state<HTMLInputElement>()
   let result = $state<Decision>()
   let busy = $state('Opening workspace…')
@@ -53,16 +55,7 @@
   let tab = $state('Check issue')
   let deskIssue=$state<string>()
   let reviewIssue=$state<string>()
-  let includeQwen = $state(true)
-  let includeLora = $state(true)
-  let qwenLimit = $state(0)
-  let retrieveExamples = $state(false)
-  let neighbors = $state(5)
-  const qwenReady = $derived(project?.qwen === 'ready')
-  const loraReady = $derived(project?.lora === 'ready')
-  const compareQwen = $derived(qwenReady && includeQwen)
-  const unavailable = (name: string) =>
-    (!qwenReady && name === project?.qwen_name) || (!loraReady && name === project?.lora_name)
+  let training = $state(trainingOptions())
   const admin = $derived(session?.role === 'admin')
   const role = $derived(session?.roles?.[key] ?? session?.role)
   const canCheck = $derived(admin || role === 'operator')
@@ -82,7 +75,7 @@
     { name:'Data quality', icon:Tags, show:admin, group:'Project configuration',
       title:'Training labels', help:'Find conflicting labels and review examples before training.' },
     { name:'Models', icon:BrainCircuit, show:true, group:'Project configuration',
-      title:'Model comparison', help:'Compare evaluation results and see which model is active.' },
+      title:canTrain?'Model setup':'Model comparison', help:canTrain?'Prepare the issue history, compare models and test the active route on a sample issue.':'Compare evaluation results and see which model is active.' },
     { name:'Automation', icon:CalendarClock, show:canTrain, group:'Project configuration',
       title:admin?'Scheduled jobs':'Search index', help:admin?'Schedule training and index updates, preview run times and inspect job history.':'Choose when the search index refreshes and check its latest update.' },
     { name:'Profile', icon:Settings2, show:canConfigure, group:'Project configuration',
@@ -105,6 +98,7 @@
   const activePage = $derived(pages.find(item => item.name === tab))
   const globalPage = $derived(activePage?.group === 'Administration')
   const path = $derived('projects/' + encodeURIComponent(key))
+  const invalidMetadata = $derived(tab==='Profile' && draft?.routes.some(r=>metadataProblem(r.metadata)))
   const dirty = $derived(Boolean(project && draft && (project.yaml !== yaml || JSON.stringify(draft) !== JSON.stringify(toDraft(project.profile)))))
   const percent = (n: number | null) => n == null ? $t('n/a') : (n * 100).toFixed(1)+'%'
 
@@ -178,6 +172,10 @@
         conflict = true
         error = 'Another session changed this project. Copy your edits before reloading the saved profile.'
       } else error = e instanceof Error ? e.message : 'Request failed.'
+      if (tab==='Models') {
+        await tick()
+        document.querySelector('.desk > [role=alert]')?.scrollIntoView({block:'center'})
+      }
     } finally { busy = '' }
   }
 
@@ -192,20 +190,19 @@
     if(globalPage) tab='Check issue'
     deskIssue=reviewIssue=undefined
     key = id
-    includeQwen = true
-    includeLora = true
-    qwenLimit = 0
-    retrieveExamples = false
-    neighbors = 5
+    window.scrollTo(0,0)
+    training = trainingOptions()
     if (!pages.some(item => item.name === tab)) tab = canCheck ? 'Check issue' : 'Models'
     project = draft = result = undefined
     issue = yaml = ''
     if (!id) { if (admin) tab='New project'; return }
     const p = await api<Project>(path)
     apply(p)
+    training = trainingOptions(p)
     if (!pages.some(item => item.name === tab)) tab = canCheck ? 'Check issue' : 'Models'
     if(role==='operator' && p.simulator!==false) tab='Duty desk'
     issue = p.sample || ''
+    issueTouched = false
   }
   async function start(login: boolean) {
     const credentials = login ? {user:username.trim(),password} : undefined
@@ -249,6 +246,7 @@
         rememberPair(draft!, yaml)
       }
       tab = next
+      window.scrollTo(0,0)
     })
   }
   function changeTab(next: string, selectedIssue?:string) {
@@ -260,9 +258,12 @@
     if (!discard()) return
     if (dirty && project) apply(project)
     if(tab==='Data quality' || (tab==='Automation' && next==='Models'))void run('Loading project…',async()=>apply(await api<Project>(path)))
+    if(tab==='Models' && next==='Check issue' && selectedIssue && project?.simulator && !issueTouched && !result)
+      issue = selectedIssue
     deskIssue=next==='Duty desk' ? selectedIssue : undefined
     reviewIssue=next==='Review' ? selectedIssue : undefined
     tab = next
+    window.scrollTo(0,0)
     conflict = false
     error = notice = ''
   }
@@ -273,9 +274,9 @@
   function update(action: 'train'|'activate'|'save'|'rollback', model?: string,tuning?:Tuning) {
     if (!project || !draft || !(action === 'save' ? canConfigure : canTrain)) return
     if (action === 'save' && (project.trained || project.candidate) &&
-        !confirm($t('Saving this profile clears model selections and pending candidates. Return to rules only?'))) return
-    if (action === 'activate' && (!model || unavailable(model))) return
-    if (action === 'rollback' && (!project.previous || unavailable(project.previous) ||
+        !confirm($t('Saving clears model selections, pending candidates and the routing policy. Continue?'))) return
+    if (action === 'activate' && (!model || unavailable(project,model))) return
+    if (action === 'rollback' && (!project.previous || unavailable(project,project.previous) ||
         !confirm($t('Restore the previous model {model} for {project}?', {model:project.previous,project:key})))) return
     const current = project, form = draft
     const labels = { train:'Training on Jira history…', activate:'Activating model…', save:'Saving profile…', rollback:'Restoring previous model…' }
@@ -284,15 +285,13 @@
         const payload = tab === 'YAML' ? {yaml} : {profile:fromDraft(form, $t)}
         const saved = await api<Project>(path,{revision:current.revision,...payload},'PUT')
         apply(saved)
+        if (Object.keys(saved.profile.route_metadata??{}).length) training.lora=false
         notice = $t('Profile saved. Revision {n}.', {n:saved.revision})
       } else {
-        const options = action === 'train' ? {
-          tuning, include_qwen: !tuning && compareQwen,
-          qwen_neighbors: !tuning && compareQwen && retrieveExamples ? neighbors : undefined,
-          qwen_per_route: !tuning && compareQwen && !retrieveExamples && qwenLimit ? qwenLimit : undefined,
-          include_lora: !tuning && compareQwen && loraReady && includeLora && !retrieveExamples && !qwenLimit,
-        } : {model}
+        const options = action === 'train' ? trainingRequest(current,training,tuning) : {model}
         apply(await api<Project>(path+'/'+action, {revision:current.revision, ...options}))
+        await tick()
+        document.getElementById(action === 'train' ? 'model-compare' : 'model-verify')?.focus()
         notice = {train:'Training complete.',activate:'Model activated.',rollback:'Previous model restored.'}[action]
       }
     })
@@ -307,6 +306,7 @@
   }
   function check() {
     result = undefined
+    issueTouched = true
     run('Checking Jira issue…',async () => {
       result = await api<Decision>(path+'/check',{issue:issue.trim()})
     })
@@ -451,6 +451,7 @@
           <header class="page-intro">
             <h1>{$t(activePage.title)}</h1>
             <p>{$t(activePage.help)}</p>
+            {#key key+tab}<TaskGuide {tab}/>{/key}
           </header>
         {/if}
         {#if !session.projects.length && !globalPage}
@@ -491,7 +492,7 @@
               <h2><Search/>{$t("Check a Jira issue")}</h2>
               <form onsubmit={e => {e.preventDefault();check()}}>
                 <fieldset class="controls" disabled={!!busy}>
-                  <label>{$t("Issue key")}<input required bind:this={issueInput} bind:value={issue} oninput={() => {result=undefined;error=''}} placeholder={key+'-1'}/></label>
+                  <label>{$t("Issue key")}<input required bind:this={issueInput} bind:value={issue} oninput={() => {issueTouched=true;result=undefined;error=''}} placeholder={key+'-1'}/></label>
                   <button type="submit" disabled={!issue.trim()}>{$t("Check issue")} <ArrowRight size={16}/></button>
                 </fieldset>
               </form>
@@ -513,8 +514,16 @@
               </div>
               {#if result}
                 <div class={['decision',{review:result.decision==='review'}]}>
-                  <h3>{result.decision==='review' ? $t('Human review') : result.route}</h3>
+                  <h3>{result.decision==='review' ? $t('Human review') : result.route && routeLabel(project.profile,result.route)}</h3>
                   <p class="reason">{$t(result.reason.replaceAll('_',' '))}</p>
+                  {#if result.classifier_stage}
+                    <p class="stage">
+                      {#if result.classifier_stage==='word'}{$t('Word TF-IDF handled this issue without Qwen.')}
+                      {:else if result.classifier_stage==='qwen'}{$t('Word TF-IDF deferred to Qwen.')}
+                      {:else if result.classifier_stage==='qwen_input_too_long'}{$t('This issue is too long for Qwen. Review the route manually.')}
+                      {:else}{$t('Qwen was unavailable. Review the route manually.')}{/if}
+                    </p>
+                  {/if}
                 </div>
                 <dl>{#each Object.entries(result.outputs) as [field,v]}<dt>{field}</dt><dd>{Array.isArray(v)?v.join(', '):v}</dd>{/each}</dl>
                 <h4><Search size={15}/>{$t("Similar issues")}</h4>
@@ -536,7 +545,7 @@
                     <summary><GitFork size={16}/>{$t('Configured routes')}<strong>{Object.keys(project.profile.routes).length}</strong><ChevronRight size={16}/></summary>
                     <div class="route-list">
                       {#each Object.entries(project.profile.routes) as [name,fields]}
-                        <div class="route-line"><b>{name}</b>
+                        <div class="route-line"><b>{routeLabel(project.profile,name)}</b>
                           <div>{#each Object.entries(fields) as [field,v]}
                             <div><span>{field}</span> {Array.isArray(v)?v.join(', '):v}</div>
                           {/each}</div>
@@ -560,132 +569,20 @@
           {/key}
         {:else if tab === 'Data quality' && admin}
           {#key key}<LabelReview {path} routes={project.profile.routes}/>{/key}
+          <button class="link" disabled={!!busy} onclick={()=>changeTab('Models')}>{$t('Continue to model setup')}<ArrowRight size={15}/></button>
         {:else if tab === 'Models'}
-          <section>
-            <div class="row">
-              <h2><BrainCircuit/>{$t("Project models")}</h2>
-              {#if canTrain}
-                <button disabled={!!busy} onclick={() => update('train')}><Play size={16}/>{$t("Train models")}</button>
-              {/if}
-            </div>
-            <p>{$t("Training uses this project's available Jira history. Metrics are shown for validation data.")}</p>
-            <div class="qwen">
-              <div class="row">
-                <span class={['badge',{review:!qwenReady}]}>
-                  {qwenReady ? $t('Qwen ready') : project.qwen === 'offline' ? $t('Qwen offline') : $t('Qwen disabled')}
-                </span>
-                <button class="link" disabled={!!busy} onclick={() => run('Loading project…',async () => apply(await api<Project>(path)))}>
-                  <RefreshCw size={14}/>{$t('Refresh status')}
-                </button>
-              </div>
-              {#if qwenReady}
-                {#if canTrain}
-                  <label class="inline">
-                    <input type="checkbox" role="switch" disabled={!!busy} bind:checked={includeQwen}/>
-                    {$t('Include Qwen in comparison')}
-                  </label>
-                {/if}
-                {#if canTrain && compareQwen}
-                  <label class="inline">
-                    <input type="checkbox" role="switch" disabled={!!busy} bind:checked={retrieveExamples}/>
-                    {$t('Retrieve similar examples for Qwen')}
-                  </label>
-                  {#if retrieveExamples}
-                    <label>{$t('Similar examples per request')}
-                      <select bind:value={neighbors} disabled={!!busy}>
-                        {#each [1,2,3,4,5,6,7,8] as n}<option value={n}>{n}</option>{/each}
-                      </select>
-                    </label>
-                    <p>{$t('Ariadne selects examples from the training split for each request. Retrieval skips LoRA and requires manual activation.')}</p>
-                  {:else}
-                    <label>{$t('Qwen example limit per route')}
-                      <select bind:value={qwenLimit} disabled={!!busy}>
-                        <option value={0}>{$t('Installation default')}</option>
-                        {#each [1,2,3,4,5,6,7,8] as n}<option value={n}>{n}</option>{/each}
-                      </select>
-                    </label>
-                    {#if qwenLimit}
-                      <p>{$t('Uses the earliest distinct training summaries per route. Capped runs skip LoRA and require manual activation.')}</p>
-                    {/if}
-                  {/if}
-                {/if}
-                <p>{$t('Training evaluates Qwen without changing its weights.')}
-                  {#if project.models.length && !project.models.some(m => m.name === project?.qwen_name)}
-                    {$t('This bundle excludes Qwen. Train a new bundle with Qwen selected to compare it.')}
-                  {/if}
-                </p>
-              {:else}
-                <p>{$t('TF-IDF is available. Qwen must be ready before you can activate it or roll back to it.')}</p>
-              {/if}
-              {#if project.lora}
-                <div class="adapter">
-                  <span class={['badge',{review:!loraReady}]}>
-                    {loraReady ? $t('LoRA ready') : project.lora === 'offline' ? $t('LoRA offline') : $t('LoRA disabled')}
-                  </span>
-                  {#if canTrain && compareQwen && loraReady && !retrieveExamples && !qwenLimit}
-                    <label class="inline">
-                      <input type="checkbox" disabled={!!busy} bind:checked={includeLora}/>
-                      {$t('Include Qwen LoRA in comparison')}
-                    </label>
-                  {/if}
-                  <p>{$t('The comparison evaluates an adapter already fine-tuned locally. Use the CLI to fine-tune it.')}
-                    {#if canTrain && loraReady && !compareQwen}
-                      {$t('Include Qwen to compare it with LoRA.')}
-                    {/if}
-                  </p>
-                </div>
-              {/if}
-            </div>
-            <div class="model-state">
-              <div>{$t("Active model")} <strong>{project.model || $t('Rules only')}</strong></div>
-              {#if project.previous}
-                <div class="previous">{$t("Previous model")} <strong>{project.previous}</strong>
-                  {#if canTrain}
-                    <button class="link" disabled={!!busy || unavailable(project.previous)} onclick={() => update('rollback')}><Undo2 size={15}/>{$t("Roll back")}</button>
-                  {/if}
-                </div>
-              {/if}
-            </div>
-            {#key key+'-'+project.revision}
-              <Activation {project} {admin} busy={!!busy} save={saveActivation}/>
+          <div class="model-tools">
+            {#key key}
+              <ModelFlow {project} {canTrain} {canCheck} {canConfigure} {admin} bind:training
+                busy={!!busy} working={busy==='Training on Jira history…'} {update} {saveActivation} changeTab={next=>changeTab(next,next==='Check issue' ? project?.model_sample : undefined)}
+                refresh={() => run('Loading project…',async () => apply(await api<Project>(path)))}/>
             {/key}
-            {#if project.candidate}
-              <p class="flash review">{$t("The latest training run is awaiting approval. Routing stays unchanged until a candidate is activated.")}</p>
-            {/if}
-            {#if project.models.length}
-              <div class="scroll">
-                <table>
-                  <thead><tr><th>{$t("Model")}</th><th>Macro F1</th><th>{$t("Accuracy")}</th><th>Recall @ 3</th><th>{$t("Status")}</th></tr></thead>
-                  <tbody>
-                    {#each project.models as m}
-                      <tr class={{ chosen: !project.candidate && project.model === m.name }}>
-                        <th scope="row">{m.name}</th>
-                        {#each [m.macro_f1,m.accuracy,m.recall_at_3] as metric}
-                          <td>
-                            {#if metric != null}<span class="meter"><span style:width={percent(metric)}></span></span>{/if}
-                            {percent(metric)}
-                          </td>
-                        {/each}
-                        <td>
-                          {#if !project.candidate && project.model===m.name}<span class={['badge',{review:unavailable(m.name)}]}>{$t(unavailable(m.name)?'Unavailable':'Active')}</span>
-                          {:else if canTrain}<button class="link" disabled={!!busy || unavailable(m.name)} onclick={() => update('activate',m.name)}>{$t("Activate")} <ChevronRight size={15}/></button>
-                          {:else if unavailable(m.name)}{$t('Unavailable')}
-                          {:else}{$t("Available")}{/if}
-                        </td>
-                      </tr>
-                    {/each}
-                  </tbody>
-                </table>
-              </div>
-            {:else}
-              <div class="empty">{$t("No trained models for this profile yet.")}</div>
-            {/if}
-          </section>
-          {#key key+'-'+project.revision}
-            <Experiments sources={admin?session.projects:[]} {path} {project} {canTrain} busy={!!busy} train={tuning=>update('train',undefined,tuning)}/>
-            {#if project.models.length}<Quality {project}/>{/if}
-          {/key}
-          {#if canTrain}{#key key}<Relevance project={key}/>{/key}{/if}
+            {#key key+'-'+project.revision}
+              <Experiments sources={admin?session.projects:[]} {path} {project} {canTrain} busy={!!busy} train={tuning=>update('train',undefined,tuning)}/>
+              {#if project.models.length}<Quality {project}/>{/if}
+            {/key}
+            {#if canTrain}{#key key}<Relevance project={key}/>{/key}{/if}
+          </div>
         {:else if tab === 'Analytics'}
           {#key key}<Insights {path}/>{/key}
         {:else if canCheck && tab === 'Review'}
@@ -700,22 +597,29 @@
               <span>{dirty ? $t('Unsaved changes') : $t('Saved profile · Revision')+' ' + project.revision}</span>
               <div class="line">
                 <button type="button" class="link" disabled={!!busy || !dirty} onclick={() => {if (project && discard()){apply(project);error=notice=''}}}><RefreshCw size={14}/>{$t("Reset")}</button>
-                <button type="submit" disabled={!!busy || !dirty}><Save size={16}/>{$t("Save profile")}</button>
+                <button type="submit" disabled={!!busy || !dirty || invalidMetadata}><Save size={16}/>{$t("Save profile")}</button>
               </div>
             </div>
+            {#if canTrain && !dirty && !project.model}
+              <button type="button" class="link" disabled={!!busy} onclick={() => changeTab('Models')}>{$t('Continue to model setup')}<ArrowRight size={16}/></button>
+            {/if}
             <p class="editor-hint">{$t('Switch between Profile and YAML to review the same draft. Only Save profile updates the project.')}</p>
-            {#if project.trained || project.candidate}<p class="flash review">{$t("Saving a profile clears model selections and pending candidates. Train again after saving.")}</p>{/if}
+            {#if dirty || project.trained || project.candidate}<p class="flash review">{$t("Saving clears model selections, pending candidates and the routing policy. Train again and configure routing after saving.")}</p>{/if}
             <fieldset disabled={!!busy}>
               {#if tab === 'Profile'}
                 <ProfileEditor {admin} bind:draft/>
               {:else}
-                <section>
+                <section class="yaml-editor">
                   <div class="row">
+                    <h2><span class="step-number" aria-hidden="true">1</span>{$t('Prepare the draft')}</h2>
                     <input hidden type="file" accept=".yaml,.yml" bind:this={fileInput} onchange={e => importFile(e.currentTarget)}/>
                     <button type="button" class="link" onclick={() => fileInput?.click()}><Upload size={15}/>{$t("Import YAML")}</button>
                     <button type="button" class="link" onclick={download}><Download size={15}/>{$t("Export saved YAML")}</button>
                   </div>
+                  <p class="step-hint">{$t('Export a backup of the saved profile first. Import replaces the draft. Keep the project key and connection unchanged.')}</p>
                   <label>{$t("Profile draft")}<textarea class="yaml" spellcheck="false" rows="20" bind:value={yaml}></textarea></label>
+                  <h3><span class="step-number" aria-hidden="true">2</span> {$t('Review before saving')}</h3>
+                  <button type="button" class="link" onclick={()=>changeTab('Profile')}>{$t('Check draft in the form')}<ArrowRight size={15}/></button>
                   <p>{$t("Saving validates this draft. If validation fails, the saved profile stays unchanged.")}</p>
                 </section>
               {/if}
@@ -728,27 +632,12 @@
 </div>
 
 <style>
+  .yaml-editor h2 { margin-inline-end:auto }
+  .yaml-editor h3 { margin:22px 0 8px }
+  .yaml-editor label { display:block }
+  .yaml-editor textarea { scroll-margin-top:165px }
   .editor-hint { font-size:13px; margin-bottom:16px; color:var(--muted) }
   .trail .read-only { white-space:normal; min-width:0; overflow-wrap:anywhere; max-width:100% }
-  .qwen { border:1px solid var(--line); padding:12px 16px; border-radius:10px }
-  .qwen > label:not(.inline) { display:block; margin-top:14px; max-width:32rem }
-  @media(min-width:780px) {
-    .qwen > label:not(.inline) { display:flex; align-items:center; gap:16px; max-width:none }
-    .qwen select { width:auto; min-width:12rem; margin-top:0 }
-  }
-  .qwen .inline { margin-top:12px; width:fit-content; cursor:pointer }
-  .adapter { margin-top:14px; padding-top:14px; border-top:1px solid var(--line) }
-  .adapter input { flex:none }
-  .workspace .qwen p { margin:8px 0 0 }
-  .workspace .qwen input[role=switch] {
-    appearance:none; width:34px; height:20px; padding:2px; border:none; flex:none;
-    background:var(--muted); border-radius:16px; cursor:pointer
-  }
-  .qwen input[role=switch]:before { content:""; display:block; width:16px; height:16px; border-radius:50%; background:var(--surface) }
-  .workspace .qwen input[role=switch]:checked { background:var(--green) }
-  .qwen input[role=switch]:checked:before { transform:translateX(14px) }
-  @media(forced-colors:active) {
-    .workspace .qwen input[role=switch] { appearance:auto }
-    .qwen input[role=switch]:before { display:none }
-  }
+  .stage { font-size:13px }
+  .model-tools { display:grid; grid-template-columns:minmax(0,1fr); gap:18px }
 </style>

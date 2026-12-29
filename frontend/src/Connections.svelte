@@ -43,6 +43,7 @@
   const pending=$derived(yaml!==original)
   const unsaved=$derived(dirty||pending)
   const writable=$derived(target?.write||(manual&&data.write_urls.includes(address)))
+  const canSave=$derived(validUrl&&dirty&&(target||manual)&&!!form.name.trim()&&(active||!(hasInput||stored||form.custom_ca||form.mode==='write')))
   const portable=$derived({
     name:form.name,url:address,kind:form.kind,auth:form.auth,mode:form.mode,
     timeout:form.timeout,retries:form.retries,credential:'',custom_ca:false
@@ -133,7 +134,7 @@
     select(key?data.items.find(i=>i.id===key):data.items[0],true)
   }
   function save(){
-    if(pending)return
+    if(pending||!canSave)return
     void run(async()=>{
       if(manual&&!active&&(hasInput||stored))return
       const clear=stored&&!manual
@@ -146,6 +147,7 @@
     })
   }
   function check(project=''){
+    if(!current||dirty||pending||!active)return
     void run(async()=>{
       await api('connections/'+id+'/check',{rev:current?.rev,project})
       await reload(id)
@@ -216,6 +218,10 @@
       <form onsubmit={e=>{e.preventDefault();yamlOpen=false;save()}}>
         <fieldset disabled={busy||pending} class="connection-fields">
           <div class="block">
+          <h3><span class="step-number" aria-hidden="true">1</span>{$t('Identify the Jira site')}</h3>
+          {#if target?.credential==='fixture'}
+            <small>{$t('The simulator uses synthetic issues. Keep this address to try it, or enter your Jira HTTPS address before choosing an account.')}</small>
+          {/if}
           <div class="pair">
             <label>{$t('Connection name')}<input required maxlength="100" placeholder="Service desk" bind:value={form.name}/></label>
             <label>{$t('Jira deployment')}<select bind:value={form.kind}><option value="server">Server</option><option value="dc">Data Center</option><option value="cloud">Cloud</option></select></label>
@@ -223,13 +229,24 @@
           <label>{$t('Base URL')}
             <input type="url" required maxlength="1024" placeholder="https://jira.example.org" list="jira-targets" value={form.url} oninput={e=>{if(confirmDrop())matchTarget(e.currentTarget.value,form.auth);else e.currentTarget.value=form.url}}/>
           </label>
-          <small>{$t('Review the URL before entering credentials. Use the site root including any Jira context path.')}</small>
+          {#if address&&!validUrl}
+            <small role="alert">{$t('Enter a Jira base URL without a username, password, query or fragment.')}</small>
+          {:else}
+            <small>{$t('Review the URL before entering credentials. Use the site root including any Jira context path.')}</small>
+          {/if}
           <datalist id="jira-targets">
             {#each [...new Set(data.targets.map(t=>t.url))] as url}<option value={url}></option>{/each}
           </datalist>
           </div>
           <div class="block">
-          <h3>{$t('Sign-in details')}</h3>
+          <h3><span class="step-number" aria-hidden="true">2</span>{$t('Sign-in details')}</h3>
+          {#if target?.credential==='fixture'}
+            <small>{$t('Leave the fixture account selected. The simulator needs no password.')}</small>
+          {:else if form.auth==='none'}
+            <small>{$t('Anonymous access sends no credentials. Choose Basic for a username and password or API token, or Bearer for a personal access token.')}</small>
+          {:else if manual&&!keeping}
+            <small>{$t('Use an account that can browse the project. Grant only the permissions you need.')}</small>
+          {/if}
           <div class="pair">
             <label>{$t('Authentication')}<select value={form.auth} onchange={e=>{if(confirmDrop())matchTarget(form.url,e.currentTarget.value);else e.currentTarget.value=form.auth}}>
               {#each Object.entries(methods) as [key,title]}<option value={key}>{$t(title)}</option>{/each}
@@ -270,6 +287,7 @@
               }}/>{$t('Add a private CA certificate')}</label>
               {#if form.custom_ca}
                 <label>{$t('Public CA certificate (PEM)')}<textarea maxlength="65536" spellcheck="false" bind:value={ca}></textarea></label>
+                <small>{$t('Paste only public certificates. Never include a private key.')}</small>
               {/if}
               {#if stored&&current}
                 <small>{$t('Re-enter the account and any custom CA for the new settings.')}</small>
@@ -290,7 +308,8 @@
           {/if}
           </div>
           <div class="block">
-          <h3>{$t('Request settings')}</h3>
+          <h3><span class="step-number" aria-hidden="true">3</span>{$t('Request settings')}</h3>
+          <small>{$t('Start with read-only access. Keep the default timeout and retries unless requests regularly time out.')}</small>
           <div class="requests">
             <label>{$t('Access mode')}<select bind:value={form.mode}>
               {#each Object.entries(modes) as [key,title]}<option value={key} disabled={key==='write'&&!writable}>{$t(title)}</option>{/each}
@@ -299,13 +318,21 @@
             <label>{$t('Read retries')}<input type="number" required min="0" max="3" bind:value={form.retries}/></label>
           </div>
           <small>{$t('Read-only checks permissions. Dry-run also previews changes.')} {#if !writable}{$t('Only the installation administrator can enable writes for this URL.')}{/if}</small>
+          {#if form.mode==='write'}<small class="warning">{$t('This mode allows real Jira edits after you preview the change and confirm the issue key.')}</small>{/if}
           {#if target?.ca}<label class="trust"><input type="checkbox" bind:checked={form.custom_ca}/>{$t('Trust the configured CA bundle')}</label>{/if}
           </div>
-          {#if dirty&&active}
-            <small>{$t('Save before testing this connection.')}</small>
+          <div class="block">
+          <h3><span class="step-number" aria-hidden="true">4</span>{$t('Save and verify access')}</h3>
+          {#if !form.name.trim()||!validUrl}
+            <small>{$t('Enter a name and a valid site address before saving.')}</small>
+          {:else if !active}
+            <small>{$t('Drafts cannot be tested or used for projects. Complete the account settings and save the connection first.')}</small>
+          {:else}
+            <small>{$t('Saving does not contact Jira. Test connection uses the saved account to list projects and check permissions at this address.')}</small>
+            <strong class="destination">{address} · {$t(methods[form.auth])} · {$t(modes[form.mode])}</strong>
           {/if}
           <div class="actions save">
-            <button type="submit" disabled={!validUrl||!dirty||(!target&&!manual)||!form.name.trim()||(!active&&(hasInput||stored||form.custom_ca||form.mode==='write'))}>{$t(active?'Save connection':'Save draft')}</button>
+            <button type="submit" disabled={!canSave}>{$t(active?'Save connection':'Save draft')}</button>
             {#if dirty}
               <button type="button" class="link" onclick={()=>select(current)}>{$t('Reset form')}</button>
             {/if}
@@ -313,6 +340,7 @@
               <button type="button" class={{link:dirty||!active}} disabled={dirty||!active} onclick={()=>check()}><RefreshCw size={15}/>{$t('Test connection')}</button>
               <button type="button" class="link trash" onclick={remove}><Trash2 size={15}/>{$t('Remove')}</button>
             {/if}
+          </div>
           </div>
         </fieldset>
       </form>
@@ -328,9 +356,15 @@
           <label>{$t('Jira project')}<select disabled={busy} value={report.project} onchange={e=>check(e.currentTarget.value)}>
             {#each report.projects as project}<option value={project.key}>{project.key} · {project.name}</option>{/each}
           </select></label>
+          <small>{$t('Changing this selection checks another project. It does not create a project in Ariadne.')}</small>
           {#each Object.entries(report.permissions??{}) as [permission,allowed]}
             <div class="permission"><span>{$t(permissions[permission])}</span><strong class={{yes:allowed}}>{$t(allowed?'Allowed':'Denied')}</strong></div>
           {/each}
+          {#if report.ok}
+            <p class="next">{$t('The account can browse this project. Open New project and choose this connection to set up routing classes.')}</p>
+          {:else if report.permissions?.BROWSE_PROJECTS===false}
+            <p class="next warning">{$t('Ask your Jira administrator for permission to browse this project, then test again.')}</p>
+          {/if}
           {#if form.mode!=='read'&&report.ok&&report.permissions?.EDIT_ISSUES}
             <fieldset disabled={busy}>
               <label>{$t('Issue key')}<input bind:value={issue} oninput={()=>preview=confirmation=''} placeholder={report.project+'-101'}/></label>
@@ -365,7 +399,7 @@
   .dot{width:8px;height:8px;border-radius:50%;background:var(--control);flex:none}
   .dot.ok{background:var(--green)}.dot.fail{background:var(--danger)}
   .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .trust,.actions,.permission{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .actions,.permission{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .trust input{width:16px}.actions{margin-top:8px}
   .permission{justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 0;font-size:13px}
   .permission:last-child{border:0}.yes{color:var(--green)}
@@ -384,12 +418,16 @@
   .heading small{color:var(--warning)}
   .requests{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:14px;align-items:end}
   .block{min-width:0;display:grid;gap:14px}
-  .block+.block,.actions.save{border-top:1px solid var(--line);padding-top:20px}
-  .block h3{margin:0;font-size:15px}
+  .block+.block{border-top:1px solid var(--line);padding-top:20px}
+  .block h3{margin:0;font-size:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.25px}
+  .destination{font-size:13px;overflow-wrap:anywhere}
+  .detail .next{margin:14px 0;line-height:1.55}
+  .warning{color:var(--warning)}
+  .detail{overflow-wrap:anywhere}
   .block small{line-height:1.5;margin:0}
   .block label+small,.requests+small{margin-top:-7px}
   .auth-fields:empty{display:none}
-  .trust{font-weight:500;cursor:pointer}
+  .trust{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:start;gap:8px;font-weight:500;cursor:pointer}
   .actions.save button:disabled:not(.link){background:var(--paper);color:var(--muted)}
 
   @container(max-width:560px){

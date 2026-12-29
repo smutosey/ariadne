@@ -10,7 +10,7 @@ This Helm 3 chart runs one workspace with a Jira simulator for internal evaluati
 
 ### Registry defaults
 
-Empty image settings use the tag from `appVersion` in [Chart.yaml](Chart.yaml). For this release the Linux amd64 references are `ghcr.io/smutosey/ariadne:0.1.0` and `ghcr.io/smutosey/ariadne-jira-fixture:0.1.0`. Configure an image pull secret for private packages. The default pull policy is `IfNotPresent`.
+Empty image settings use the tag from `appVersion` in [Chart.yaml](Chart.yaml). For this release the Linux amd64 references are `ghcr.io/smutosey/ariadne:0.2.0` and `ghcr.io/smutosey/ariadne-jira-fixture:0.2.0`. Configure an image pull secret for private packages. The default pull policy is `IfNotPresent`.
 
 To use a mirror or pin digests, set `images.workspace` and `images.fixture` to complete references in a values file. The chart uses each nonempty reference unchanged. Supply registry credentials through `imagePullSecrets` as a list of objects with a `name` field.
 

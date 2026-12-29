@@ -101,7 +101,6 @@
   .workspace .empty { min-height:140px; padding:15px }
 }
 .workspace .line label:has(input[type=checkbox]) { flex:0 0 auto; display:flex; align-items:center; gap:7px }
-.workspace ol li { display:list-item; padding:4px 0 }
 .workspace .identity { min-width:0 }
 @media(max-width:360px) {
   .picker svg { display:none }
@@ -213,3 +212,17 @@
   .nav-group { padding:9px 10px 4px }
   .account { padding-top:8px }
 }
+
+/* Let wrapped headings align with the title rather than the step marker. */
+.workspace :is(h2,h3):has(> .step-number) {
+  display:flex; align-items:center; gap:9px; line-height:1.35;
+}
+.workspace h3:has(> .step-number) { font-size:16px; letter-spacing:-.25px }
+.workspace legend > .step-number { margin-inline-end:6px }
+.workspace .step-number {
+  display:inline-grid; place-items:center; flex:none; vertical-align:middle;
+  width:26px; height:26px; border-radius:50%; color:var(--accent-strong);
+  background:var(--accent-wash); border:1px solid var(--accent-edge);
+  font-size:13px; font-weight:650; line-height:1; font-variant-numeric:tabular-nums;
+}
+.workspace .step-hint { color:var(--muted); font-size:13px; line-height:1.55; max-width:76ch; margin:8px 0 16px }

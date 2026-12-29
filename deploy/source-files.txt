@@ -34,6 +34,7 @@ backend/src/encoder.rs
 backend/src/experiments.rs
 backend/src/feedback.rs
 backend/src/filter.rs
+backend/src/hybrid.rs
 backend/src/impact.rs
 backend/src/impact.sql
 backend/src/intake.rs
@@ -94,12 +95,14 @@ deploy/check_discovery.py
 deploy/check_docs.py
 deploy/check_docs_requirements.txt
 deploy/check_experiments.py
+deploy/check_hybrid.py
 deploy/check_images.py
 deploy/check_index_modes.py
 deploy/check_jira_contract.py
 deploy/check_judge.py
 deploy/check_labels.py
 deploy/check_load.py
+deploy/check_model_flow.mjs
 deploy/check_operations.py
 deploy/check_processing.py
 deploy/check_product.py
@@ -109,6 +112,8 @@ deploy/check_release.py
 deploy/check_restore.py
 deploy/check_review.py
 deploy/check_roles.py
+deploy/check_route_catalog.py
+deploy/check_route_metadata.mjs
 deploy/check_routing.py
 deploy/check_semantic.py
 deploy/check_setup.py
@@ -159,6 +164,8 @@ docs/decisions/064-jira-connections.md
 docs/decisions/065-project-source.md
 docs/decisions/066-duty-desk.md
 docs/decisions/067-source-release.md
+docs/decisions/068-hybrid.md
+docs/decisions/069-route-metadata.md
 docs/decisions/README.md
 docs/dependencies.tsv
 docs/images/duty-dark.png
@@ -230,6 +237,7 @@ frontend/src/Insights.svelte
 frontend/src/IssueInbox.svelte
 frontend/src/LabelReview.svelte
 frontend/src/Language.svelte
+frontend/src/ModelFlow.svelte
 frontend/src/NewClasses.svelte
 frontend/src/Pooling.svelte
 frontend/src/Processing.svelte
@@ -238,9 +246,11 @@ frontend/src/ProjectSetup.svelte
 frontend/src/Quality.svelte
 frontend/src/Relevance.svelte
 frontend/src/Review.svelte
+frontend/src/RouteCatalog.svelte
 frontend/src/Routing.svelte
 frontend/src/SettingsYaml.svelte
 frontend/src/Simulator.svelte
+frontend/src/TaskGuide.svelte
 frontend/src/Thread.svelte
 frontend/src/TrainingHistory.svelte
 frontend/src/Workspace.svelte

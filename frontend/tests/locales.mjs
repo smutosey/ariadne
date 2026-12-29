@@ -25,9 +25,11 @@ const responses={
   connections:{items:[],targets:[],vault:false,write_urls:[]},catalog:[], simulator:{issues:[],events:[],metadata:{features:[],issue_types:['Incident'],fields:[],combinations:[]},webhook:false},
   processing:{enabled:false,items:[],counts:{pending:0,failed:0,completed:0,running:0,retrying:0},metrics:{confirmed:0,compared:0,matched:0,review:0}},
   routing:{revision:0,policy:{mode:'semi',enabled:false,fields:[],transitions:{},publish:false,fill_threshold:0.8,transition_threshold:0.95},fields:[],routes:[],recent:[],global_enabled:false,can_dispatch:false,shadow:false},
-  analytics:{unavailable:true,health:{database:true,simulator:false,qwen:'disabled',resources:{cpu_cores:null,memory_bytes:null,memory_limit_bytes:null},jobs:{queued:0,running:0,failed:0}}},
+  analytics:{unavailable:true,health:{database:true,simulator:false,qwen:'disabled',resources:{cpu_cores:0.025,memory_bytes:113351066,memory_limit_bytes:null},jobs:{queued:0,running:0,failed:0}}},
   policy:{revision:0,mode:'all',threshold:0.8,repeated:true,high_confidence:true},
-  STD:project, stats:{total:5,suggest:2,review:3,completed:5,new_classes:{mode:'threshold',minimum:3,excluded:[{components:['Software','Access']}]},routes:{network:2},feedback:{},failed_jobs:0}, inbox:{items}, feedback:{items:[]}, audit:{entries:[]},
+  STD:project, stats:{total:5,suggest:2,review:3,completed:5,new_classes:{mode:'threshold',minimum:3,excluded:[{components:['Software','Access']}]},routes:{network:2},feedback:{},failed_jobs:0}, inbox:{items}, feedback:{items:[]}, audit:{entries:[
+    {at:'2026-01-02T03:04:05Z',action:'save',actor:'admin',category:'settings',details:{revision:1,changed_sections:['routes']}}
+  ]},
   report:{project:'Demo',train:10,classes:2,models,selected:models[0].name,examples:[]},
   access:{users:[],tokens:[],scopes:['view','configure','train','models','check']},
   index:{cron:'0 3 * * *',timezone:'UTC',enabled:false,revision:1,next:[],runs:[]}
@@ -175,6 +177,34 @@ async function exerciseTheme(colorScheme){
         assert.equal(await intro.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)')
         await contrast('.page-intro h1')
         await contrast('.page-intro p')
+        const guide=intro.locator('button[aria-expanded]')
+        if(await guide.count()){
+          assert.equal(await guide.innerText(),code==='EN'?'How to use this page':'Как работать с разделом')
+          await guide.click()
+          assert.equal(await intro.locator('ol li').count(),3)
+          const guideLayout=await intro.locator('ol li').evaluateAll(items=>items.map(item=>{
+            const style=getComputedStyle(item)
+            const number=item.querySelector('.step-number').getBoundingClientRect()
+            const range=document.createRange()
+            range.selectNodeContents(item.lastChild)
+            const lines=Array.from(range.getClientRects())
+            return style.display!=='list-item' && style.listStyleType==='none' &&
+              style.borderTopWidth==='0px' && item.scrollWidth<=item.clientWidth+1 &&
+              lines.length>0 && lines.every(line=>line.left>=number.right+7)
+          }))
+          assert(guideLayout.every(Boolean),'Guide numbers overlap text or have extra markers')
+          await verifyLayout()
+          await guide.click()
+          assert.equal(await intro.locator('ol').count(),0)
+        }
+        if(await page.locator('#model-qwen:enabled').count()){
+          await page.locator('#model-hybrid').check()
+          await page.locator('#hybrid-threshold').fill('0.5')
+          assert(await page.locator('#model-train button[type=submit]').isEnabled())
+          await verifyLayout()
+          await page.locator('#model-qwen').check()
+          await page.locator('.qwen-options summary').click()
+        }
         const retrieve=page.getByRole('switch',{name:code==='EN'?'Retrieve similar examples for Qwen':'Подбирать похожие примеры для Qwen'})
         if(await retrieve.count()){
           await verifyLayout()
@@ -187,6 +217,14 @@ async function exerciseTheme(colorScheme){
         }
         if(await page.locator('section.labels').count()){
           await page.locator('.labels details summary').click()
+          const aligned=await page.locator('.labels form input[type=checkbox]:visible').evaluateAll(boxes=>
+            boxes.length>0 && boxes.every(box=>{
+              const label=box.closest('label')
+              const range=document.createRange()
+              range.selectNodeContents(label.lastChild)
+              return range.getBoundingClientRect().left>=box.getBoundingClientRect().right+5
+            }))
+          assert(aligned,'Label review checkbox detached from its caption')
           await page.locator('.labels article .judge button').click()
           await page.getByText(code==='EN'?'Same intent':'Цель заявок совпадает',{exact:true}).waitFor()
           await page.locator('.labels .queue').getByText(code==='EN'?/Possible label conflict/:/Возможный конфликт разметки/).waitFor()
@@ -211,9 +249,37 @@ async function exerciseTheme(colorScheme){
           await page.getByText('Hardware, Mobile',{exact:false}).waitFor()
           assert.equal(await page.locator('.combination').count(),2)
         }
+        if((await tab.innerText()).trim()===(code==='EN'?'Audit':'Журнал')){
+          const columns=page.locator('.audit-columns')
+          await columns.waitFor({state:'attached'})
+          if(width<=768)assert(await columns.isHidden(),'Redundant audit header on narrow screens')
+          else {
+            const aligned=await columns.evaluate(el=>{
+              const row=el.parentElement.querySelector('summary')
+              return [...el.children].every((label,i)=>Math.abs(
+                label.getBoundingClientRect().x-row.children[i].getBoundingClientRect().x
+              )<1)
+            })
+            assert(aligned,'Audit heading and event columns must align')
+          }
+        }
+        const steps=await page.locator('main .step-number:visible').evaluateAll(nodes=>nodes.every(el=>{
+          const {width,height}=el.getBoundingClientRect()
+          return Math.abs(width-height)<1 && width>=24 && width<=32
+        }))
+        assert(steps,'Distorted step marker on '+await tab.innerText())
+        const apply=page.locator('.routing .apply')
+        if(await apply.count()){
+          const gap=await apply.evaluate(el=>el.querySelector('button').getBoundingClientRect().top-
+            el.querySelector('h2').getBoundingClientRect().bottom)
+          assert(gap>=12,'Routing save action touches heading')
+        }
         await verifyLayout()
       }
+      if(width===1440)await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight))
       await page.locator('.tabs button').filter({hasText:'YAML'}).click()
+      await page.locator('textarea.yaml').waitFor()
+      assert(await page.evaluate(()=>window.scrollY===0),'New page opened below its heading')
       const draft=page.locator('textarea.yaml')
       await draft.fill('project: STD\n# local test')
       await page.getByRole('button',{name:code==='RU'?'EN':'RU',exact:true}).click()

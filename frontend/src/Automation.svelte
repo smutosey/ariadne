@@ -66,9 +66,9 @@
   })
   const weekdays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
 </script>
-<section data-settings-dirty={dirty}>
+<section data-settings-dirty={dirty||editingYaml}>
   {#if admin}
-  <div class="line task"><h2>{$t("Task")}</h2>
+  <div class="line task"><h2><span class="step-number" aria-hidden="true">1</span> {$t("Task")}</h2>
     <select aria-label={$t('Task')} disabled={busy} value={kind} onchange={e=>{if(!leave()){e.currentTarget.value=kind;return}kind=e.currentTarget.value;void action('load')}}>
       <option value="index">{$t("Search index")}</option><option value="train">{$t("Model training")}</option>
     </select>
@@ -101,7 +101,7 @@
     {#if plan}
     {#if kind==='train'||index?.mode==='schedule'||index?.mode==='hybrid'}
     <fieldset disabled={busy} oninput={()=>{if(plan)plan.next=[]}} onchange={()=>{if(plan)plan.next=[]}}>
-      <legend>{$t("Schedule")}</legend>
+      <legend><span class="step-number" aria-hidden="true">2</span> {$t("Schedule")}</legend>
       <label>{$t("Repeat")}<select bind:value={mode} onchange={()=>{if(plan)plan.cron=expression()??''}}><option value="daily">{$t("Daily")}</option><option value="weekly">{$t("Weekly")}</option><option value="advanced">{$t("Custom cron")}</option></select></label>
       {#if mode==='advanced'}<label>{$t("Cron expression")}<input maxlength="128" bind:value={plan.cron} placeholder="0 3 * * *"/></label>
         {#if !problem}<small>{$t('Use five cron fields for minute, hour, day of month, month and day of week.')}</small>{/if}
@@ -115,12 +115,14 @@
     <label class="line"><input type="checkbox" disabled={busy} bind:checked={plan.enabled}/> {$t("Enable scheduled runs")}</label>
     {#if problem}<p role="alert">{$t(problem)}</p>{/if}
     <SettingsYaml {project} {kind} {busy} value={schedule} apply={fromYaml} bind:dirty={editingYaml}/>
-    <div class="line"><button disabled={busy||!!problem||editingYaml} onclick={()=>action('save')}>{$t("Save schedule")}</button>
-    <button class="link" disabled={busy||!!problem} onclick={()=>action('preview')}>{$t("Preview")}</button></div>
+    <h3><span class="step-number" aria-hidden="true">3</span> {$t("Check upcoming runs")}</h3>
+    <p class="step-hint">{$t("Preview the next runs in your time zone. Enable and save the schedule to run automatically.")}</p>
+    <div class="line"><button class="link" disabled={busy||!!problem||editingYaml} onclick={()=>action('preview')}>{$t("Preview")}</button>
+      <button disabled={busy||!!problem||editingYaml} onclick={()=>action('save')}>{$t("Save schedule")}</button></div>
     {#if plan.next.length}<p>{$t('Upcoming times in {zone}',{zone:plan.timezone})}</p><ol>{#each plan.next as date}<li>{date.replace('T',' ')}</li>{/each}</ol>{/if}
     {/if}
     <hr/>
-    <div class="line history"><h3>{$t("Recent runs")}</h3><button class="manual" disabled={busy||(kind==='index'&&index?.mode==='training')} onclick={()=>action('run')}>{$t("Run now")}</button><button class="link" disabled={busy} onclick={()=>action('refresh')}>{$t("Refresh")}</button></div>
+    <div class="line history"><h3><span class="step-number" aria-hidden="true">{kind==='train'||index?.mode==='schedule'||index?.mode==='hybrid'?4:2}</span> {$t("Recent runs")}</h3><button class="manual" disabled={busy||(kind==='index'&&index?.mode==='training')} onclick={()=>action('run')}>{$t("Run now")}</button><button class="link" disabled={busy} onclick={()=>action('refresh')}>{$t("Refresh")}</button></div>
     {#each plan.runs as run}
       <div class="run"><time datetime={run.at}>{new Date(run.at).toLocaleString($language)}</time><span>{$t(run.source)} · {run.actor}</span><strong>{$t(run.status)}</strong></div>
     {:else}<p>{$t("No runs recorded.")}</p>{/each}
@@ -137,8 +139,9 @@
   section{container-type:inline-size}
   section .task{align-items:center;justify-content:space-between;margin-top:0;padding-bottom:15px;border-bottom:1px solid var(--line)}
   .task h2,.history h3{margin:0}
+  section>h3{margin-top:22px}
   .task select{max-width:100%}
-  legend{font-weight:630;font-size:16px;padding:0 0 14px}
+  legend{font-weight:630;font-size:16px;padding:0 12px 0 0}
   fieldset{padding-top:18px;border-top:1px solid var(--line)}
   fieldset small{grid-column:1/-1;order:2}
   label.line{cursor:pointer}
@@ -151,6 +154,7 @@
   .run time,.run span{color:var(--muted);font-size:13px}
   .run time,ol{font-variant-numeric:tabular-nums}
   ol{display:flex;gap:8px 18px;flex-wrap:wrap;list-style:none;padding:0;font:13px/1.5 var(--mono)}
+  ol li{border:0}
   @container(max-width:560px){
     .history h3,.task select{width:100%}
     .run{grid-template-columns:minmax(0,1fr) auto;gap:6px}

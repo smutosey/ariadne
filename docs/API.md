@@ -65,6 +65,12 @@ The simulator endpoints require an admin session and `X-Ariadne: 1`. GET /projec
 
 POST /webhooks/jira requires the separate `X-Ariadne-Webhook` secret. Send either a flat simulator object with key and event (created, updated or deleted) or a Jira-shaped object such as `{"webhookEvent":"jira:issue_created","issue":{"key":"META-1"}}`. The latter also accepts jira:issue_updated and jira:issue_deleted. A successful response reports queued, duplicate or ignored. This is a simulator-specific contract. See the [schema](openapi.json) and [executable scenarios](../deploy/check_simulator.py).
 
+## Route metadata
+
+Profile reads and updates support [route_metadata](MODELS.md#route-descriptions). Submit the full profile and its current revision using the ordinary profile update endpoint. Each key must be an existing route ID. Each value needs at least one nonblank property. Multiline text is supported only in description. Duplicate terms within or across the two lists are rejected after trimming and lowercasing. Omit an entry to clear it. Profile save events list the changed section without the description text.
+
+For a disposable synthetic deployment with local Qwen and a fresh LAB project, run `python3 deploy/check_route_catalog.py`. Use `node deploy/check_route_metadata.mjs` for STD in a browser. Supply ARIADNE_TEST_PORT above 10000 and ARIADNE_ADMIN_PASSWORD via the environment. Run sequentially because training and export share a slot.
+
 ## Project setup
 
 These routes require the admin session cookie and `X-Ariadne: 1`. See [OpenAPI](openapi.json) and the [executable acceptance test](../deploy/check_setup.py).
@@ -159,6 +165,18 @@ All operations below require the admin cookie and `X-Ariadne: 1`. API tokens can
 The [access implementation](../backend/src/access.rs) uses [Argon2id](https://docs.rs/argon2/0.5.3/argon2/) for managed passwords and stores digests of random token secrets. The [handlers](../backend/src/access_api.rs) accept JSON requests. The workspace body limit is 262144 bytes. Application errors return `{"error":"..."}`. Invalid JSON or content types may return plain text. Handle 401 for missing or expired credentials, 403 for denied access, 404 for absent results, 429 for throttling or concurrent training and 503 for database outages.
 
 ## Local model selection
+
+### Hybrid classification
+
+Read the project revision and `hybrid_name` from `GET /api/projects/{key}`. To evaluate Word TF-IDF with a local Qwen fallback, send the following body to `POST /api/projects/{key}/train`, replacing the revision with the current value.
+
+```json
+{"revision":3,"include_qwen":true,"hybrid_threshold":0.8}
+```
+
+The optional cutoff is greater than 0 and at most 1. It requires base Qwen and excludes LoRA. Omission retains the existing training path. The hybrid replaces standalone Qwen in this comparison. The report includes `hybrid_threshold` and `qwen_calls` on its row. Use the returned revision and `hybrid_name` as `model` for manual activation. On a hybrid prediction, inspect `classifier_stage` when present. A stage of `qwen_unavailable` means a reviewer must decide. With `qwen_input_too_long`, the combined input exceeded the 4096-byte Qwen budget. No truncated text is sent. A Qwen suggestion has no numeric confidence. Never substitute the Word score for it.
+
+### Standalone Qwen
 
 GET /api/projects/{key} returns `qwen` (disabled, offline or ready) and `qwen_name`. POST to the project's /train route with `{"revision":1,"include_qwen":true}` using the current revision. Set the flag to false to train TF-IDF alone. Omitting it uses the installation setting. Activate a returned model name using /activate with the new revision. Unavailable Qwen cannot be activated or restored using rollback. Service unavailability returns 503.
 

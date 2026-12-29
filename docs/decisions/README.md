@@ -14,3 +14,5 @@ These records explain constraints that affect contributors. Numbers are stable i
 | 065 | [Pin a Jira connection when creating a project](065-project-source.md) |
 | 066 | [Separate operator dispatch from automatic routing](066-duty-desk.md) |
 | 067 | [Separate source review from publishing](067-source-release.md) |
+| 068 | [Escalate uncertain Word TF-IDF predictions to local Qwen](068-hybrid.md) |
+| 069 | [Describe routes in the project profile](069-route-metadata.md) |

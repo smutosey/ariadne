@@ -36,14 +36,14 @@
   i { width:7px; height:7px; border-radius:50%; background:var(--control) }
   .ready { background:var(--green) }
   .offline { background:var(--danger) }
-  dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:20px; margin:16px 0; padding-block:16px; border-block:1px solid var(--line) }
-  dt,p { font-size:12px; color:var(--muted) }
-  dd { margin:4px 0 0; font-size:20px; font-weight:620; letter-spacing:-.03em }
-  dd small { font-size:12px; font-weight:500; color:var(--muted); letter-spacing:0 }
+  .health dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:20px; margin:16px 0; padding-block:16px; border-block:1px solid var(--line) }
+  .health dt,p { font-size:12px; color:var(--muted) }
+  .health dd { margin:4px 0 0; text-align:left; overflow-wrap:normal; font-size:20px; font-weight:620; letter-spacing:-.03em }
+  dd small { white-space:nowrap; font-size:12px; font-weight:500; color:var(--muted); letter-spacing:0 }
   @media(max-width:570px){
-    dl { display:block; padding-block:8px }
-    dl div { display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding-block:5px }
-    dd { font-size:16px; text-align:right; margin:0 }
+    .health dl { display:block; padding-block:8px }
+    dl div { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:10px; padding-block:5px }
+    .health dd { font-size:16px; text-align:right; margin:0 }
     .services { display:grid }
   }
 </style>

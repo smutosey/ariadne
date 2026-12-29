@@ -54,7 +54,7 @@ try {
   await page.locator('.tabs').getByRole('button',{name:'Models',exact:true}).click()
   await area.locator('.meta strong').filter({hasText:'Paired test'}).waitFor()
   await area.getByRole('combobox',{name:'Run history'}).selectOption({index:1})
-  await area.getByRole('button',{name:'Reuse settings'}).click()
+  await area.getByRole('button',{name:'Reuse TF-IDF settings'}).click()
   assert.equal(await area.getByLabel('Confidence quantile').inputValue(),'0.4')
   for(const width of [320,390,768,1440]){
     await page.setViewportSize({width,height:820})

@@ -1,9 +1,25 @@
 <script lang="ts">
   import { t } from './i18n'
-  import { Plus, Trash2, X, GitFork, ListFilter, SlidersHorizontal } from '@lucide/svelte'
+  import { Plus, Trash2, X, ArrowUp, ArrowRight } from '@lucide/svelte'
   import TrainingHistory from './TrainingHistory.svelte'
-  import type { Draft } from './workspace'
+  import RouteCatalog from './RouteCatalog.svelte'
+  import { metadataDraft, metadataProblem, type Draft } from './workspace'
   let { draft = $bindable(), admin }: { draft: Draft, admin:boolean } = $props()
+
+  const steps=[
+    {id:'profile-fields', title:'Jira fields'},
+    {id:'profile-history', title:'Training history'},
+    {id:'profile-routes', title:'Routes'},
+    {id:'route-catalog', title:'Route descriptions'},
+    {id:'profile-rules', title:'Rules'},
+    {id:'profile-related', title:'Related issues'}
+  ]
+  const invalidDescription=$derived(draft.routes.some(r=>metadataProblem(r.metadata)))
+  function jump(id:string) {
+    const target=document.getElementById(id)
+    target?.focus({preventScroll:true})
+    target?.scrollIntoView({block:'start'})
+  }
 
   const size=(value:string)=>new TextEncoder().encode(value).length
   const templateProblem=$derived(!draft.template.includes('{issues}') ? 'Include {issues} in the comment template.' :
@@ -36,12 +52,35 @@
     if (route.original) draft.policy.excluded.push(route.original)
   }
   function addRoute() {
-    draft.routes.push({name:'',original:undefined, minimum:undefined, raised:undefined, values:draft.outputs.map(() => ({list:false,items:['']}))})
+    draft.routes.push({metadata:metadataDraft(),name:'',original:undefined, minimum:undefined, raised:undefined, values:draft.outputs.map(() => ({list:false,items:['']}))})
   }
 </script>
 
-<section>
-  <h2><SlidersHorizontal/>{$t("Jira fields")}</h2>
+{#snippet links(step:number)}
+  <div class="step-links">
+    <button class="link" type="button" onclick={()=>jump('profile-steps')}><ArrowUp size={14}/>{$t('All steps')}</button>
+    {#if step<steps.length}
+      <button class="link next" type="button" onclick={()=>jump(steps[step].id)}>{$t('Next · {step}',{step:$t(steps[step].title)})}<ArrowRight size={14}/></button>
+    {/if}
+  </div>
+{/snippet}
+
+<nav id="profile-steps" tabindex="-1" aria-label={$t('Profile setup')}>
+  <p>{$t('Start with Jira fields, check the history and define routes. You can skip descriptions and rules, and keep the default search settings.')}</p>
+  <div class="steps">
+    {#each steps as step,i}
+      <button type="button" aria-controls={step.id} onclick={()=>jump(step.id)}>
+        <span class="step-number" aria-hidden="true">{i+1}</span>
+        {$t(step.title)}
+        {#if step.id==='route-catalog' && invalidDescription}<small>{$t('Check input')}</small>{/if}
+      </button>
+    {/each}
+  </div>
+</nav>
+
+<section id="profile-fields" tabindex="-1">
+  <h2><span class="step-number" aria-hidden="true">1</span>{$t("Jira fields")}</h2>
+  <p>{$t('Choose the Jira issue type. The model reads inputs such as summary and description. Outputs such as components tell the team where to send the issue.')}</p>
   <p>{$t("Use Jira field IDs. Output fields define the class and cannot also be inputs.")}</p>
   <label>{$t("Issue type")}<input required bind:value={draft.type} /></label>
   <div class="columns">
@@ -66,10 +105,12 @@
       <button type="button" class="link" onclick={addOutput}><Plus size={15}/>{$t("Add output")}</button>
     </div>
   </div>
+  {@render links(1)}
 </section>
-<TrainingHistory {admin} bind:draft/>
-<section>
-  <div class="row"><h2><GitFork/>{$t("Routes")}</h2><button type="button" class="link" onclick={addRoute}><Plus size={15}/>{$t("Add route")}</button></div>
+<TrainingHistory {admin} bind:draft>{@render links(2)}</TrainingHistory>
+<section id="profile-routes" tabindex="-1">
+  <div class="row"><h2><span class="step-number" aria-hidden="true">3</span>{$t("Routes")}</h2><button type="button" class="link" onclick={addRoute}><Plus size={15}/>{$t("Add route")}</button></div>
+  <p>{$t('Give each combination a unique route ID. For example, the vpn route can set components to Network. Select List if Jira expects an array, even for one value.')}</p>
   <p>{$t("Each route supplies one value or a list for every output field.")}</p>
   {#each draft.routes as route,i}
     <fieldset class="group flat">
@@ -99,9 +140,12 @@
       </div>
     </fieldset>
   {/each}
+  {@render links(3)}
 </section>
-<section>
-  <div class="row"><h2><ListFilter/>{$t("Rules")}</h2><button type="button" class="link" onclick={() => draft.rules.push({groups:[[{field:'',value:''}]],minimum:undefined,route:draft.routes[0].name})}><Plus size={15}/>{$t("Add rule")}</button></div>
+<RouteCatalog bind:draft>{@render links(4)}</RouteCatalog>
+<section id="profile-rules" tabindex="-1">
+  <div class="row"><h2><span class="step-number" aria-hidden="true">5</span>{$t("Rules")}</h2><button type="button" class="link" onclick={() => draft.rules.push({groups:[[{field:'',value:''}]],minimum:undefined,route:draft.routes[0].name})}><Plus size={15}/>{$t("Add rule")}</button></div>
+  <p>{$t('Optional. Use a rule for a reliable signal, such as a vpn label in the labels field. Choose the route to suggest when the condition matches.')}</p>
   <p>{$t("Match all conditions in any one group. Conflicting routes require review.")}</p>
   {#each draft.rules as rule,i}
     <fieldset class="group flat">
@@ -142,10 +186,12 @@
       {/if}
     </fieldset>
   {/each}
+  {@render links(5)}
 </section>
 
-<section>
-  <h2><ListFilter/>{$t('Related issues')}</h2>
+<section id="profile-related" tabindex="-1">
+  <h2><span class="step-number" aria-hidden="true">6</span>{$t('Related issues')}</h2>
+  <p>{$t('Choose past issues to show the operator. Leave the filter empty to search the full index. Raise the similarity threshold to show fewer, closer matches.')}</p>
   <label>{$t('Related issues JQL')}<input bind:this={search} maxlength="1024" placeholder="labels = priority" bind:value={draft.searchJql}/></label>
   {#if size(draft.searchJql)>1024}<small role="alert">{$t('JQL exceeds 1024 bytes')}</small>{/if}
   <button type="button" class="link" onclick={()=>draft.searchJql='(labels = priority OR created >= 2025-01-05)'}>{$t('Priority or since Jan 5, 2025')}</button>
@@ -166,9 +212,25 @@
   <label>{$t('Comment template')}<textarea bind:this={template} required rows="3" maxlength="2000" bind:value={draft.template}></textarea></label>
   {#if templateProblem}<small role="alert">{$t(templateProblem)}</small>
   {:else}<p>{$t('Include {issues} and optionally {route}. This preview is never posted.')}</p>{/if}
+  <p>{$t('Review your changes and select Save profile at the top. Then open Models to train and compare candidates.')}</p>
+  {@render links(6)}
 </section>
 
 <style>
+  section, #profile-steps, section textarea { scroll-margin-top:135px }
+  @media(max-width:480px){
+    section, #profile-steps, section input, section select, section textarea { scroll-margin-top:165px }
+  }
+  #profile-steps { container-type:inline-size }
+  #profile-steps p { font-size:13px; margin:0 0 12px }
+  .steps { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px }
+  .steps button { justify-content:flex-start;background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:8px 10px;text-align:left;overflow-wrap:anywhere }
+  .steps button:hover:enabled { color:var(--accent-strong);background:var(--selected) }
+  .steps small { color:var(--danger) }
+  .step-links { display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:18px }
+  .step-links .next { margin-left:auto;text-align:right }
+  @container(max-width:650px){ .steps{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @container(max-width:400px){ .steps{grid-template-columns:minmax(0,1fr)} }
   .condition-group { display:grid; gap:10px; min-width:0 }
   .or { display:flex; align-items:center; gap:12px; color:var(--accent); font-size:11px; letter-spacing:.08em }
   .or::after { content:""; height:1px; background:var(--line); flex:1 }

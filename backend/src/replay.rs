@@ -51,6 +51,8 @@ struct Profile {
     features: Vec<String>,
     class_fields: Vec<String>,
     routes: BTreeMap<String, Fields>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    route_metadata: BTreeMap<String, Value>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     aliases: Vec<Alias>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -155,6 +157,47 @@ fn valid_names(names: &[String]) -> bool {
     !names.is_empty() && names.iter().all(|n| !n.trim().is_empty() && seen.insert(n))
 }
 
+// Keep free text out of validation errors, including errors returned to API clients.
+fn validate_metadata(value: &Value) -> Result<(), String> {
+    const INVALID: &str = "Invalid route metadata";
+    fn text(value: &Value, multiline: bool) -> Result<&str, String> {
+        let s = value.as_str().ok_or(INVALID)?;
+        let limit = if multiline { 1000 } else { 120 };
+        if s.trim().is_empty()
+            || s.chars().count() > limit
+            || s.chars().any(|c| {
+                (c.is_control() && !(multiline && c == '\n'))
+                    || matches!(c, '\u{2028}' | '\u{2029}')
+            })
+        {
+            return Err(INVALID.into());
+        }
+        Ok(s)
+    }
+    let fields = value.as_object().filter(|o| !o.is_empty()).ok_or(INVALID)?;
+    let mut terms = BTreeSet::new();
+    for (field, entry) in fields {
+        match field.as_str() {
+            "name" | "description" => {
+                text(entry, field == "description")?;
+            }
+            "keywords" | "exclude" => {
+                let items = entry
+                    .as_array()
+                    .filter(|a| (1..=12).contains(&a.len()))
+                    .ok_or(INVALID)?;
+                for term in items {
+                    if !terms.insert(text(term, false)?.trim().to_lowercase()) {
+                        return Err("Duplicate or conflicting route terms".into());
+                    }
+                }
+            }
+            _ => return Err(INVALID.into()),
+        }
+    }
+    Ok(())
+}
+
 fn plain_yaml(node: &serde_yaml_ng::Value, depth: usize) -> bool {
     use serde_yaml_ng::Value as Yaml;
     if depth > 16 {
@@ -236,6 +279,12 @@ fn parse_profiles(text: &str) -> Result<Profiles, String> {
             return Err(format!(
                 "profiles[{i}].routes: invalid route name or output fields"
             ));
+        }
+        for (id, metadata) in &p.route_metadata {
+            if !p.routes.contains_key(id) {
+                return Err("Unknown route in route_metadata".into());
+            }
+            validate_metadata(metadata)?;
         }
         crate::filter::parse(&p.training_jql, &p.project)?;
         let mut known: BTreeSet<_> = p.routes.values().map(|r| json!(r).to_string()).collect();
@@ -494,6 +543,65 @@ mod tests {
     use super::*;
     const YAML: &str = include_str!("../../examples/contracts/profiles.yaml");
     const CASES: &str = include_str!("../../examples/contracts/cases.json");
+
+    #[test]
+    fn route_metadata_roundtrips_without_changing_rule_outputs() {
+        let base = workspace_profiles(YAML).unwrap().remove(0);
+        assert!(base.get("route_metadata").is_none());
+        let mut p = base.clone();
+        p["route_metadata"] = json!({"network":{
+            "name":"Удалённая сеть","description":"Доступ через VPN.\nОшибки туннеля.",
+            "keywords":["VPN","туннель"],"exclude":["Payment"]
+        }});
+        let yaml = serde_yaml_ng::to_string(&json!({"schema_version":1,"profiles":[p]})).unwrap();
+        let saved = workspace_profiles(&yaml).unwrap().remove(0);
+        assert_eq!(saved, p);
+        for fields in [
+            json!({"summary":"Payment","description":"VPN","labels":["vpn"]}),
+            json!({"summary":"VPN","description":"Tunnel"}),
+        ] {
+            assert_eq!(
+                evaluate_profile(&saved, "STD", "Incident", &fields).unwrap(),
+                evaluate_profile(&base, "STD", "Incident", &fields).unwrap()
+            );
+        }
+    }
+
+    #[test]
+    fn route_metadata_rejects_malformed_or_conflicting_input() {
+        let mut p = workspace_profiles(YAML).unwrap().remove(0);
+        for bad in [
+            json!({"name":"  "}),
+            json!({"name":"a\nb"}),
+            json!({"keywords":["a\tb"]}),
+            json!({"description":null}),
+            json!({}),
+            json!({"prompt":"private-marker"}),
+            json!({"keywords":[" Один ","ОДИН"]}),
+            json!({"keywords":["vpn"],"exclude":["VPN"]}),
+            json!({"exclude":[123]}),
+            json!({"keywords":[]}),
+            json!({"keywords":"abc"}),
+            json!({"name":"я".repeat(121)}),
+            json!({"description":"x".repeat(1001)}),
+            json!({"exclude":(0..13).map(|i|i.to_string()).collect::<Vec<_>>()}),
+        ] {
+            p["route_metadata"] = json!({"network":bad});
+            assert!(
+                !crate::project::validated("STD", p.clone())
+                    .unwrap_err()
+                    .contains("private-marker")
+            );
+        }
+        p["route_metadata"] = json!({"orphan":{"name":"Sample"}});
+        assert_eq!(
+            crate::project::validated("STD", p.clone()).unwrap_err(),
+            "Unknown route in route_metadata"
+        );
+        p["route_metadata"] =
+            json!({"network":{"name":"я".repeat(120),"description":"x".repeat(1000)}});
+        assert!(crate::project::validated("STD", p).is_ok());
+    }
 
     #[test]
     fn examples_are_deterministic_and_read_only() {

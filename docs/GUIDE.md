@@ -72,6 +72,17 @@ The processing queue is separate from the schedule history. Recovery never sends
 
 ## Configure a project
 
+Use the numbered links at the top of **Profile** to move between sections. Changes stay in one draft. You can switch to **YAML** and use **Check draft in the form** to verify edits before saving.
+
+1. Choose the Jira fields that supply the issue text and the fields that identify its destination.
+2. Check which historical issues will be available for training.
+3. Map each route ID to the field values the destination expects.
+4. Add [route descriptions](MODELS.md#route-descriptions) for the operator and local Qwen. Leave them blank to keep the existing IDs.
+5. Add rules for cases that can be decided by field values.
+6. Set how many similar issues to show and review the comment template.
+
+On operational pages, expand **How to use this page** for a short walkthrough.
+
 Use **Profile** to edit the issue type, ordered inputs, output fields and mappings. The first feature supplies the summary. Other features form the description. Keep target fields out of the inputs. Every route must supply a distinct combination of all configured output values. Use the list option for array fields. All conditions in a group must match. **Add OR group** provides another way to match a rule. An optional minimum model confidence requires agreement with the rule and a score at or above the threshold. Qwen has no such score, so a thresholded match requires human review. A match against an array tests membership. Conflicting routes go to review.
 
 **Related issues** controls the result limit (1–50, default 5) and cosine similarity cutoffs (0–1). An empty route cutoff inherits the project cutoff. Leave both empty for the calibrated model default. A similarity score is not a probability. The template must include `{issues}` and can include `{route}`. An empty result produces no comment preview. Each line in `{issues}` contains the key, summary and similarity percentage. Results stay inside the project. A confident match restricts results to its route. A low-confidence Rust model review may show other routes at the raised cutoff, with no automatic comment. Set `search.jql` separately from `training_jql` and refresh the index. The local filter runs before the limit. Use `raised` and `raised_per_route` for the stricter cutoffs. With no labeled validation pairs the defaults are 0.50 and 0.75. An omitted raised cutoff rises to the normal cutoff if needed.
@@ -87,17 +98,17 @@ search:
   comment_template: "Related issues for {route} — {issues}"
 ```
 
-Saving clears active, candidate and rollback selections. Retrain before relying on suggestions. A revision conflict means the server has newer data. Copy your draft, reload and reconcile the changes before saving.
+Saving clears active, candidate and rollback selections and resets the routing policy. Retrain and verify the policy before relying on suggestions. A revision conflict means the server has newer data. Copy your draft, reload and reconcile the changes before saving.
 
 ## Train and maintain models
 
-To use [Qwen in Compose](../ml/qwen.md#docker-compose), launch with `--demo --cuda` for NVIDIA or `--demo --qwen` for CPU. For a new host prepare the pinned weights first and add `--build`. In **Models** check **Qwen ready**. If the current bundle lacks Qwen, enable **Include Qwen in comparison** and click **Train models**. This evaluates the local model on validation issues without changing its weights. Select **Activate** on the Qwen row, then check STD-102. Use **Roll back** to restore the previous version. The lab's Model dropdown is independent of the workspace.
+To use [Qwen in Compose](../ml/qwen.md#docker-compose), launch with `--demo --cuda` for NVIDIA or `--demo --qwen` for CPU. For a new host prepare the pinned weights first and add `--build`. In **Models** check **Qwen ready**. If the current bundle lacks Qwen, choose **Full Qwen comparison** and click **Train models**. This evaluates the local model on validation issues without changing its weights. Select **Activate** on the Qwen row, then check STD-102. Use **Roll back** to restore the previous version. The lab's Model dropdown is independent of the workspace.
 
 When the server is down, use **Refresh status** and choose TF-IDF if necessary. Activate TF-IDF in all projects before switching back to the base deployment. The switch applies to one manual comparison. Scheduled training follows the installation setting.
 
-**Models → Train models** builds two CPU TF-IDF candidates in the standard Compose installation. The oldest floor(0.8 × eligible records) are used for training, the remainder for validation. STD has 16 eligible records in the default simulator, so 12 train and 4 validate. LAB has 24, giving 19 and 5. These small samples exercise the workflow. See [separate ML experiments](ML-RESULTS.md) for a larger synthetic comparison.
+**Models → Quick comparison → Train models** builds two CPU TF-IDF candidates in the standard Compose installation. The oldest floor(0.8 × eligible records) are used for training, the remainder for validation. STD has 16 eligible records in the default simulator, so 12 train and 4 validate. LAB has 24, giving 19 and 5. These small samples exercise the workflow. See [separate ML experiments](ML-RESULTS.md) for a larger synthetic comparison.
 
-Inspect validation results, then activate your first candidate manually. Each new training job replaces any pending candidate.
+For a [hybrid run](MODELS.md#hybrid-classification), choose **Hybrid** and check the Word confidence threshold. Inspect validation results, then activate your first candidate manually. Each new training job replaces any pending candidate.
 
 [Experiments](EXPERIMENTS.md) supports custom CPU training, cross-project trials and testing on later issues. Custom runs require manual activation even when standard training uses automatic activation.
 
@@ -187,7 +198,7 @@ The administrator or scheduler must run standard training. Tuning, capped Qwen t
 
 ## Qwen retrieval
 
-With local Qwen online, open **Models**, include Qwen and enable **Retrieve similar examples for Qwen**. The initial setting is five examples per request. Choose 1–8 and select **Train models**. Inspect class quality and token counts, then compare the candidate against your baseline. Activation is manual. A separate static comparison uses **Qwen example limit per route** with retrieval off.
+With local Qwen online, open **Models**, select **Full Qwen comparison** and enable **Retrieve similar examples for Qwen**. The initial setting is five examples per request. Choose 1–8 and select **Train models**. Inspect class quality and token counts, then compare the candidate against your baseline. Activation is manual. A separate static comparison uses **Qwen example limit per route** with retrieval off.
 
 The saved model searches the training split by shared words. It sends at most the selected number of earlier titles and route IDs to local Qwen. If nothing overlaps it sends an empty example list. No adapter training takes place. The normal schedule retains its existing settings. Rebuilding the related-issue search index does not refresh these examples. Train a new candidate to change them. [Benchmark and limitations](../ml/qwen-scale.md).
 

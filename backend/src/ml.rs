@@ -36,6 +36,7 @@ impl Tuning {
     }
 }
 
+pub(crate) const MAX_INPUT_BYTES: usize = 16_384;
 const MIN_PAIRS: usize = 4;
 const MIN_QUERIES: usize = 2;
 
@@ -660,7 +661,7 @@ impl Bundle {
         self.score(summary, description, Some(retriever), exclude, Some(route))
     }
 
-    fn score(
+    pub(crate) fn score(
         &mut self,
         summary: &str,
         description: &str,
@@ -668,7 +669,7 @@ impl Bundle {
         exclude: &str,
         external: Option<Option<String>>,
     ) -> Result<Value, String> {
-        if summary.trim().is_empty() || summary.len() + description.len() > 16384 {
+        if summary.trim().is_empty() || summary.len() + description.len() > MAX_INPUT_BYTES {
             return Err("Provide a summary and at most 16384 bytes of text".into());
         }
         let name = model

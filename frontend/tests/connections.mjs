@@ -1,12 +1,22 @@
-// Test only the bundled simulator. Remove connections created by this run.
+// Set ARIADNE_TEST_PORT and ARIADNE_ADMIN_PASSWORD for a disposable simulator.
+// Remove only the synthetic connections created by this run.
 import {chromium} from 'playwright-core'
-import {readFileSync} from 'node:fs'
+import {mkdirSync,readFileSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
 import {randomUUID} from 'node:crypto'
-const base='http://127.0.0.1:8787'
-const password=readFileSync(0,'utf8').trim()
+const port=Number(process.env.ARIADNE_TEST_PORT)
+assert(Number.isInteger(port)&&port>10000&&port<=65535,'Use a disposable simulator')
+const base='http://127.0.0.1:'+port
+const password=process.env.ARIADNE_ADMIN_PASSWORD||readFileSync(0,'utf8').trim()
+delete process.env.ARIADNE_ADMIN_PASSWORD
+assert(password)
 const browser=await chromium.launch({channel:'chrome',headless:true})
-const page=await browser.newPage()
+const page=await browser.newPage({viewport:{width:1440,height:1000}})
+const output=new URL('../../.local/screenshots/',import.meta.url)
+mkdirSync(output,{recursive:true})
+const errors=[]
+page.on('pageerror',e=>errors.push(e.name))
 const headers={'X-Ariadne':'1'}
 const url=base+'/api/connections'
 const title='Synthetic '+randomUUID()
@@ -26,13 +36,29 @@ try{
   await button('Sign in').click()
   await button('Connections').click()
   await page.locator('.directory').waitFor()
+  const registry=await (await page.request.get(url,{headers})).json()
+  assert.equal(registry.targets[0]?.credential,'fixture','Only test the bundled Jira simulator')
   await button('New connection').click()
   await field('Connection name').fill(title+'draft')
+  await field('Base URL').fill('https://jira.example.invalid/jira?project=OPS')
+  await page.locator('.connection-fields [role=alert]').first().waitFor()
+  assert(await page.locator('.connection-fields button[type=submit]').isDisabled())
   await field('Base URL').fill('https://jira.example.invalid/jira/')
   for(const method of ['none','bearer','basic']){
     await field('Authentication').selectOption(method)
     assert.equal(await field('Authentication').inputValue(),method)
   }
+  await page.locator('.connections').screenshot({path:fileURLToPath(new URL('connections-en.png',output))})
+  await page.setViewportSize({width:320,height:900})
+  await page.locator('.language button[lang="ru"]').click()
+  await page.locator('[data-theme-picker]').selectOption('dark')
+  assert.equal(await field('Название подключения').inputValue(),title+'draft')
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await page.locator('.connections').screenshot({path:fileURLToPath(new URL('connections-ru-dark.png',output))})
+  await page.setViewportSize({width:1440,height:1000})
+  await page.locator('.language button[lang="en"]').click()
+  await page.locator('[data-theme-picker]').selectOption('light')
+  assert.equal(await field('Authentication').inputValue(),'basic')
   await button('Save draft').click()
   await page.getByText('Draft saved.',{exact:true}).waitFor()
   const draft=(await owned())[0]
@@ -44,7 +70,6 @@ try{
   await button('Remove').click()
   await page.getByText(title+'draft',{exact:true}).first().waitFor({state:'hidden'})
   console.log('Manual URL, three auth choices and inactive draft OK')
-  const registry=await (await page.request.get(url,{headers})).json()
   if(registry.vault){
     await button('New connection').click()
     await field('Connection name').fill(title+'vault')
@@ -53,7 +78,7 @@ try{
     const user='tester-'+randomUUID()
     const secret=randomUUID()
     await field('Username or email').fill(user)
-    await field('Password or API token').fill(secret)
+    await field('Password or API token').fill(secret).catch(()=>{throw Error('Missing API token input')})
     await button('Save connection').click()
     await button('Replace credentials').waitFor()
     const [row]=await owned()
@@ -72,10 +97,19 @@ try{
     assert.equal(await field('Username or email').inputValue(),'')
     assert.equal(await field('Password or API token').inputValue(),'')
     await button('Keep saved credentials').click()
+    await button('Replace credentials').click()
+    const replacement=randomUUID()
+    await field('Username or email').fill(user)
+    await field('Password or API token').fill(replacement)
+    await button('Save connection').click()
+    await button('Replace credentials').waitFor()
+    const [rotated]=await owned()
+    assert(rotated.rev>update.rev && rotated.config.credential==='@encrypted')
+    for(const text of [user,secret,replacement]) assert(!JSON.stringify(rotated).includes(text))
     await button('Remove').click()
     await page.getByText(title+'vault',{exact:true}).first().waitFor({state:'hidden'})
     console.log('Encrypted account, redaction, keep, destination guard and explicit removal OK')
-  }
+  } else console.log('Encrypted account checks skipped because the vault is disabled')
   for(const kind of ['dc','cloud']){
     await button('New connection').click()
     await field('Connection name').fill(title+kind)
@@ -107,8 +141,19 @@ try{
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth))
   await button('Remove').click()
   await page.getByText(title+'cloud',{exact:true}).first().waitFor({state:'hidden'})
-  assert.equal((await owned()).length,1)
-  console.log('Mobile layout and deletion OK')
+  const remaining=await owned()
+  assert.equal(remaining.length,1)
+  await page.setViewportSize({width:1440,height:1000})
+  await button('New project').click()
+  const [catalog]=await Promise.all([
+    page.waitForResponse(r=>r.url()===base+'/api/setup/catalog'&&r.request().method()==='POST'),
+    field('Jira connection').selectOption(remaining[0].id)
+  ])
+  assert.equal(catalog.status(),200)
+  assert.equal(catalog.request().postDataJSON().connection,remaining[0].id)
+  assert.equal(await field('Jira connection').inputValue(),remaining[0].id)
+  assert.deepEqual(errors,[])
+  console.log('Mobile layout, deletion and project connection selection OK')
 } finally {
   for(const row of await owned())await page.request.post(url+'/'+row.id+'/remove',{headers,data:{rev:row.rev}})
   await browser.close()

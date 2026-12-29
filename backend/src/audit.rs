@@ -210,6 +210,7 @@ mod tests {
         let changed = json!({
             "rules":[{"when":{"private-marker":"private-marker"}}],
             "features":["private-marker"],
+            "route_metadata":{"private-marker":{"description":"private-marker"}},
             "private-marker":"never export unknown keys"
         });
         db.save(&key, 3, &changed, "editor").await.unwrap();
@@ -239,7 +240,7 @@ mod tests {
         for entry in saves {
             assert_eq!(entry["actor"], "editor");
             let expected = match entry["details"]["revision"].as_i64() {
-                Some(4) => json!(["features", "rules"]),
+                Some(4) => json!(["features", "route_metadata", "rules"]),
                 Some(5) => json!([]),
                 _ => panic!("Unexpected revision"),
             };

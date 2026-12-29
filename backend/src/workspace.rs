@@ -5,6 +5,7 @@ use crate::{
         self, Catalog, NAME,
         lora::{self, LORA},
     },
+    hybrid,
     jira::Jira,
     ml::Bundle,
     project, replay,
@@ -197,14 +198,15 @@ async fn view(a: &App, key: &str) -> Api {
     } else {
         (true, "Jira simulator".into())
     };
-    let sample = if simulator {
-        format!("{key}-101")
+    // The second fixture issue has no routing label, so it exercises the selected classifier.
+    let (sample, model_sample) = if simulator {
+        (format!("{key}-101"), format!("{key}-102"))
     } else {
-        String::new()
+        (String::new(), String::new())
     };
     Ok(Json(
         json!({"simulator":simulator,"connection_name":connection_name,"profile":r.profile,"revision":r.revision,"activation":r.activation,"evaluation":r.evaluation,"yaml":yaml,"model":r.active,
-        "trained":r.artifact.is_some()||r.candidate.is_some(),"candidate":r.candidate.is_some(),"previous":r.previous_model,"models":models,"active_report":active_report,"sample":sample,"qwen":catalog_llm::status().await,"qwen_name":NAME,"lora_name":LORA,"lora":lora::status(key).await}),
+        "trained":r.artifact.is_some()||r.candidate.is_some(),"candidate":r.candidate.is_some(),"previous":r.previous_model,"models":models,"active_report":active_report,"sample":sample,"model_sample":model_sample,"qwen":catalog_llm::status().await,"hybrid_name":hybrid::NAME,"qwen_name":NAME,"lora_name":LORA,"lora":lora::status(key).await}),
     ))
 }
 async fn get_project(State(a): State<Shared>, Path(key): Path<String>, h: HeaderMap) -> Api {
@@ -260,6 +262,7 @@ pub(super) struct Training {
     tuning: Option<crate::ml::Tuning>,
     revision: i64,
     include_qwen: Option<bool>,
+    hybrid_threshold: Option<f64>,
     include_lora: Option<bool>,
 }
 async fn train(
@@ -286,7 +289,16 @@ async fn train_candidate(
     let tuning = input.tuning.unwrap_or_default();
     tuning.validate()?;
     let custom_examples = input.qwen_per_route.is_some() || input.qwen_neighbors.is_some();
-    let allow_activation = allow_activation && input.tuning.is_none() && !custom_examples;
+    let threshold = input.hybrid_threshold;
+    if let Some(value) = threshold
+        && (!include_qwen || include_lora || !hybrid::valid(value))
+    {
+        return Err(
+            "Hybrid requires base Qwen without LoRA and a threshold above 0 up to 1".into(),
+        );
+    }
+    let allow_discovery = allow_activation && input.tuning.is_none() && !custom_examples;
+    let allow_activation = allow_discovery && threshold.is_none();
     if let Some(k) = input.qwen_neighbors
         && (!include_qwen
             || include_lora
@@ -315,7 +327,7 @@ async fn train_candidate(
     }
     audit::training(&a.db, key, revision, user).await?;
     let history = relevance::history(a, key, &r.profile).await?;
-    let additions = if allow_activation {
+    let additions = if allow_discovery {
         setup::discover(a, &mut r.profile, &history).await?
     } else {
         Vec::new()
@@ -326,8 +338,27 @@ async fn train_candidate(
     let (version, quality) = labels::prepare(a, &r.profile, &mut ds, &source_id).await?;
     let snapshot = relevance::snapshot(&ds);
     let labels_revision = relevance::attach(a, &mut ds, &snapshot).await?;
-    let external = if include_qwen {
+    if include_qwen {
         catalog_llm::require_ready().await?;
+    }
+    let (mut bundle, ds, word_routes) =
+        tokio::task::spawn_blocking(move || -> Result<_, String> {
+            let mut bundle = Bundle::train_with(
+                &ds,
+                std::env::var_os("ARIADNE_PYTHON").is_some(),
+                false,
+                tuning,
+            )?;
+            bundle.record_inputs(&ds);
+            bundle.report["tuning"] = json!(tuning);
+            let word_routes = threshold
+                .map(|t| hybrid::validation(&mut bundle, &ds, t))
+                .transpose()?;
+            Ok((bundle, ds, word_routes))
+        })
+        .await
+        .map_err(|_| "Training unavailable")??;
+    let external = if include_qwen {
         let examples = std::env::var("ARIADNE_FEWSHOT").as_deref() == Ok("1") || custom_examples;
         let model = if let Some(k) = input.qwen_neighbors {
             Catalog::retrieved(&ds, k)?
@@ -336,15 +367,32 @@ async fn train_candidate(
         } else {
             Catalog::from_dataset(&ds, examples)?
         };
-        let mut row = model.measure(&ds, "validation", None, examples).await?;
+        if include_lora {
+            model.verify_prompt(key)?;
+        }
+        if ds.routes.values().any(|r| r.metadata.is_some()) {
+            model.check_context().await?;
+        }
+        let mut row = if let (Some(t), Some(routes)) = (threshold, word_routes) {
+            let mut row = model
+                .evaluate(&ds, "validation", None, examples, Some(&routes))
+                .await?;
+            row["hybrid_threshold"] = json!(t);
+            row["n"] = row["routable"].clone();
+            row["model"] = json!(hybrid::NAME);
+            row["name"] = json!(hybrid::NAME);
+            row
+        } else {
+            let mut row = model.measure(&ds, "validation", None, examples).await?;
+            row["name"] = json!(NAME);
+            row
+        };
         row["qwen_per_route"] = json!(input.qwen_per_route);
         row["qwen_neighbors"] = json!(input.qwen_neighbors);
-        row["name"] = json!(NAME);
         row["recall_at_3"] = Value::Null;
         let mut rows = vec![row];
         if include_lora {
             let adapter = lora::resolve(key).await?;
-            model.verify_prompt(key)?;
             let mut row = model
                 .measure(&ds, "validation", Some(&adapter), examples)
                 .await?;
@@ -358,14 +406,6 @@ async fn train_candidate(
         None
     };
     let (file, name, report) = tokio::task::spawn_blocking(move || -> Result<_, String> {
-        let mut bundle = Bundle::train_with(
-            &ds,
-            std::env::var_os("ARIADNE_PYTHON").is_some(),
-            false,
-            tuning,
-        )?;
-        bundle.record_inputs(&ds);
-        bundle.report["tuning"] = json!(tuning);
         if let Some((model, rows)) = external {
             bundle.external = Some(model);
             bundle.report["models"]
@@ -400,11 +440,14 @@ async fn train_candidate(
         .activation
         .as_ref()
         .map(|v| activation::evaluate(v, &report, allow_activation));
-    let target = r
-        .activation
-        .as_ref()
-        .and_then(|v| v["model"].as_str())
-        .unwrap_or(&name);
+    let target = if threshold.is_some() {
+        hybrid::NAME
+    } else {
+        r.activation
+            .as_ref()
+            .and_then(|v| v["model"].as_str())
+            .unwrap_or(&name)
+    };
     let mut run = experiments::validation(&r, &file, target, &report, decision.as_ref());
     run["source_id"] = json!(source_id);
     run["review_version"] = json!(version);
@@ -442,7 +485,7 @@ async fn activate(
     if input.model == LORA {
         checked_adapter(&b, &key).await?;
     }
-    if input.model == NAME {
+    if matches!(input.model.as_str(), NAME | hybrid::NAME) {
         catalog_llm::require_ready().await?;
     }
     a.db.activate(&key, r.revision, &input.model, &id.user)
@@ -474,7 +517,7 @@ async fn rollback(
     if name == LORA {
         checked_adapter(&b, &key).await?;
     }
-    if name == NAME {
+    if matches!(name, NAME | hybrid::NAME) {
         catalog_llm::require_ready().await?;
     }
     a.db.rollback(&key, input.revision, &id.user).await?;
@@ -540,6 +583,11 @@ async fn predict_record(
     } else {
         None
     };
+    let hybrid_result = if r.active.as_deref() == Some(hybrid::NAME) {
+        Some(hybrid::predict(b.as_ref().ok_or("Missing bundle")?, &r.profile, &ticket).await?)
+    } else {
+        None
+    };
     let external = if r.active.as_deref() == Some(NAME) || adapter.is_some() {
         let Some(model) = b.as_ref().and_then(|b| b.external.as_ref()) else {
             return Err("Unavailable catalog".into());
@@ -561,12 +609,15 @@ async fn predict_record(
         .is_some_and(|s| !s.trim().is_empty())
         .then(|| r.profile.clone());
     let mut result = tokio::task::spawn_blocking(move || {
-        let mut result = project::decide_with_route(
-            &r.profile,
-            &ticket,
-            b.as_mut().zip(r.active.as_deref()),
-            external,
-        )?;
+        let mut result = match hybrid_result {
+            Some(result) => result,
+            None => project::decide_with_route(
+                &r.profile,
+                &ticket,
+                b.as_mut().zip(r.active.as_deref()),
+                external,
+            )?,
+        };
         if let (Some(entries), Some(bundle), Some(name)) =
             (snapshot, b.as_mut(), r.active.as_deref())
         {

@@ -112,7 +112,7 @@
         </select>
       </label>
       {#if canTrain && report.tuning}
-        <button class="link" disabled={busy} onclick={()=>report?.tuning&&reuse(report.tuning)}>{$t('Reuse settings')}</button>
+        <button class="link" disabled={busy} onclick={()=>report?.tuning&&reuse(report.tuning)}>{$t('Reuse TF-IDF settings')}</button>
       {/if}
     </div>
     <p class="meta"><strong>{report.split==='test'?$t('Paired test'):$t('Validation')}</strong> · n = {report.models[0]?.n} · {$t('Dataset')} <code title={report.dataset_id}>{report.dataset_id.slice(0,12)}</code> · {$t('Labels')} r{report.labels_revision}</p>
@@ -126,6 +126,10 @@
         <article>
           {#if report.split==='test'}<small>{i===0?$t('Active'):$t('Candidate')} · {(i===0?report.active:report.artifact)?.slice(0,10)}</small>{/if}
           <strong>{m.name}</strong>
+          {#if m.hybrid_threshold!=null}
+            <small>{$t('Threshold')} · {Number((m.hybrid_threshold*100).toPrecision(15))}%</small>
+            <small>{$t('Qwen calls')} · {m.qwen_calls??'—'} / {m.n}</small>
+          {/if}
           {#if m.qwen_neighbors}<small>{$t('Similar examples per request')} · {m.qwen_neighbors}</small>{/if}
           {#if m.qwen_per_route}<small>{$t('Qwen example limit per route')} · {m.qwen_per_route}</small>{/if}
           <dl>
@@ -161,7 +165,7 @@
   .top,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .top{justify-content:space-between}
   .controls{margin:14px 0}
-  .controls label{display:grid;gap:6px;min-width:0;max-width:100%}
+  .controls label{display:grid;gap:6px;min-width:0;max-width:100%;flex:1 1 190px}
   .controls label.hybrid{display:flex;align-items:center}
   .hybrid input{width:auto}
   .controls :is(select,input){min-width:0;max-width:100%}

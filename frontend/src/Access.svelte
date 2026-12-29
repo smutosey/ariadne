@@ -45,6 +45,7 @@
 </script>
 <section class="accounts" data-settings-dirty={unsaved}>
   <h2>{$t("Local accounts")}</h2>
+  <p class="step-hint">{$t("Give people a local account. For a service integration, skip to API tokens below.")}</p>
   {#if message}<p role="status">{$t(message)}</p>{/if}
   {#if directory}
     {#each directory.users as u}
@@ -56,14 +57,14 @@
     {/each}
     <form oninput={()=>accountEdited=true} onsubmit={e=>{e.preventDefault();void act('user')}}>
       <fieldset disabled={busy}>
-      <h3>{editing?$t('Edit account'):$t('New account')}</h3>
+      <h3><span class="step-number" aria-hidden="true">1</span> {editing?$t('Edit account'):$t('New account')}</h3>
       <div class="fields">
         <label>{$t("Account name")}<input required maxlength="64" readonly={editing} autocomplete="off" bind:value={name}/></label>
         <label>{editing?$t('New password (optional)'):$t('Password')}<input type="password" minlength="16" required={!editing} placeholder={$t('16 characters minimum')} autocomplete="new-password" bind:value={password}/></label>
       </div>
       {#if editing}<p>{$t('Saving ends all active sessions for this account. Leave the password blank to keep it.')}</p>{/if}
       <fieldset>
-      <legend>{$t('Project roles')}</legend>
+      <legend><span class="step-number" aria-hidden="true">2</span> {$t('Project roles')}</legend>
       <div class="fields">
         {#each projects as key}
           <label>{$t("{key} role",{key})}<select bind:value={roles[key]}>
@@ -96,12 +97,13 @@
     </div>
   {:else}
     <form oninput={()=>tokenEdited=true} onsubmit={e=>{e.preventDefault();void act('issue')}}>
+      <h3><span class="step-number" aria-hidden="true">1</span> {$t("Name the integration and set an expiry")}</h3>
       <div class="fields">
         <label>{$t("Token name")}<input required disabled={busy} bind:value={label}/></label><label>{$t("Lifetime in days")}<input type="number" min="1" max="365" required disabled={busy} bind:value={days}/></label>
       </div>
-      <fieldset class="scope" disabled={busy}><legend>{$t("Projects")}</legend><div class="line">{#each projects as k}<label><input type="checkbox" value={k} bind:group={grants}/> {k}</label>{/each}</div>
+      <fieldset class="scope" disabled={busy}><legend><span class="step-number" aria-hidden="true">2</span> {$t("Projects")}</legend><div class="line">{#each projects as k}<label><input type="checkbox" value={k} bind:group={grants}/> {k}</label>{/each}</div>
       </fieldset>
-      <fieldset class="scope" disabled={busy}><legend>{$t("Allowed operations")}</legend><div class="line operations">{#each directory.scopes as s}<label><input type="checkbox" aria-label={s} value={s} bind:group={scopes}/> {s} · {$t(operations[s]??s)}</label>{/each}</div>
+      <fieldset class="scope" disabled={busy}><legend><span class="step-number" aria-hidden="true">3</span> {$t("Allowed operations")}</legend><div class="line operations">{#each directory.scopes as s}<label><input type="checkbox" aria-label={s} value={s} bind:group={scopes}/> {s} · {$t(operations[s]??s)}</label>{/each}</div>
       </fieldset>
       {#if tokenProblem}<p role="status">{$t(tokenProblem)}</p>{/if}
       <button disabled={busy||!!tokenProblem}>{$t("Issue token")}</button>
@@ -115,7 +117,6 @@
   .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;margin:12px 0}
   .line{flex-wrap:wrap;margin:15px 0}
   .record{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}
-  span{flex:1;min-width:120px;color:var(--muted)}
   input[type=checkbox]{width:auto;margin:0;accent-color:var(--accent)}
 
   section{container-type:inline-size}
@@ -125,7 +126,7 @@
   legend{font-weight:620;font-size:14px;padding:0}
   .record{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;overflow-wrap:anywhere;line-height:1.55}
   .record strong,.record span{min-width:0}
-  .record span{font-size:13px}
+  .record span{font-size:13px;color:var(--muted)}
   .record small{color:var(--muted)}
   .record.selected strong{color:var(--accent)}
   .record .revoke{color:var(--danger)}
